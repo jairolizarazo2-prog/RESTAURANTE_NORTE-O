@@ -1,5 +1,13 @@
+# Entorno virtual
 venv/
+.venv/
+
+# Archivos temporales de Python
 __pycache__/
-*.pyc
+*.py[cod]
+
+# Configuración privada
 .env
-staticfiles/
+
+# Archivos del editor
+.vscode/

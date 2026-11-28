@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     'ventas',
     'pagos',
     'reportes',
+    'cocina',
 ]
 
 MIDDLEWARE = [

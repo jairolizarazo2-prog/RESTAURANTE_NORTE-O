@@ -1,3 +1,28 @@
 from django.contrib import admin
+from .models import Cliente
 
-# Register your models here.
+
+@admin.register(Cliente)
+class ClienteAdmin(admin.ModelAdmin):
+
+    list_display = (
+        'id',
+        'tipo_documento',
+        'numero_documento',
+        'nombres',
+        'apellidos',
+        'telefono',
+        'correo',
+        'estado',
+    )
+
+    search_fields = (
+        'numero_documento',
+        'nombres',
+        'apellidos',
+    )
+
+    list_filter = (
+        'tipo_documento',
+        'estado',
+    )
