@@ -7,19 +7,15 @@ class ProductoAdmin(admin.ModelAdmin):
 
     list_display = (
         'id',
-        'codigo',
         'nombre',
         'categoria',
         'precio',
         'estado',
+        'fecha_creacion',
     )
 
-    search_fields = (
-        'codigo',
-        'nombre',
-    )
+    search_fields = ('nombre',)
 
-    list_filter = (
-        'categoria',
-        'estado',
-    )
+    list_filter = ('categoria', 'estado')
+
+    list_per_page = 20

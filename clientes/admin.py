@@ -14,6 +14,7 @@ class ClienteAdmin(admin.ModelAdmin):
         'telefono',
         'correo',
         'estado',
+        'fecha_registro',
     )
 
     search_fields = (
@@ -26,3 +27,5 @@ class ClienteAdmin(admin.ModelAdmin):
         'tipo_documento',
         'estado',
     )
+
+    list_per_page = 20
