@@ -1,0 +1,52 @@
+```html {% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Desactivar producto | El Norteño</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+</head>
+
+<body>
+
+    <div class="container py-5">
+
+        <div class="card shadow-sm mx-auto" style="max-width: 550px;">
+            <div class="card-body text-center">
+
+                <h2 class="text-danger">Desactivar producto</h2>
+
+                <p class="mt-4">
+                    ¿Estás seguro de que deseas desactivar el producto
+                    <strong>{{ inventario.nombre }}</strong>?
+                </p>
+
+                <p class="text-muted">
+                    El producto dejará de estar activo, pero su información se conservará.
+                </p>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <button type="submit" class="btn btn-danger">
+                    Sí, desactivar
+                </button>
+
+                    <a href="{% url 'inventario:lista' %}" class="btn btn-secondary">
+                    Cancelar
+                </a>
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
+```

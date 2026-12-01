@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historial | Restaurante El Norteño</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 25px;
+        }
+        
+        header {
+            background: #252525;
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+        
+        .pedido {
+            background: white;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ddd;
+        }
+        
+        .estado {
+            color: green;
+            font-weight: bold;
+        }
+        
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px;
+            background: #198754;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Historial de Cocina</h1>
+        <p>Restaurante El Norteño</p>
+    </header>
+
+    {% for preparacion in historial %}
+
+    <div class="pedido">
+
+        <h2>Pedido #{{ preparacion.pedido.id }}</h2>
+
+        <p>
+            <strong>Cliente:</strong> {{ preparacion.pedido.cliente|default:"Cliente general" }}
+        </p>
+
+        <p>
+            <strong>Mesero:</strong> {{ preparacion.pedido.usuario.username }}
+        </p>
+
+        <h3>Productos</h3>
+
+        <ul>
+            {% for detalle in preparacion.pedido.detalles.all %}
+            <li>
+                {{ detalle.producto.nombre }} - Cantidad: {{ detalle.cantidad }}
+            </li>
+            {% endfor %}
+        </ul>
+
+        <p>
+            <strong>Fecha del pedido:</strong> {{ preparacion.pedido.fecha_pedido|date:"d/m/Y H:i" }}
+        </p>
+
+        <p>
+            <strong>Fecha de finalización:</strong> {{ preparacion.fecha_finalizacion|date:"d/m/Y H:i" }}
+        </p>
+
+        <p class="estado">ENTREGADO</p>
+
+    </div>
+
+    {% empty %}
+
+    <div class="pedido">
+        <h3>No hay pedidos en el historial.</h3>
+    </div>
+
+    {% endfor %}
+
+    <a href="{% url 'panel_cocina' %}">Volver a Cocina</a>
+
+</body>
+
+</html>

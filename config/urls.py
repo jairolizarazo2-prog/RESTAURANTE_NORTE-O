@@ -6,6 +6,9 @@ from . import views
 urlpatterns = [
     path('admin/', admin.site.urls),
 
+    # Autenticación
+    path('accounts/', include('django.contrib.auth.urls')),
+
     # Página principal
     path('', views.inicio, name='inicio'),
 
@@ -13,4 +16,7 @@ urlpatterns = [
     path('categorias/', include('categorias.urls')),
     path('productos/', include('productos.urls')),
     path('clientes/', include('clientes.urls')),
+    path('pedidos/', include('pedidos.urls')),
+    path('cocina/', include('cocina.urls')),
+    path('inventario/', include('inventario.urls')),
 ]

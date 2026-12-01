@@ -19,6 +19,8 @@ class InventarioAdmin(admin.ModelAdmin):
 
     list_filter = ('estado',)
 
+    list_editable = ('estado',)
+
 
 @admin.register(MovimientoInventario)
 class MovimientoInventarioAdmin(admin.ModelAdmin):
