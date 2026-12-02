@@ -18,10 +18,10 @@ class Pago(models.Model):
         ('RECHAZADO', 'Rechazado'),
     ]
 
-    venta = models.ForeignKey(
+    venta = models.OneToOneField(
         Venta,
         on_delete=models.PROTECT,
-        related_name='pagos'
+        related_name='pago'
     )
 
     metodo_pago = models.CharField(
