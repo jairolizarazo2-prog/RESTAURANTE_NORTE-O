@@ -1,0 +1,30 @@
+{% extends 'base.html' %} {% block content %}
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-danger text-white">
+            <h4>Confirmar anulación de venta</h4>
+        </div>
+
+        <div class="card-body">
+            <p>¿Estás seguro de que deseas anular esta venta?</p>
+
+            <p><strong>Venta:</strong> #{{ venta.id }}</p>
+            <p><strong>Pedido:</strong> #{{ venta.pedido.id }}</p>
+            <p><strong>Total:</strong> ${{ venta.total }}</p>
+            <p><strong>Estado actual:</strong> {{ venta.estado }}</p>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <button type="submit" class="btn btn-danger">
+                    Confirmar anulación
+                </button>
+
+                <a href="{% url 'ventas:lista' %}" class="btn btn-secondary">
+                    Cancelar
+                </a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

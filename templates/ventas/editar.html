@@ -1,0 +1,44 @@
+```html {% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Editar venta | El Norteño</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+</head>
+
+<body>
+
+    <div class="container py-5">
+
+        <h2>Editar venta</h2>
+        <p class="text-muted">Actualiza la información de la venta.</p>
+
+        <div class="card shadow-sm mt-4">
+            <div class="card-body">
+
+                <form method="POST">
+                    {% csrf_token %} {{ form.as_p }}
+
+                    <button type="submit" class="btn btn-primary">
+                    Guardar cambios
+                </button>
+
+                    <a href="{% url 'ventas:lista' %}" class="btn btn-secondary">
+                    Cancelar
+                </a>
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
+```
