@@ -1,4 +1,4 @@
-from django.db import models
+﻿from django.db import models
 from django.contrib.auth.models import User
 from clientes.models import Cliente
 from productos.models import Producto
@@ -8,7 +8,7 @@ class Pedido(models.Model):
 
     ESTADOS = [
         ('PENDIENTE', 'Pendiente'),
-        ('PREPARANDO', 'En preparación'),
+        ('PREPARANDO', 'En preparaciÃ³n'),
         ('LISTO', 'Listo'),
         ('ENTREGADO', 'Entregado'),
         ('CANCELADO', 'Cancelado'),

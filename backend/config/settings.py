@@ -1,8 +1,7 @@
 from pathlib import Path
 
 # Directorio principal del proyecto
-BASE_DIR = Path(__file__).resolve().parent.parent
-
+BASE_DIR = Path(__file__).resolve().parent.parent.parent
 
 # Configuración de seguridad
 SECRET_KEY = 'django-insecure-1sj8f0_b_+jviv)h)yh%9_r+gl8uq3@-vx=u8&t6ma+g_t2x($'

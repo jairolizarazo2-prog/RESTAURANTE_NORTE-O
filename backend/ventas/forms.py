@@ -1,4 +1,4 @@
-from django.db import models
+﻿from django.db import models
 from django import forms
 from .models import Venta
 from pedidos.models import Pedido

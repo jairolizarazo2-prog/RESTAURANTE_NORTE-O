@@ -1,4 +1,4 @@
-from django.db import models
+﻿from django.db import models
 from pedidos.models import Pedido
 
 
@@ -38,9 +38,9 @@ class Preparacion(models.Model):
     )
 
     def __str__(self):
-        return f'Preparación del pedido #{self.pedido.id}'
+        return f'PreparaciÃ³n del pedido #{self.pedido.id}'
 
     class Meta:
         db_table = 'preparaciones'
-        verbose_name = 'Preparación'
+        verbose_name = 'PreparaciÃ³n'
         verbose_name_plural = 'Preparaciones'
