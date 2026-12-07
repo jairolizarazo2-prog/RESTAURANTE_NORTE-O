@@ -1,0 +1,169 @@
+﻿:root {
+    --cafe: #352016;
+    --vino: #70252b;
+    --vino-oscuro: #4d171c;
+    --dorado: #E6B75C;
+    --crema: #f6f4f1;
+    --blanco: #ffffff;
+    --texto: #343434;
+}
+
+body {
+    background: var(--crema);
+    color: var(--texto);
+    font-family: 'Inter', Arial, sans-serif;
+}
+
+h1, h2, h3, h4, h5 {
+    color: var(--cafe);
+    font-weight: 700;
+}
+
+.navbar, .menu-principal {
+    background: var(--cafe) !important;
+}
+
+.navbar-brand {
+    color: var(--dorado) !important;
+    font-weight: 800;
+}
+
+.nav-link {
+    color: white !important;
+}
+
+.nav-link:hover {
+    color: var(--dorado) !important;
+}
+
+.card, .producto, .tarjeta {
+    background: white;
+    border: 1px solid #eee8df;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(53,32,22,.07);
+    overflow: hidden;
+}
+
+.card-header {
+    background: var(--cafe);
+    color: white;
+    font-weight: 700;
+}
+
+.btn-primary, .btn-principal, .boton-principal {
+    background: var(--vino);
+    border-color: var(--vino);
+    color: white;
+}
+
+.btn-primary:hover, .btn-principal:hover, .boton-principal:hover {
+    background: var(--vino-oscuro);
+    border-color: var(--vino-oscuro);
+    color: white;
+}
+
+.btn-warning {
+    background: var(--dorado);
+    border-color: var(--dorado);
+    color: var(--cafe);
+}
+
+.btn {
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.form-control, .form-select {
+    border: 1px solid #ded7ce;
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--dorado);
+    box-shadow: 0 0 0 .2rem rgba(230,183,92,.2);
+}
+
+.form-label {
+    font-weight: 600;
+    color: var(--cafe);
+}
+
+.table thead th {
+    background: #f0e9df;
+    color: var(--cafe);
+    font-weight: 700;
+    border-bottom: 2px solid #ded2c3;
+}
+
+.table tbody tr:hover {
+    background: #fcf8f2;
+}
+
+.badge {
+    border-radius: 6px;
+    padding: 7px 10px;
+}
+
+.alert {
+    border-radius: 10px;
+}
+
+.portada, header.encabezado {
+    background: linear-gradient(135deg, #352016, #70252b);
+    color: white;
+    padding: 65px 20px;
+}
+
+.portada h1, header.encabezado h1 {
+    color: white;
+    font-weight: 800;
+}
+
+.precio {
+    color: var(--vino);
+    font-weight: 800;
+}
+
+.producto img, .imagen-producto {
+    object-fit: cover;
+}
+
+.pie-pagina, footer {
+    text-align: center;
+}
+
+input, select, textarea {
+    max-width: 100%;
+}
+
+img {
+    max-width: 100%;
+}
+
+@media (max-width: 768px) {
+    .container {
+        max-width: 100%;
+    }
+
+    .table-responsive {
+        overflow-x: auto;
+    }
+
+    .portada {
+        padding: 45px 15px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    h2 {
+        font-size: 23px;
+    }
+
+    .btn {
+        margin-bottom: 3px;
+    }
+}
+

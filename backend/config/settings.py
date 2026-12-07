@@ -65,7 +65,7 @@ ROOT_URLCONF = 'config.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [BASE_DIR / 'templates'],
+        'DIRS': [BASE_DIR / 'frontend' / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -125,10 +125,10 @@ USE_TZ = True
 
 
 # Archivos estaticos
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
 
 STATICFILES_DIRS = [
-    BASE_DIR / 'static',
+    BASE_DIR / 'frontend' / 'static',
 ]
 
 
@@ -158,5 +158,8 @@ MEDIA_ROOT = BASE_DIR / 'backend' / 'media'
 
 # Redireccion despues del inicio de sesion
 LOGIN_REDIRECT_URL = '/'
+
+
+
 
 

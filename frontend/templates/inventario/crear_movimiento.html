@@ -1,0 +1,33 @@
+﻿{% extends 'base.html' %}
+
+{% block title %}Registrar Movimiento | El Norteño{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+    <h1>Registrar movimiento de inventario</h1>
+    <p class="text-muted">Registra entradas o salidas de productos e insumos.</p>
+</div>
+
+<div class="card">
+    <div class="card-body p-4">
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <div class="d-flex gap-2 flex-wrap mt-4">
+                <button type="submit" class="btn btn-principal">
+                    Guardar movimiento
+                </button>
+                <a href="{% url 'inventario:movimientos' %}" class="btn btn-outline-secondary">
+                    Cancelar
+                </a>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

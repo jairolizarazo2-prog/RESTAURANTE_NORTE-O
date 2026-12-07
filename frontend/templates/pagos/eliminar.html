@@ -1,0 +1,23 @@
+﻿{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-danger text-white">
+            <h4>Confirmar anulación de pago</h4>
+        </div>
+        <div class="card-body">
+            <p>¿Estás seguro de que deseas anular este pago?</p>
+            <p><strong>Pago:</strong> #{{ pago.id }}</p>
+            <p><strong>Venta:</strong> #{{ pago.venta.id }}</p>
+            <p><strong>Valor:</strong> ${{ pago.valor }}</p>
+            <p><strong>Estado:</strong> {{ pago.get_estado_display }}</p>
+            <form method="POST">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">Confirmar anulación</button>
+                <a href="{% url 'pagos:lista' %}" class="btn btn-outline-secondary">Cancelar</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

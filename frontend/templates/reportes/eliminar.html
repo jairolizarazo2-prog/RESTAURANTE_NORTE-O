@@ -1,0 +1,33 @@
+﻿{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-danger text-white">
+            <h4>Confirmar eliminación del reporte</h4>
+        </div>
+
+        <div class="card-body">
+            <p>¿Estás seguro de que deseas eliminar este reporte?</p>
+
+            <p><strong>Número:</strong> #{{ reporte.id }}</p>
+            <p><strong>Nombre:</strong> {{ reporte.nombre }}</p>
+            <p><strong>Tipo:</strong> {{ reporte.get_tipo_display }}</p>
+            <p><strong>Fecha:</strong> {{ reporte.fecha_generacion|date:"d/m/Y H:i" }}</p>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <button type="submit" class="btn btn-danger">
+                    Confirmar eliminación
+                </button>
+
+                <a href="{% url 'reportes:lista' %}" class="btn btn-outline-secondary">
+                    Cancelar
+                </a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

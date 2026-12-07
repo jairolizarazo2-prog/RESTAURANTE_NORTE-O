@@ -1,0 +1,45 @@
+﻿{% extends 'base.html' %}
+
+{% block title %}Cancelar Pedido | El Norteño{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+
+        <div class="card">
+            <div class="card-body text-center p-5">
+
+                <h2>Cancelar pedido #{{ pedido.id }}</h2>
+
+                <div class="alert alert-warning mt-4">
+                    ¿Estás seguro de que deseas cancelar este pedido?
+                </div>
+
+                <p>
+                    <strong>Cliente:</strong>
+                    {{ pedido.cliente|default:"Sin cliente" }}
+                </p>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <div class="d-flex justify-content-center flex-wrap gap-2 mt-4">
+                        <button type="submit" class="btn btn-danger">
+                            Confirmar cancelación
+                        </button>
+
+                        <a href="{% url 'pedidos:lista' %}" class="btn btn-outline-secondary">
+                            Volver
+                        </a>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

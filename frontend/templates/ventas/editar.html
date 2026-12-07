@@ -1,0 +1,34 @@
+﻿{% extends 'base.html' %}
+
+{% block title %}Editar Venta | El Norteño{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+    <h1>Editar venta</h1>
+    <p class="text-muted">Actualiza la información de la venta.</p>
+</div>
+
+<div class="card">
+    <div class="card-body p-4">
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <div class="d-flex gap-2 flex-wrap mt-4">
+                <button type="submit" class="btn btn-principal">
+                    Guardar cambios
+                </button>
+
+                <a href="{% url 'ventas:lista' %}" class="btn btn-outline-secondary">
+                    Cancelar
+                </a>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

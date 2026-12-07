@@ -1,0 +1,69 @@
+﻿{% extends 'base.html' %}
+
+{% block title %}Registrar Venta | El Norteño{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+    <h1>Registrar nueva venta</h1>
+    <p class="text-muted">Ingresa la información de la venta.</p>
+</div>
+
+<div class="card">
+    <div class="card-body p-4">
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <div class="d-flex gap-2 flex-wrap mt-4">
+                <button type="submit" class="btn btn-principal">
+                    Guardar venta
+                </button>
+
+                <a href="{% url 'ventas:lista' %}" class="btn btn-outline-secondary">
+                    Cancelar
+                </a>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+{{ pedidos_data|json_script:"pedidos-data" }}
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const pedidos = JSON.parse(
+        document.getElementById('pedidos-data').textContent
+    );
+
+    const pedidoSelect = document.getElementById('id_pedido');
+    const subtotalInput = document.getElementById('id_subtotal');
+    const descuentoInput = document.getElementById('id_descuento');
+    const totalInput = document.getElementById('id_total');
+
+    function calcularVenta() {
+        const pedido = pedidos.find(
+            p => p.id == pedidoSelect.value
+        );
+
+        const subtotal = pedido ? pedido.total : 0;
+        const descuento = parseFloat(descuentoInput.value) || 0;
+
+        subtotalInput.value = subtotal.toFixed(2);
+
+        const total = Math.max(0, subtotal - descuento);
+
+        totalInput.value = total.toFixed(2);
+    }
+
+    pedidoSelect.addEventListener('change', calcularVenta);
+    descuentoInput.addEventListener('input', calcularVenta);
+
+    calcularVenta();
+</script>
+{% endblock %}
