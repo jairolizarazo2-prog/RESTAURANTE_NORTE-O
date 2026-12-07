@@ -1,0 +1,390 @@
+﻿.postman
+backend
+frontend
+postman
+static
+templates
+.env
+.gitignore
+actualizar_catalogo.py
+actualizar_cliente.py
+actualizar_pagos.py
+agregar_rutas_cliente.py
+aplicar_roles.py
+asignar_imagenes.py
+boton_pago.py
+cargar_productos_prueba.py
+cargar_recetas.py
+completar_historial.py
+conectar_pago_cliente.py
+corregir_ingresos.py
+corregir_panel.py
+corregir_ventas.py
+crear_panel_admin.py
+crear_panel_pagos.py
+crear_permisos.py
+crear_usuarios_prueba.py
+historial_cliente.py
+informe_plantillas.txt
+integrar_ventas.py
+limpiar_inventario.py
+manage.py
+plantillas_completas.txt
+probar_api_roles.py
+probar_cliente.py
+reemplazar_catalogo.py
+registrar_30_insumos.py
+REPORTE_API.txt
+requirements.txt
+respaldo_productos.json
+.postman\resources.yaml
+backend\api
+backend\categorias
+backend\clientes
+backend\cocina
+backend\config
+backend\inventario
+backend\media
+backend\norteno_menu_recetas
+backend\pagos
+backend\pedidos
+backend\productos
+backend\reportes
+backend\usuarios
+backend\ventas
+backend\api\permissions.py
+backend\api\serializers.py
+backend\api\serializers_respaldo.py
+backend\api\urls.py
+backend\api\views.py
+backend\api\views_respaldo.py
+backend\api\__init__.py
+backend\categorias\migrations
+backend\categorias\admin.py
+backend\categorias\apps.py
+backend\categorias\forms.py
+backend\categorias\models.py
+backend\categorias\tests.py
+backend\categorias\urls.py
+backend\categorias\views.py
+backend\categorias\__init__.py
+backend\categorias\migrations\0001_initial.py
+backend\categorias\migrations\0002_alter_categoria_id.py
+backend\categorias\migrations\__init__.py
+backend\clientes\clientes
+backend\clientes\migrations
+backend\clientes\admin.py
+backend\clientes\apps.py
+backend\clientes\forms.py
+backend\clientes\models.py
+backend\clientes\tests.py
+backend\clientes\urls.py
+backend\clientes\views.py
+backend\clientes\__init__.py
+backend\clientes\clientes\forms.py
+backend\clientes\migrations\0001_initial.py
+backend\clientes\migrations\0002_cliente_usuario_alter_cliente_id.py
+backend\clientes\migrations\__init__.py
+backend\cocina\migrations
+backend\cocina\templates
+backend\cocina\admin.py
+backend\cocina\apps.py
+backend\cocina\models.py
+backend\cocina\tests.py
+backend\cocina\urls.py
+backend\cocina\views.py
+backend\cocina\__init__.py
+backend\cocina\migrations\0001_initial.py
+backend\cocina\migrations\0002_alter_preparacion_options_and_more.py
+backend\cocina\migrations\__init__.py
+backend\cocina\templates\cocina
+backend\cocina\templates\cocina\historial.html
+backend\cocina\templates\cocina\panel.html
+backend\cocina\templates\cocina\panel.html.20261207_084733.bak
+backend\config\asgi.py
+backend\config\settings.py
+backend\config\urls.py
+backend\config\views.py
+backend\config\wsgi.py
+backend\config\__init__.py
+backend\inventario\migrations
+backend\inventario\admin.py
+backend\inventario\apps.py
+backend\inventario\forms.py
+backend\inventario\models.py
+backend\inventario\tests.py
+backend\inventario\urls.py
+backend\inventario\views.py
+backend\inventario\__init__.py
+backend\inventario\migrations\0001_initial.py
+backend\inventario\migrations\0002_alter_inventario_id_alter_movimientoinventario_id.py
+backend\inventario\migrations\__init__.py
+backend\media\productos
+backend\media\productos\ajiaco_boyacense.jpg
+backend\media\productos\almojabana.jpg
+backend\media\productos\arepa_boyacense.jpg
+backend\media\productos\arepa_maiz_pelao.jpg
+backend\media\productos\arroz_blanco.jpg
+backend\media\productos\arroz_con_leche.jpg
+backend\media\productos\avena.jpg
+backend\media\productos\brevas_arequipe.jpg
+backend\media\productos\caldo_costilla.jpg
+backend\media\productos\carne_llanera.jpg
+backend\media\productos\changua_boyacense.jpg
+backend\media\productos\chocolate.jpg
+backend\media\productos\cocido_boyacense.jpg
+backend\media\productos\cuajada_melao.jpg
+backend\media\productos\dulce_leche.jpg
+backend\media\productos\ensalada_fresca.jpg
+backend\media\productos\envuelto_maiz.jpg
+backend\media\productos\garulla_boyacense.jpg
+backend\media\productos\jugos_naturales.jpg
+backend\media\productos\limonada_natural.jpg
+backend\media\productos\lomo_cerdo.jpg
+backend\media\productos\masato_boyacense.jpg
+backend\media\productos\mute_boyacense.jpg
+backend\media\productos\papa_criolla.jpg
+backend\media\productos\pechuga_plancha.jpg
+backend\media\productos\platano_maduro.jpg
+backend\media\productos\postre_natas.jpg
+backend\media\productos\sobrebarriga_salsa.jpg
+backend\media\productos\trucha_ajillo.jpg
+backend\media\productos\yuca.jpg
+backend\norteno_menu_recetas\migrations
+backend\norteno_menu_recetas\templates
+backend\norteno_menu_recetas\admin.py
+backend\norteno_menu_recetas\apps.py
+backend\norteno_menu_recetas\forms.py
+backend\norteno_menu_recetas\models.py
+backend\norteno_menu_recetas\tests.py
+backend\norteno_menu_recetas\urls.py
+backend\norteno_menu_recetas\views.py
+backend\norteno_menu_recetas\__init__.py
+backend\norteno_menu_recetas\migrations\0001_initial.py
+backend\norteno_menu_recetas\migrations\__init__.py
+backend\norteno_menu_recetas\templates\norteno_menu_recetas
+backend\norteno_menu_recetas\templates\norteno_menu_recetas\eliminar.html
+backend\norteno_menu_recetas\templates\norteno_menu_recetas\formulario.html
+backend\norteno_menu_recetas\templates\norteno_menu_recetas\lista.html
+backend\pagos\migrations
+backend\pagos\admin.py
+backend\pagos\apps.py
+backend\pagos\forms.py
+backend\pagos\models.py
+backend\pagos\tests.py
+backend\pagos\urls.py
+backend\pagos\views.py
+backend\pagos\__init__.py
+backend\pagos\migrations\0001_initial.py
+backend\pagos\migrations\0002_alter_pago_id.py
+backend\pagos\migrations\0003_alter_pago_venta.py
+backend\pagos\migrations\__init__.py
+backend\pedidos\migrations
+backend\pedidos\pedidos
+backend\pedidos\admin.py
+backend\pedidos\apps.py
+backend\pedidos\forms.py
+backend\pedidos\models.py
+backend\pedidos\tests.py
+backend\pedidos\urls.py
+backend\pedidos\views.py
+backend\pedidos\__init__.py
+backend\pedidos\migrations\0001_initial.py
+backend\pedidos\migrations\0002_detallepedido_nombre_producto_historico_and_more.py
+backend\pedidos\migrations\__init__.py
+backend\pedidos\pedidos\forms.py
+backend\productos\migrations
+backend\productos\productos
+backend\productos\admin.py
+backend\productos\apps.py
+backend\productos\cocido.jpe
+backend\productos\cocido.jpg.jpe
+backend\productos\forms.py
+backend\productos\models.py
+backend\productos\tests.py
+backend\productos\urls.py
+backend\productos\views.py
+backend\productos\__init__.py
+backend\productos\migrations\0001_initial.py
+backend\productos\migrations\0002_alter_producto_options_remove_producto_codigo_and_more.py
+backend\productos\migrations\0003_alter_producto_id.py
+backend\productos\migrations\__init__.py
+backend\productos\productos\productos
+backend\productos\productos\productos\urls.py
+backend\reportes\migrations
+backend\reportes\admin.py
+backend\reportes\apps.py
+backend\reportes\forms.py
+backend\reportes\models.py
+backend\reportes\tests.py
+backend\reportes\urls.py
+backend\reportes\views.py
+backend\reportes\__init__.py
+backend\reportes\migrations\0001_initial.py
+backend\reportes\migrations\0002_alter_reporte_id.py
+backend\reportes\migrations\__init__.py
+backend\usuarios\migrations
+backend\usuarios\admin.py
+backend\usuarios\apps.py
+backend\usuarios\decorators.py
+backend\usuarios\models.py
+backend\usuarios\signals.py
+backend\usuarios\tests.py
+backend\usuarios\views.py
+backend\usuarios\__init__.py
+backend\usuarios\migrations\0001_initial.py
+backend\usuarios\migrations\0002_alter_perfilusuario_id_alter_perfilusuario_rol.py
+backend\usuarios\migrations\__init__.py
+backend\ventas\migrations
+backend\ventas\admin.py
+backend\ventas\apps.py
+backend\ventas\forms.py
+backend\ventas\models.py
+backend\ventas\tests.py
+backend\ventas\urls.py
+backend\ventas\views.py
+backend\ventas\__init__.py
+backend\ventas\migrations\0001_initial.py
+backend\ventas\migrations\0002_alter_venta_id.py
+backend\ventas\migrations\__init__.py
+frontend\css
+frontend\img
+frontend\js
+frontend\pages
+postman\collections
+postman\documents
+postman\environments
+postman\flows
+postman\globals
+postman\mocks
+postman\specs
+postman\collections\RESTAURANTE EL NORTEÑO -  API final
+postman\collections\RESTAURANTE EL NORTEÑO -  API final\.resources
+postman\collections\RESTAURANTE EL NORTEÑO -  API final\01 - GET categorías.request.yaml
+postman\collections\RESTAURANTE EL NORTEÑO -  API final\02 - GET productos.request.yaml
+postman\collections\RESTAURANTE EL NORTEÑO -  API final\03 - GET clientes.request.yaml
+postman\collections\RESTAURANTE EL NORTEÑO -  API final\04 - GET usuarios.request.yaml
+postman\collections\RESTAURANTE EL NORTEÑO -  API final\05 - GET perfiles.request.yaml
+postman\collections\RESTAURANTE EL NORTEÑO -  API final\06 - GET pedidos.request.yaml
+postman\collections\RESTAURANTE EL NORTEÑO -  API final\07 - GET cocina.request.yaml
+postman\collections\RESTAURANTE EL NORTEÑO -  API final\08 - GET inventario.request.yaml
+postman\collections\RESTAURANTE EL NORTEÑO -  API final\09 - GET movimiento de inventario.request.yaml
+postman\collections\RESTAURANTE EL NORTEÑO -  API final\10 - GET ventas.request.yaml
+postman\collections\RESTAURANTE EL NORTEÑO -  API final\11 - GET pagos.request.yaml
+postman\collections\RESTAURANTE EL NORTEÑO -  API final\12 - GET reportes.request.yaml
+postman\collections\RESTAURANTE EL NORTEÑO -  API final\13 - POST categoría.request.yaml
+postman\collections\RESTAURANTE EL NORTEÑO -  API final\14 - POST producto.request.yaml
+postman\collections\RESTAURANTE EL NORTEÑO -  API final\15 - POST cliente.request.yaml
+postman\collections\RESTAURANTE EL NORTEÑO -  API final\16 - POST usuario.request.yaml
+postman\collections\RESTAURANTE EL NORTEÑO -  API final\17 - POST perfiles.request.yaml
+postman\collections\RESTAURANTE EL NORTEÑO -  API final\18 - POST pedido.request.yaml
+postman\collections\RESTAURANTE EL NORTEÑO -  API final\19 - POST cocina.request.yaml
+postman\collections\RESTAURANTE EL NORTEÑO -  API final\20 - POST inventario.request.yaml
+postman\collections\RESTAURANTE EL NORTEÑO -  API final\21 - POST movimiento de inventario.request.yaml
+postman\collections\RESTAURANTE EL NORTEÑO -  API final\22 - POST venta.request.yaml
+postman\collections\RESTAURANTE EL NORTEÑO -  API final\23 - POST pago.request.yaml
+postman\collections\RESTAURANTE EL NORTEÑO -  API final\24 - POST reporte.request.yaml
+postman\collections\RESTAURANTE EL NORTEÑO -  API final\25 - PATCH categoría.request.yaml
+postman\collections\RESTAURANTE EL NORTEÑO -  API final\26 - PATCH producto.request.yaml
+postman\collections\RESTAURANTE EL NORTEÑO -  API final\27 - PATCH cliente.request.yaml
+postman\collections\RESTAURANTE EL NORTEÑO -  API final\28 - PATCH usuario.request.yaml
+postman\collections\RESTAURANTE EL NORTEÑO -  API final\29 - PATCH perfiles.request.yaml
+postman\collections\RESTAURANTE EL NORTEÑO -  API final\30 - PATCH pedido.request.yaml
+postman\collections\RESTAURANTE EL NORTEÑO -  API final\31 - PATCH cocina.request.yaml
+postman\collections\RESTAURANTE EL NORTEÑO -  API final\32 - PATCH inventario.request.yaml
+postman\collections\RESTAURANTE EL NORTEÑO -  API final\33 - PATCH movimiento de inventario.request.yaml
+postman\collections\RESTAURANTE EL NORTEÑO -  API final\34 - PATCH venta.request.yaml
+postman\collections\RESTAURANTE EL NORTEÑO -  API final\35 - PATCH pago.request.yaml
+postman\collections\RESTAURANTE EL NORTEÑO -  API final\36 - PATCH reporte.request.yaml
+postman\collections\RESTAURANTE EL NORTEÑO -  API final\37 - DELETE categoría.request.yaml
+postman\collections\RESTAURANTE EL NORTEÑO -  API final\38 - DELETE producto.request.yaml
+postman\collections\RESTAURANTE EL NORTEÑO -  API final\39 - DELETE cliente.request.yaml
+postman\collections\RESTAURANTE EL NORTEÑO -  API final\40 - DELETE usuario.request.yaml
+postman\collections\RESTAURANTE EL NORTEÑO -  API final\41 - DELETE perfiles.request.yaml
+postman\collections\RESTAURANTE EL NORTEÑO -  API final\42 - DELETE pedido.request.yaml
+postman\collections\RESTAURANTE EL NORTEÑO -  API final\43 - DELETE cocina.request.yaml
+postman\collections\RESTAURANTE EL NORTEÑO -  API final\44 - DELETE inventario.request.yaml
+postman\collections\RESTAURANTE EL NORTEÑO -  API final\45 - DELETE movimiento de inventario.request.yaml
+postman\collections\RESTAURANTE EL NORTEÑO -  API final\46 - DELETE venta.request.yaml
+postman\collections\RESTAURANTE EL NORTEÑO -  API final\47 - DELETE pago.request.yaml
+postman\collections\RESTAURANTE EL NORTEÑO -  API final\48 - DELETE reporte.request.yaml
+postman\collections\RESTAURANTE EL NORTEÑO -  API final\.resources\definition.yaml
+postman\environments\New Environment.environment.yaml
+postman\globals\workspace.globals.yaml
+static\css
+static\img
+static\js
+static\css\estilos.css
+static\css\estilos.css.bak
+static\img\categorias
+templates\categorias
+templates\clientes
+templates\inventario
+templates\movimientos
+templates\pagos
+templates\pedidos
+templates\productos
+templates\registration
+templates\reportes
+templates\ventas
+templates\base.html
+templates\base.html.bak
+templates\base_backup.html
+templates\base_respaldo.html
+templates\inicio.bak
+templates\inicio.html
+templates\inicio_respaldo_20261207_092106.html
+templates\inicio_respaldo_menu_fijo_20261207_092419.html
+templates\inicio_respaldo_nosotros_footer_20261207_092727.html
+templates\panel_administrativo.bak
+templates\panel_administrativo.html
+templates\categorias\crear.html
+templates\categorias\detalle.html
+templates\categorias\editar.html
+templates\categorias\eliminar.html
+templates\categorias\lista.html
+templates\clientes\crear.html
+templates\clientes\detalle.html
+templates\clientes\editar.html
+templates\clientes\eliminar.html
+templates\clientes\lista.html
+templates\inventario\crear.html
+templates\inventario\crear_movimiento.html
+templates\inventario\editar.html
+templates\inventario\eliminar.html
+templates\inventario\lista.html
+templates\inventario\movimientos.html
+templates\pagos\crear.html
+templates\pagos\editar.html
+templates\pagos\eliminar.html
+templates\pagos\lista.html
+templates\pagos\mis_pagos.html
+templates\pagos\pagar_pedido.html
+templates\pagos\panel.html
+templates\pedidos\carrito_cliente.html
+templates\pedidos\crear.html
+templates\pedidos\detalle.html
+templates\pedidos\detalle_mi_pedido.html
+templates\pedidos\editar.html
+templates\pedidos\eliminar.html
+templates\pedidos\lista.html
+templates\pedidos\menu_cliente.html
+templates\pedidos\mis_pedidos.html
+templates\productos\catalogo.html
+templates\productos\catalogo.html.bak
+templates\productos\crear.html
+templates\productos\detalle.html
+templates\productos\editar.html
+templates\productos\eliminar.html
+templates\productos\lista.html
+templates\productos\por_categoria.html
+templates\registration\login.html
+templates\reportes\crear.html
+templates\reportes\editar.html
+templates\reportes\eliminar.html
+templates\reportes\lista.html
+templates\reportes\panel.html
+templates\ventas\crear.html
+templates\ventas\editar.html
+templates\ventas\eliminar.html
+templates\ventas\lista.html
