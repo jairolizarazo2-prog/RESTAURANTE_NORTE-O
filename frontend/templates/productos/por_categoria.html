@@ -35,7 +35,7 @@
         <div class="col-md-4 col-sm-6">
             <div class="card producto">
                 {% if producto.imagen %}
-                    <img src="{{ producto.imagen.url }}" class="imagen-producto" alt="{{ producto.nombre }}">
+                    <img src="{{ producto.imagen_frontend }}" class="imagen-producto" alt="{{ producto.nombre }}">
                 {% endif %}
 
                 <div class="card-body">
@@ -59,6 +59,7 @@
 
 </body>
 </html>
+
 
 
 

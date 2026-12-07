@@ -45,7 +45,7 @@
 
                     <td>
                         {% if producto.imagen %}
-                            <img src="{{ producto.imagen.url }}"
+                            <img src="{{ producto.imagen_frontend }}"
                                  width="60" height="60"
                                  style="object-fit:cover;border-radius:9px;"
                                  alt="{{ producto.nombre }}">
@@ -108,5 +108,6 @@
 </div>
 
 {% endblock %}
+
 
 

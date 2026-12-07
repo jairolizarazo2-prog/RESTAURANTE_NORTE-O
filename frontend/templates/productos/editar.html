@@ -51,7 +51,7 @@
                     <div class="mb-3">
                         <label class="form-label">FotografÃ­a del producto</label> {% if producto.imagen %}
                         <div class="mb-2">
-                            <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}" width="120" class="rounded">
+                            <img src="{{ producto.imagen_frontend }}" alt="{{ producto.nombre }}" width="120" class="rounded">
                         </div>
                         {% endif %} {{ form.imagen }}
                     </div>
@@ -83,5 +83,6 @@
 </body>
 
 </html>
+
 
 

@@ -94,3 +94,6 @@ respaldo_productos.json
 .postman/
 postman/environments/
 postman/globals/
+
+# Copias de seguridad locales
+backups/

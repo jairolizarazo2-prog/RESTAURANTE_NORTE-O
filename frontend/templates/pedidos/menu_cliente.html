@@ -75,7 +75,7 @@ Ver mi carrito
 <div class="col-xl-4 col-md-6">
 <div class="card producto">
 {% if producto.imagen %}
-<img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}">
+<img src="{{ producto.imagen_frontend }}" alt="{{ producto.nombre }}">
 {% else %}
 <div class="imagen-vacia">🍽️</div>
 {% endif %}
@@ -110,3 +110,4 @@ Ver mi carrito
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
+
