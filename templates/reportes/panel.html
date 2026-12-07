@@ -1,4 +1,4 @@
-{% extends 'base.html' %} {% block content %}
+﻿{% extends 'base.html' %} {% block content %}
 
 <div class="container-fluid mt-4">
 
@@ -8,11 +8,53 @@
             <p class="text-muted">Restaurante El Norteño</p>
         </div>
 
-        <a href="{% url 'reportes:lista' %}" class="btn btn-secondary">
+        <a href="{% url 'reportes:lista' %}" class="btn btn-outline-secondary">
             Historial de reportes
+        </a>
+        <a href="{% url 'reportes:exportar_excel' %}?fecha_desde={{ fecha_desde }}&fecha_hasta={{ fecha_hasta }}"
+           class="btn btn-principal">
+            Descargar Excel
+        </a>
+
+        <a href="{% url 'reportes:exportar_pdf' %}?fecha_desde={{ fecha_desde }}&fecha_hasta={{ fecha_hasta }}"
+           class="btn btn-danger">
+            Descargar PDF
         </a>
     </div>
 
+    <!-- FILTRO POR FECHAS -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">Consultar estadísticas por período</h5>
+        </div>
+        <div class="card-body">
+            <form method="GET" class="row g-3 align-items-end">
+                <div class="col-md-4">
+                    <label class="form-label">Fecha desde</label>
+                    <input type="date" name="fecha_desde"
+                           class="form-control"
+                           value="{{ fecha_desde }}" required>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Fecha hasta</label>
+                    <input type="date" name="fecha_hasta"
+                           class="form-control"
+                           value="{{ fecha_hasta }}" required>
+                </div>
+
+                <div class="col-md-4 d-flex gap-2">
+                    <button type="submit" class="btn btn-principal">
+                        Consultar
+                    </button>
+                    <a href="{% url 'reportes:panel' %}"
+                       class="btn btn-outline-secondary">
+                        Limpiar
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
     <!-- INDICADORES GENERALES -->
 
     <div class="row g-3 mb-4">
@@ -178,7 +220,7 @@
                         <tbody>
                             {% for producto in productos_mas_vendidos %}
                             <tr>
-                                <td>{{ producto.producto__nombre }}</td>
+                                <td>{{ producto.nombre_producto_historico }}</td>
                                 <td>{{ producto.cantidad_vendida }}</td>
                                 <td>${{ producto.ingresos|floatformat:0 }}</td>
                             </tr>
@@ -347,3 +389,5 @@
 </div>
 
 {% endblock %}
+
+

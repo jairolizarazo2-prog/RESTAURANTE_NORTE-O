@@ -67,7 +67,15 @@ class DetallePedido(models.Model):
 
     producto = models.ForeignKey(
         Producto,
-        on_delete=models.PROTECT
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True
+    )
+
+    nombre_producto_historico = models.CharField(
+        max_length=200,
+        blank=True,
+        default=''
     )
 
     cantidad = models.PositiveIntegerField(
@@ -84,7 +92,8 @@ class DetallePedido(models.Model):
         return self.cantidad * self.precio_unitario
 
     def __str__(self):
-        return f'{self.producto.nombre} - {self.cantidad}'
+        nombre = self.nombre_producto_historico or (self.producto.nombre if self.producto else 'Producto eliminado')
+        return f'{nombre} - {self.cantidad}'
 
     class Meta:
         db_table = 'detalles_pedido'

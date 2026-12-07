@@ -1,4 +1,4 @@
-{% load static %}
+﻿{% load static %}
 <!DOCTYPE html>
 <html lang="es">
 
@@ -24,7 +24,7 @@
                 </h1>
 
                 <p class="fs-5">
-                    ¿Estás seguro de que deseas desactivar el producto?
+                    Â¿EstÃ¡s seguro de que deseas desactivar el producto?
                 </p>
 
                 <h4 class="fw-bold mb-4">
@@ -32,17 +32,17 @@
                 </h4>
 
                 <div class="alert alert-warning">
-                    El producto dejará de estar activo, pero su información permanecerá guardada en el sistema.
+                    El producto dejarÃ¡ de estar activo, pero su informaciÃ³n permanecerÃ¡ guardada en el sistema.
                 </div>
 
                 <form method="POST">
                     {% csrf_token %}
 
                     <button type="submit" class="btn btn-danger">
-                    Sí, desactivar
+                    SÃ­, desactivar
                 </button>
 
-                    <a href="{% url 'productos:listar' %}" class="btn btn-secondary">
+                    <a href="{% url 'productos:listar' %}" class="btn btn-outline-secondary">
                     Cancelar
                 </a>
 
@@ -57,3 +57,5 @@
 </body>
 
 </html>
+
+

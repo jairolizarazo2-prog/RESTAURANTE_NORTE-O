@@ -1,0 +1,21 @@
+$kind: http-request
+url: http://127.0.0.1:8000/api/ventas/8/
+method: GET
+body:
+  type: json
+  content: "{\r
+
+    \    \"id\": 8,\r
+
+    \    \"total\": \"18000.00\",\r
+
+    \    \"estado\": \"PAGADA\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("10 - GET ventas: HTTP 200", function () { pm.response.to.have.status(200); });
+      pm.test("Respuesta JSON válida", function () { pm.response.to.be.json; });
+    language: text/javascript
+order: 10000

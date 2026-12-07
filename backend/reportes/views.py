@@ -1,4 +1,11 @@
+from usuarios.decorators import roles_permitidos
 from datetime import datetime, time, timedelta
+from django.http import HttpResponse
+from openpyxl import Workbook
+from reportlab.lib import colors
+from reportlab.lib.pagesizes import letter, landscape
+from reportlab.platypus import SimpleDocTemplate, Table, TableStyle, Paragraph, Spacer
+from reportlab.lib.styles import getSampleStyleSheet
 
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
@@ -24,74 +31,102 @@ from inventario.models import Inventario
 # =====================================================
 
 @login_required
+@roles_permitidos('ADMINISTRADOR')
 def panel_reportes(request):
 
     hoy = timezone.localdate()
-    inicio_mes = hoy.replace(day=1)
 
-    # Crear limites de fechas respetando America/Bogota
-    inicio_hoy = timezone.make_aware(
-        datetime.combine(hoy, time.min)
+    fecha_desde_texto = request.GET.get(
+        'fecha_desde',
+        hoy.replace(day=1).isoformat()
     )
 
-    fin_hoy = timezone.make_aware(
-        datetime.combine(hoy + timedelta(days=1), time.min)
+    fecha_hasta_texto = request.GET.get(
+        'fecha_hasta',
+        hoy.isoformat()
     )
 
-    inicio_mes_fecha = timezone.make_aware(
-        datetime.combine(inicio_mes, time.min)
+    try:
+        fecha_desde = datetime.strptime(
+            fecha_desde_texto, '%Y-%m-%d'
+        ).date()
+
+        fecha_hasta = datetime.strptime(
+            fecha_hasta_texto, '%Y-%m-%d'
+        ).date()
+
+        if fecha_desde > fecha_hasta:
+            raise ValueError
+
+    except ValueError:
+        fecha_desde = hoy.replace(day=1)
+        fecha_hasta = hoy
+        messages.error(request, 'Selecciona un rango de fechas válido.')
+
+    inicio_periodo = timezone.make_aware(
+        datetime.combine(fecha_desde, time.min)
     )
 
-    inicio_mes_siguiente = (
-        inicio_mes.replace(day=28) + timedelta(days=4)
-    ).replace(day=1)
-
-    fin_mes = timezone.make_aware(
-        datetime.combine(inicio_mes_siguiente, time.min)
+    fin_periodo = timezone.make_aware(
+        datetime.combine(fecha_hasta + timedelta(days=1), time.min)
     )
 
-    # Solo ventas pagadas
-    ventas_pagadas = Venta.objects.filter(estado='PAGADA')
+    ventas_periodo = Venta.objects.filter(
+        fecha_venta__gte=inicio_periodo,
+        fecha_venta__lt=fin_periodo
+    )
 
-    # Indicadores generales
+    ventas_pagadas = ventas_periodo.filter(estado='PAGADA')
+
     total_ingresos = (
         ventas_pagadas.aggregate(total=Sum('total'))['total'] or 0
     )
 
     cantidad_ventas = ventas_pagadas.count()
 
-    ventas_pendientes = Venta.objects.filter(
+    ventas_pendientes = ventas_periodo.filter(
         estado='PENDIENTE'
     ).count()
 
-    ventas_anuladas = Venta.objects.filter(
+    ventas_anuladas = ventas_periodo.filter(
         estado='ANULADA'
     ).count()
 
-    # Ingresos de hoy
-    ingresos_hoy = ventas_pagadas.filter(
-        fecha_venta__gte=inicio_hoy,
-        fecha_venta__lt=fin_hoy
-    ).aggregate(total=Sum('total'))['total'] or 0
-
-    # Ingresos del mes
-    ingresos_mes = ventas_pagadas.filter(
-        fecha_venta__gte=inicio_mes_fecha,
-        fecha_venta__lt=fin_mes
-    ).aggregate(total=Sum('total'))['total'] or 0
-
-    # Ventas de los ultimos siete dias
-    fecha_inicio = hoy - timedelta(days=6)
-
-    inicio_siete_dias = timezone.make_aware(
-        datetime.combine(fecha_inicio, time.min)
+    # Los ingresos se calculan según la fecha de aprobación del pago.
+    pagos_aprobados = Pago.objects.filter(
+        estado='APROBADO',
+        venta__estado='PAGADA'
     )
 
+    inicio_hoy = timezone.make_aware(
+        datetime.combine(hoy, time.min)
+    )
+    fin_hoy = timezone.make_aware(
+        datetime.combine(hoy + timedelta(days=1), time.min)
+    )
+
+    ingresos_hoy = pagos_aprobados.filter(
+        fecha_pago__gte=inicio_hoy,
+        fecha_pago__lt=fin_hoy
+    ).aggregate(total=Sum('valor'))['total'] or 0
+
+    inicio_mes = hoy.replace(day=1)
+
+    inicio_mes_fecha = timezone.make_aware(
+        datetime.combine(inicio_mes, time.min)
+    )
+
+    fin_mes_fecha = timezone.make_aware(
+        datetime.combine(hoy + timedelta(days=1), time.min)
+    )
+
+    ingresos_mes = pagos_aprobados.filter(
+        fecha_pago__gte=inicio_mes_fecha,
+        fecha_pago__lt=fin_mes_fecha
+    ).aggregate(total=Sum('valor'))['total'] or 0
+
     ventas_diarias = (
-        ventas_pagadas.filter(
-            fecha_venta__gte=inicio_siete_dias,
-            fecha_venta__lt=fin_hoy
-        )
+        ventas_pagadas
         .annotate(dia=TruncDate('fecha_venta'))
         .values('dia')
         .annotate(
@@ -100,20 +135,10 @@ def panel_reportes(request):
         )
         .order_by('dia')
     )
-    # Ventas mensuales de los últimos doce meses
-    fecha_inicio_mes = hoy - timedelta(days=365)
 
-    inicio_doce_meses = timezone.make_aware(
-        datetime.combine(
-            fecha_inicio_mes.replace(day=1),
-            time.min
-        )
-    )
-
-    registros_mensuales = ventas_pagadas.filter(
-        fecha_venta__gte=inicio_doce_meses,
-        fecha_venta__lt=fin_hoy
-    ).values('fecha_venta', 'total').order_by('fecha_venta')
+    registros_mensuales = ventas_pagadas.values(
+        'fecha_venta', 'total'
+    ).order_by('fecha_venta')
 
     resumen_mensual = {}
 
@@ -132,13 +157,14 @@ def panel_reportes(request):
         resumen_mensual[clave]['ingresos'] += registro['total']
 
     ventas_mensuales = list(resumen_mensual.values())
-    
-    # Productos mas vendidos
+
     productos_mas_vendidos = (
         DetallePedido.objects.filter(
-            pedido__venta__estado='PAGADA'
+            pedido__venta__estado='PAGADA',
+            pedido__venta__fecha_venta__gte=inicio_periodo,
+            pedido__venta__fecha_venta__lt=fin_periodo
         )
-        .values('producto__nombre')
+        .values('nombre_producto_historico')
         .annotate(
             cantidad_vendida=Sum('cantidad'),
             ingresos=Sum(
@@ -154,11 +180,12 @@ def panel_reportes(request):
         .order_by('-cantidad_vendida')[:10]
     )
 
-    # Metodos de pago
     metodos_pago = (
         Pago.objects.filter(
             estado='APROBADO',
-            venta__estado='PAGADA'
+            venta__estado='PAGADA',
+            venta__fecha_venta__gte=inicio_periodo,
+            venta__fecha_venta__lt=fin_periodo
         )
         .values('metodo_pago')
         .annotate(
@@ -168,14 +195,12 @@ def panel_reportes(request):
         .order_by('-total')
     )
 
-    # Estado de las ventas
     estados_ventas = (
-        Venta.objects.values('estado')
+        ventas_periodo.values('estado')
         .annotate(cantidad=Count('id'))
         .order_by('estado')
     )
 
-    # Inventario
     inventarios = Inventario.objects.filter(
         estado=True
     ).order_by('nombre')
@@ -184,7 +209,6 @@ def panel_reportes(request):
         cantidad__lte=F('stock_minimo')
     ).count()
 
-    # Datos para el panel
     context = {
         'total_ingresos': total_ingresos,
         'cantidad_ventas': cantidad_ventas,
@@ -199,20 +223,18 @@ def panel_reportes(request):
         'estados_ventas': estados_ventas,
         'inventarios': inventarios,
         'productos_stock_bajo': productos_stock_bajo,
+        'fecha_desde': fecha_desde_texto,
+        'fecha_hasta': fecha_hasta_texto,
     }
 
-    return render(
-        request,
-        'reportes/panel.html',
-        context
-    )
-
+    return render(request, 'reportes/panel.html', context)
 
 # =====================================================
 # LISTAR REPORTES
 # =====================================================
 
 @login_required
+@roles_permitidos('ADMINISTRADOR')
 def lista_reportes(request):
 
     reportes = Reporte.objects.select_related(
@@ -231,6 +253,7 @@ def lista_reportes(request):
 # =====================================================
 
 @login_required
+@roles_permitidos('ADMINISTRADOR')
 def crear_reporte(request):
 
     if request.method == 'POST':
@@ -265,6 +288,7 @@ def crear_reporte(request):
 # =====================================================
 
 @login_required
+@roles_permitidos('ADMINISTRADOR')
 def editar_reporte(request, pk):
 
     reporte = get_object_or_404(
@@ -308,6 +332,7 @@ def editar_reporte(request, pk):
 # =====================================================
 
 @login_required
+@roles_permitidos('ADMINISTRADOR')
 def eliminar_reporte(request, pk):
 
     reporte = get_object_or_404(
@@ -331,3 +356,215 @@ def eliminar_reporte(request, pk):
         'reportes/eliminar.html',
         {'reporte': reporte}
     )
+
+# =====================================================
+# EXPORTAR REPORTE A EXCEL
+# =====================================================
+
+@login_required
+@roles_permitidos('ADMINISTRADOR')
+def exportar_excel(request):
+
+    hoy = timezone.localdate()
+
+    try:
+        fecha_desde = datetime.strptime(
+            request.GET.get('fecha_desde', hoy.replace(day=1).isoformat()),
+            '%Y-%m-%d'
+        ).date()
+
+        fecha_hasta = datetime.strptime(
+            request.GET.get('fecha_hasta', hoy.isoformat()),
+            '%Y-%m-%d'
+        ).date()
+
+        if fecha_desde > fecha_hasta:
+            raise ValueError
+
+    except ValueError:
+        messages.error(request, 'El rango de fechas no es válido.')
+        return redirect('reportes:panel')
+
+    inicio = timezone.make_aware(
+        datetime.combine(fecha_desde, time.min)
+    )
+
+    fin = timezone.make_aware(
+        datetime.combine(fecha_hasta + timedelta(days=1), time.min)
+    )
+
+    ventas = Venta.objects.filter(
+        estado='PAGADA',
+        fecha_venta__gte=inicio,
+        fecha_venta__lt=fin
+    ).select_related('pedido__cliente').order_by('fecha_venta')
+
+    libro = Workbook()
+    hoja = libro.active
+    hoja.title = "Reporte de ventas"
+
+    hoja.append(["RESTAURANTE EL NORTEÑO"])
+    hoja.append(["REPORTE DE VENTAS"])
+    hoja.append(["Desde", fecha_desde.strftime('%d/%m/%Y')])
+    hoja.append(["Hasta", fecha_hasta.strftime('%d/%m/%Y')])
+    hoja.append([])
+    hoja.append(["Venta", "Fecha", "Cliente", "Estado", "Total"])
+
+    total = 0
+
+    for venta in ventas:
+        cliente = "Sin cliente"
+
+        if venta.pedido_id and venta.pedido.cliente_id:
+            cliente = str(venta.pedido.cliente)
+
+        hoja.append([
+            venta.id,
+            timezone.localtime(venta.fecha_venta).strftime('%d/%m/%Y %H:%M'),
+            cliente,
+            venta.estado,
+            float(venta.total)
+        ])
+
+        total += venta.total
+
+    hoja.append([])
+    hoja.append(["TOTAL DE INGRESOS", "", "", "", float(total)])
+
+    for columna in hoja.columns:
+        letra = columna[0].column_letter
+        hoja.column_dimensions[letra].width = 22
+
+    respuesta = HttpResponse(
+        content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+    )
+
+    respuesta['Content-Disposition'] = (
+        f'attachment; filename="reporte_ventas_{fecha_desde}_{fecha_hasta}.xlsx"'
+    )
+
+    libro.save(respuesta)
+
+    return respuesta
+
+
+# =====================================================
+# EXPORTAR REPORTE A PDF
+# =====================================================
+
+@login_required
+@roles_permitidos('ADMINISTRADOR')
+def exportar_pdf(request):
+
+    hoy = timezone.localdate()
+
+    try:
+        fecha_desde = datetime.strptime(
+            request.GET.get('fecha_desde', hoy.replace(day=1).isoformat()),
+            '%Y-%m-%d'
+        ).date()
+
+        fecha_hasta = datetime.strptime(
+            request.GET.get('fecha_hasta', hoy.isoformat()),
+            '%Y-%m-%d'
+        ).date()
+
+        if fecha_desde > fecha_hasta:
+            raise ValueError
+
+    except ValueError:
+        messages.error(request, 'El rango de fechas no es válido.')
+        return redirect('reportes:panel')
+
+    inicio = timezone.make_aware(
+        datetime.combine(fecha_desde, time.min)
+    )
+
+    fin = timezone.make_aware(
+        datetime.combine(fecha_hasta + timedelta(days=1), time.min)
+    )
+
+    ventas = Venta.objects.filter(
+        estado='PAGADA',
+        fecha_venta__gte=inicio,
+        fecha_venta__lt=fin
+    ).select_related('pedido__cliente').order_by('fecha_venta')
+
+    total = ventas.aggregate(total=Sum('total'))['total'] or 0
+
+    respuesta = HttpResponse(content_type='application/pdf')
+    respuesta['Content-Disposition'] = (
+        f'attachment; filename="reporte_ventas_{fecha_desde}_{fecha_hasta}.pdf"'
+    )
+
+    documento = SimpleDocTemplate(
+        respuesta,
+        pagesize=landscape(letter)
+    )
+
+    estilos = getSampleStyleSheet()
+
+    contenido = [
+        Paragraph("RESTAURANTE EL NORTEÑO", estilos['Title']),
+        Paragraph("REPORTE DE VENTAS", estilos['Heading2']),
+        Paragraph(
+            f"Periodo: {fecha_desde.strftime('%d/%m/%Y')} "
+            f"al {fecha_hasta.strftime('%d/%m/%Y')}",
+            estilos['Normal']
+        ),
+        Spacer(1, 20)
+    ]
+
+    datos = [
+        ["Venta", "Fecha", "Cliente", "Estado", "Total"]
+    ]
+
+    for venta in ventas:
+        cliente = "Sin cliente"
+
+        if venta.pedido_id and venta.pedido.cliente_id:
+            cliente = str(venta.pedido.cliente)
+
+        datos.append([
+            str(venta.id),
+            timezone.localtime(venta.fecha_venta).strftime('%d/%m/%Y %H:%M'),
+            cliente[:35],
+            venta.estado,
+            f"$ {venta.total:,.0f}"
+        ])
+
+    if len(datos) == 1:
+        datos.append(["-", "-", "Sin ventas pagadas", "-", "$ 0"])
+
+    tabla = Table(datos, repeatRows=1)
+
+    tabla.setStyle(TableStyle([
+        ('BACKGROUND', (0, 0), (-1, 0), colors.darkblue),
+        ('TEXTCOLOR', (0, 0), (-1, 0), colors.white),
+        ('GRID', (0, 0), (-1, -1), 0.5, colors.grey),
+        ('ALIGN', (0, 0), (-1, -1), 'CENTER'),
+        ('PADDING', (0, 0), (-1, -1), 8),
+        ('BACKGROUND', (0, 1), (-1, -1), colors.whitesmoke),
+    ]))
+
+    contenido.append(tabla)
+    contenido.append(Spacer(1, 20))
+
+    contenido.append(
+        Paragraph(
+            f"TOTAL DE INGRESOS: $ {total:,.0f}",
+            estilos['Heading2']
+        )
+    )
+
+    contenido.append(
+        Paragraph(
+            f"Cantidad de ventas pagadas: {ventas.count()}",
+            estilos['Normal']
+        )
+    )
+
+    documento.build(contenido)
+
+    return respuesta
+

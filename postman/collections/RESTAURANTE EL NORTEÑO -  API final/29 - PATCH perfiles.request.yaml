@@ -1,0 +1,11 @@
+$kind: http-request
+url: http://127.0.0.1:8000/api/perfiles/7/
+method: PATCH
+body:
+  type: json
+  content: "{\r
+
+    \    \"telefono\": \"3005551234\"\r
+
+    }"
+order: 26270

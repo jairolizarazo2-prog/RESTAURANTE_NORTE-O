@@ -1,0 +1,1183 @@
+
+
+========== backend\api\serializers.py ==========
+
+from rest_framework import serializers
+from django.contrib.auth.models import User
+
+from categorias.models import Categoria
+from productos.models import Producto
+from clientes.models import Cliente
+from usuarios.models import PerfilUsuario
+from pedidos.models import Pedido, DetallePedido
+from cocina.models import Preparacion
+from inventario.models import Inventario, MovimientoInventario
+from ventas.models import Venta
+from pagos.models import Pago
+from reportes.models import Reporte
+
+
+class CategoriaSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Categoria
+        fields = '__all__'
+        read_only_fields = ['id', 'fecha_creacion']
+
+
+class ProductoSerializer(serializers.ModelSerializer):
+    categoria_nombre = serializers.CharField(
+        source='categoria.nombre',
+        read_only=True
+    )
+
+    class Meta:
+        model = Producto
+        fields = '__all__'
+        read_only_fields = ['id', 'fecha_creacion']
+
+
+class ClienteSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Cliente
+        fields = '__all__'
+        read_only_fields = ['id', 'fecha_registro']
+
+
+class UsuarioSerializer(serializers.ModelSerializer):
+    password = serializers.CharField(
+        write_only=True,
+        required=False
+    )
+
+    class Meta:
+        model = User
+        fields = [
+            'id', 'username', 'first_name',
+            'last_name', 'email', 'password', 'is_active'
+        ]
+        read_only_fields = ['id']
+
+    def create(self, validated_data):
+        password = validated_data.pop('password')
+        usuario = User(**validated_data)
+        usuario.set_password(password)
+        usuario.save()
+        return usuario
+
+    def update(self, instance, validated_data):
+        password = validated_data.pop('password', None)
+
+        for atributo, valor in validated_data.items():
+            setattr(instance, atributo, valor)
+
+        if password:
+            instance.set_password(password)
+
+        instance.save()
+        return instance
+
+
+class PerfilUsuarioSerializer(serializers.ModelSerializer):
+    username = serializers.CharField(
+        source='usuario.username',
+        read_only=True
+    )
+
+    class Meta:
+        model = PerfilUsuario
+        fields = '__all__'
+        read_only_fields = ['id', 'fecha_creacion']
+
+
+class DetallePedidoSerializer(serializers.ModelSerializer):
+    producto_nombre = serializers.CharField(
+        source='producto.nombre',
+        read_only=True
+    )
+
+    subtotal = serializers.DecimalField(
+        max_digits=12,
+        decimal_places=2,
+        read_only=True
+    )
+
+    class Meta:
+        model = DetallePedido
+        fields = [
+            'id', 'producto', 'producto_nombre',
+            'cantidad', 'precio_unitario', 'subtotal'
+        ]
+        read_only_fields = ['id', 'precio_unitario', 'subtotal']
+
+
+class PedidoSerializer(serializers.ModelSerializer):
+    detalles = DetallePedidoSerializer(many=True)
+    total = serializers.DecimalField(
+        max_digits=12,
+        decimal_places=2,
+        read_only=True
+    )
+
+    class Meta:
+        model = Pedido
+        fields = [
+            'id', 'cliente', 'usuario', 'fecha_pedido',
+            'estado', 'observaciones', 'detalles', 'total'
+        ]
+        read_only_fields = [
+            'id', 'usuario', 'fecha_pedido', 'estado', 'total'
+        ]
+
+    def create(self, validated_data):
+        from django.db import transaction
+
+        detalles_data = validated_data.pop('detalles')
+        usuario = self.context['request'].user
+
+        with transaction.atomic():
+            pedido = Pedido.objects.create(
+                usuario=usuario,
+                **validated_data
+            )
+
+            for detalle_data in detalles_data:
+                producto = detalle_data['producto']
+
+                DetallePedido.objects.create(
+                    pedido=pedido,
+                    producto=producto,
+                    cantidad=detalle_data['cantidad'],
+                    precio_unitario=producto.precio
+                )
+
+            Preparacion.objects.create(
+                pedido=pedido,
+                estado='PENDIENTE',
+                observaciones=pedido.observaciones
+            )
+
+        return pedido
+
+    def update(self, instance, validated_data):
+        from django.db import transaction
+
+        detalles_data = validated_data.pop('detalles', None)
+
+        with transaction.atomic():
+            instance.observaciones = validated_data.get(
+                'observaciones', instance.observaciones
+            )
+            instance.save(update_fields=['observaciones'])
+
+            if detalles_data is not None:
+                instance.detalles.all().delete()
+
+                for detalle_data in detalles_data:
+                    producto = detalle_data['producto']
+
+                    DetallePedido.objects.create(
+                        pedido=instance,
+                        producto=producto,
+                        cantidad=detalle_data['cantidad'],
+                        precio_unitario=producto.precio
+                    )
+
+        return instance
+class PreparacionSerializer(serializers.ModelSerializer):
+    numero_pedido = serializers.IntegerField(
+        source='pedido.id',
+        read_only=True
+    )
+
+    class Meta:
+        model = Preparacion
+        fields = '__all__'
+        read_only_fields = [
+            'id', 'fecha_inicio', 'fecha_finalizacion'
+        ]
+
+
+class InventarioSerializer(serializers.ModelSerializer):
+    stock_bajo = serializers.BooleanField(read_only=True)
+
+    class Meta:
+        model = Inventario
+        fields = '__all__'
+        read_only_fields = ['id', 'fecha_actualizacion']
+
+
+class MovimientoInventarioSerializer(serializers.ModelSerializer):
+    producto_nombre = serializers.CharField(
+        source='producto.nombre',
+        read_only=True
+    )
+
+    class Meta:
+        model = MovimientoInventario
+        fields = '__all__'
+        read_only_fields = ['id', 'fecha']
+
+
+class VentaSerializer(serializers.ModelSerializer):
+    numero_pedido = serializers.IntegerField(
+        source='pedido.id',
+        read_only=True
+    )
+
+    class Meta:
+        model = Venta
+        fields = '__all__'
+        read_only_fields = [
+            'id', 'fecha_venta', 'subtotal', 'total', 'estado'
+        ]
+
+
+class PagoSerializer(serializers.ModelSerializer):
+    numero_venta = serializers.IntegerField(
+        source='venta.id',
+        read_only=True
+    )
+
+    class Meta:
+        model = Pago
+        fields = '__all__'
+        read_only_fields = ['id', 'fecha_pago', 'estado']
+
+
+class ReporteSerializer(serializers.ModelSerializer):
+    usuario_nombre = serializers.CharField(
+        source='generado_por.username',
+        read_only=True
+    )
+
+    class Meta:
+        model = Reporte
+        fields = '__all__'
+        read_only_fields = [
+            'id', 'generado_por', 'fecha_generacion'
+        ]
+
+class RegistroClienteSerializer(serializers.ModelSerializer):
+    telefono = serializers.CharField(
+        write_only=True,
+        required=True
+    )
+
+    password = serializers.CharField(
+        write_only=True,
+        required=True,
+        min_length=8
+    )
+
+    class Meta:
+        model = User
+        fields = [
+            'id',
+            'username',
+            'first_name',
+            'last_name',
+            'email',
+            'telefono',
+            'password'
+        ]
+        read_only_fields = ['id']
+
+    def validate_email(self, value):
+        if User.objects.filter(email__iexact=value).exists():
+            raise serializers.ValidationError(
+                'Este correo electr�nico ya est� registrado.'
+            )
+        return value
+
+    def validate_password(self, value):
+        from django.contrib.auth.password_validation import validate_password
+        validate_password(value)
+        return value
+
+    def create(self, validated_data):
+        telefono = validated_data.pop('telefono')
+        password = validated_data.pop('password')
+
+        usuario = User(**validated_data)
+        usuario.set_password(password)
+        usuario.is_staff = False
+        usuario.is_superuser = False
+        usuario.save()
+
+        PerfilUsuario.objects.update_or_create(
+            usuario=usuario,
+            defaults={
+                'rol': 'CLIENTE',
+                'telefono': telefono
+            }
+        )
+
+        return usuario
+
+
+
+========== backend\api\views.py ==========
+
+from rest_framework import viewsets
+
+from django.contrib.auth.models import User
+
+from categorias.models import Categoria
+from productos.models import Producto
+from clientes.models import Cliente
+from usuarios.models import PerfilUsuario
+from pedidos.models import Pedido
+from cocina.models import Preparacion
+from inventario.models import Inventario, MovimientoInventario
+from ventas.models import Venta
+from pagos.models import Pago
+from reportes.models import Reporte
+
+from .serializers import (
+    CategoriaSerializer,
+    ProductoSerializer,
+    ClienteSerializer,
+    UsuarioSerializer,
+    PerfilUsuarioSerializer,
+    PedidoSerializer,
+    PreparacionSerializer,
+    InventarioSerializer,
+    MovimientoInventarioSerializer,
+    VentaSerializer,
+    PagoSerializer,
+    ReporteSerializer
+)
+
+from .permissions import (
+    EsAdministrador,
+    AdminOMesero,
+    AdminOCocina,
+    AdminMeseroOCocinaLectura,
+    AdminMeseroOClientePedidos
+)
+
+
+class CategoriaViewSet(viewsets.ModelViewSet):
+    queryset = Categoria.objects.all()
+    serializer_class = CategoriaSerializer
+    permission_classes = [AdminMeseroOCocinaLectura]
+
+
+class ProductoViewSet(viewsets.ModelViewSet):
+    queryset = Producto.objects.select_related('categoria').all()
+    serializer_class = ProductoSerializer
+    permission_classes = [AdminMeseroOCocinaLectura]
+
+
+class ClienteViewSet(viewsets.ModelViewSet):
+    queryset = Cliente.objects.all()
+    serializer_class = ClienteSerializer
+    permission_classes = [AdminOMesero]
+
+
+class UsuarioViewSet(viewsets.ModelViewSet):
+    queryset = User.objects.all()
+    serializer_class = UsuarioSerializer
+    permission_classes = [EsAdministrador]
+
+
+class PerfilUsuarioViewSet(viewsets.ModelViewSet):
+    queryset = PerfilUsuario.objects.select_related('usuario').all()
+    serializer_class = PerfilUsuarioSerializer
+    permission_classes = [EsAdministrador]
+
+
+class PedidoViewSet(viewsets.ModelViewSet):
+    serializer_class = PedidoSerializer
+    permission_classes = [AdminMeseroOClientePedidos]
+
+    def get_queryset(self):
+        pedidos = Pedido.objects.select_related(
+            'cliente', 'usuario'
+        ).prefetch_related(
+            'detalles__producto'
+        )
+
+        if self.request.user.is_staff:
+            return pedidos
+
+        if self.request.user.perfil.rol == 'MESERO':
+            return pedidos
+
+        if self.request.user.perfil.rol == 'CLIENTE':
+            return pedidos.filter(usuario=self.request.user)
+
+        return pedidos.none()
+
+
+class PreparacionViewSet(viewsets.ModelViewSet):
+    queryset = Preparacion.objects.select_related('pedido').all()
+    serializer_class = PreparacionSerializer
+    permission_classes = [AdminOCocina]
+
+
+class InventarioViewSet(viewsets.ModelViewSet):
+    queryset = Inventario.objects.all()
+    serializer_class = InventarioSerializer
+    permission_classes = [EsAdministrador]
+
+
+class MovimientoInventarioViewSet(viewsets.ModelViewSet):
+    queryset = MovimientoInventario.objects.select_related(
+        'producto'
+    ).all()
+    serializer_class = MovimientoInventarioSerializer
+    permission_classes = [EsAdministrador]
+
+
+class VentaViewSet(viewsets.ModelViewSet):
+    queryset = Venta.objects.select_related('pedido').all()
+    serializer_class = VentaSerializer
+    permission_classes = [EsAdministrador]
+
+
+class PagoViewSet(viewsets.ModelViewSet):
+    queryset = Pago.objects.select_related('venta').all()
+    serializer_class = PagoSerializer
+    permission_classes = [EsAdministrador]
+
+
+class ReporteViewSet(viewsets.ModelViewSet):
+    queryset = Reporte.objects.select_related('generado_por').all()
+    serializer_class = ReporteSerializer
+    permission_classes = [EsAdministrador]
+
+    def perform_create(self, serializer):
+        serializer.save(generado_por=self.request.user)
+
+from rest_framework.generics import CreateAPIView
+from rest_framework.permissions import AllowAny
+from .serializers import RegistroClienteSerializer
+
+
+class RegistroClienteView(CreateAPIView):
+    serializer_class = RegistroClienteSerializer
+    permission_classes = [AllowAny]
+
+
+
+========== backend\api\urls.py ==========
+
+from django.urls import path
+from rest_framework.routers import DefaultRouter
+
+from .views import (
+    CategoriaViewSet,
+    ProductoViewSet,
+    ClienteViewSet,
+    UsuarioViewSet,
+    PerfilUsuarioViewSet,
+    PedidoViewSet,
+    PreparacionViewSet,
+    InventarioViewSet,
+    MovimientoInventarioViewSet,
+    VentaViewSet,
+    PagoViewSet,
+    ReporteViewSet,
+    RegistroClienteView,
+)
+
+router = DefaultRouter()
+
+router.register(r'categorias', CategoriaViewSet, basename='categoria')
+router.register(r'productos', ProductoViewSet, basename='producto')
+router.register(r'clientes', ClienteViewSet, basename='cliente')
+router.register(r'usuarios', UsuarioViewSet, basename='usuario')
+router.register(r'perfiles', PerfilUsuarioViewSet, basename='perfil')
+router.register(r'pedidos', PedidoViewSet, basename='pedido')
+router.register(r'cocina', PreparacionViewSet, basename='cocina')
+router.register(r'inventario', InventarioViewSet, basename='inventario')
+router.register(r'movimientos-inventario', MovimientoInventarioViewSet, basename='movimiento-inventario')
+router.register(r'ventas', VentaViewSet, basename='venta')
+router.register(r'pagos', PagoViewSet, basename='pago')
+router.register(r'reportes', ReporteViewSet, basename='reporte')
+
+urlpatterns = [
+    path('registro/', RegistroClienteView.as_view(), name='registro-cliente'),
+] + router.urls
+
+
+========== backend\api\permissions.py ==========
+
+from rest_framework.permissions import BasePermission
+
+
+def es_administrador(user):
+    return (
+        user.is_authenticated
+        and user.is_staff
+    )
+
+
+def tiene_rol(user, rol):
+    if not user or not user.is_authenticated:
+        return False
+
+    try:
+        return user.perfil.rol == rol
+    except Exception:
+        return False
+
+
+class EsAdministrador(BasePermission):
+    def has_permission(self, request, view):
+        return es_administrador(request.user)
+
+
+class EsMesero(BasePermission):
+    def has_permission(self, request, view):
+        return tiene_rol(request.user, 'MESERO')
+
+
+class EsCocina(BasePermission):
+    def has_permission(self, request, view):
+        return tiene_rol(request.user, 'COCINA')
+
+
+class AdminOMesero(BasePermission):
+    def has_permission(self, request, view):
+        return (
+            es_administrador(request.user)
+            or tiene_rol(request.user, 'MESERO')
+        )
+
+
+class AdminMeseroOCocina(BasePermission):
+    def has_permission(self, request, view):
+        return (
+            es_administrador(request.user)
+            or tiene_rol(request.user, 'MESERO')
+            or tiene_rol(request.user, 'COCINA')
+        )
+
+
+class AdminOCocina(BasePermission):
+    def has_permission(self, request, view):
+        return (
+            es_administrador(request.user)
+            or tiene_rol(request.user, 'COCINA')
+        )
+
+class AdminMeseroOCocinaLectura(BasePermission):
+    def has_permission(self, request, view):
+        if es_administrador(request.user):
+            return True
+
+        if request.method in ('GET', 'HEAD', 'OPTIONS'):
+            return (
+                tiene_rol(request.user, 'MESERO')
+                or tiene_rol(request.user, 'COCINA')
+            )
+
+        return False
+
+class AdminMeseroOClientePedidos(BasePermission):
+    def has_permission(self, request, view):
+        if es_administrador(request.user):
+            return True
+
+        if tiene_rol(request.user, 'MESERO'):
+            return True
+
+        if tiene_rol(request.user, 'CLIENTE'):
+            return request.method in ('GET', 'POST', 'HEAD', 'OPTIONS')
+
+        return False
+
+
+========== backend\categorias\models.py ==========
+
+from django.db import models
+
+
+class Categoria(models.Model):
+
+    nombre = models.CharField(
+        max_length=100,
+        unique=True
+    )
+
+    descripcion = models.TextField(
+        blank=True
+    )
+
+    estado = models.BooleanField(
+        default=True
+    )
+
+    fecha_creacion = models.DateTimeField(
+        auto_now_add=True
+    )
+
+    def __str__(self):
+        return self.nombre
+
+    class Meta:
+        db_table = 'categorias'
+        verbose_name = 'Categoría'
+        verbose_name_plural = 'Categorías'
+        ordering = ['nombre']
+
+
+========== backend\productos\models.py ==========
+
+from django.db import models
+from categorias.models import Categoria
+
+
+class Producto(models.Model):
+
+    nombre = models.CharField(max_length=150)
+    descripcion = models.TextField(blank=True, null=True)
+    categoria = models.ForeignKey(
+        Categoria,
+        on_delete=models.PROTECT,
+        related_name='productos'
+    )
+    precio = models.DecimalField(max_digits=10, decimal_places=2)
+    imagen = models.ImageField(
+        upload_to='productos/',
+        blank=True,
+        null=True
+    )
+    estado = models.BooleanField(default=True)
+    fecha_creacion = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = 'productos'
+        ordering = ['nombre']
+
+    def __str__(self):
+        return self.nombre
+
+
+========== backend\clientes\models.py ==========
+
+from django.db import models
+
+
+class Cliente(models.Model):
+
+    TIPO_DOCUMENTO = [
+        ('CC', 'Cédula de ciudadanía'),
+        ('CE', 'Cédula de extranjería'),
+        ('NIT', 'NIT'),
+        ('PAS', 'Pasaporte'),
+    ]
+
+    tipo_documento = models.CharField(
+        max_length=3,
+        choices=TIPO_DOCUMENTO,
+        default='CC'
+    )
+
+    numero_documento = models.CharField(
+        max_length=20,
+        unique=True
+    )
+
+    nombres = models.CharField(
+        max_length=100
+    )
+
+    apellidos = models.CharField(
+        max_length=100
+    )
+
+    telefono = models.CharField(
+        max_length=20
+    )
+
+    correo = models.EmailField(
+        blank=True
+    )
+
+    direccion = models.CharField(
+        max_length=200,
+        blank=True
+    )
+
+    estado = models.BooleanField(
+        default=True
+    )
+
+    fecha_registro = models.DateTimeField(
+        auto_now_add=True
+    )
+
+    def __str__(self):
+        return f'{self.nombres} {self.apellidos}'
+
+    class Meta:
+        db_table = 'clientes'
+        verbose_name = 'Cliente'
+        verbose_name_plural = 'Clientes'
+        ordering = ['nombres']
+
+
+========== backend\pedidos\models.py ==========
+
+from django.db import models
+from django.contrib.auth.models import User
+from clientes.models import Cliente
+from productos.models import Producto
+
+
+class Pedido(models.Model):
+
+    ESTADOS = [
+        ('PENDIENTE', 'Pendiente'),
+        ('PREPARANDO', 'En preparación'),
+        ('LISTO', 'Listo'),
+        ('ENTREGADO', 'Entregado'),
+        ('CANCELADO', 'Cancelado'),
+    ]
+
+    cliente = models.ForeignKey(
+        Cliente,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True
+    )
+
+    usuario = models.ForeignKey(
+        User,
+        on_delete=models.PROTECT
+    )
+
+    fecha_pedido = models.DateTimeField(
+        auto_now_add=True
+    )
+
+    estado = models.CharField(
+        max_length=20,
+        choices=ESTADOS,
+        default='PENDIENTE'
+    )
+
+    observaciones = models.TextField(
+        blank=True
+    )
+
+    def __str__(self):
+        return f'Pedido #{self.id}'
+
+    @property
+    def total(self):
+        return sum(
+            detalle.subtotal
+            for detalle in self.detalles.all()
+        )
+
+    class Meta:
+        db_table = 'pedidos'
+        verbose_name = 'Pedido'
+        verbose_name_plural = 'Pedidos'
+        ordering = ['-fecha_pedido']
+
+
+class DetallePedido(models.Model):
+
+    pedido = models.ForeignKey(
+        Pedido,
+        on_delete=models.CASCADE,
+        related_name='detalles'
+    )
+
+    producto = models.ForeignKey(
+        Producto,
+        on_delete=models.PROTECT
+    )
+
+    cantidad = models.PositiveIntegerField(
+        default=1
+    )
+
+    precio_unitario = models.DecimalField(
+        max_digits=10,
+        decimal_places=2
+    )
+
+    @property
+    def subtotal(self):
+        return self.cantidad * self.precio_unitario
+
+    def __str__(self):
+        return f'{self.producto.nombre} - {self.cantidad}'
+
+    class Meta:
+        db_table = 'detalles_pedido'
+        verbose_name = 'Detalle de pedido'
+        verbose_name_plural = 'Detalles de pedidos'
+
+
+========== backend\cocina\models.py ==========
+
+from django.db import models
+from pedidos.models import Pedido
+
+
+class Preparacion(models.Model):
+
+    ESTADOS = [
+        ('PENDIENTE', 'Pendiente'),
+        ('PREPARANDO', 'Preparando'),
+        ('LISTO', 'Listo'),
+        ('ENTREGADO', 'Entregado'),
+    ]
+
+    pedido = models.ForeignKey(
+        Pedido,
+        on_delete=models.CASCADE,
+        related_name='preparaciones'
+    )
+
+    estado = models.CharField(
+        max_length=20,
+        choices=ESTADOS,
+        default='PENDIENTE'
+    )
+
+    observaciones = models.TextField(
+        blank=True
+    )
+
+    fecha_inicio = models.DateTimeField(
+        null=True,
+        blank=True
+    )
+
+    fecha_finalizacion = models.DateTimeField(
+        null=True,
+        blank=True
+    )
+
+    def __str__(self):
+        return f'Preparación del pedido #{self.pedido.id}'
+
+    class Meta:
+        db_table = 'preparaciones'
+        verbose_name = 'Preparación'
+        verbose_name_plural = 'Preparaciones'
+
+
+========== backend\inventario\models.py ==========
+
+from django.db import models
+
+
+class Inventario(models.Model):
+
+    nombre = models.CharField(
+        max_length=100,
+        unique=True
+    )
+
+    descripcion = models.TextField(
+        blank=True
+    )
+
+    unidad_medida = models.CharField(
+        max_length=30
+    )
+
+    cantidad = models.DecimalField(
+        max_digits=10,
+        decimal_places=2,
+        default=0
+    )
+
+    stock_minimo = models.DecimalField(
+        max_digits=10,
+        decimal_places=2,
+        default=0
+    )
+
+    estado = models.BooleanField(
+        default=True
+    )
+
+    fecha_actualizacion = models.DateTimeField(
+        auto_now=True
+    )
+
+    def __str__(self):
+        return self.nombre
+
+    @property
+    def stock_bajo(self):
+        return self.cantidad <= self.stock_minimo
+
+    class Meta:
+        db_table = 'inventario'
+        verbose_name = 'Inventario'
+        verbose_name_plural = 'Inventario'
+        ordering = ['nombre']
+
+
+class MovimientoInventario(models.Model):
+
+    TIPOS = [
+        ('ENTRADA', 'Entrada'),
+        ('SALIDA', 'Salida'),
+    ]
+
+    producto = models.ForeignKey(
+        Inventario,
+        on_delete=models.PROTECT,
+        related_name='movimientos'
+    )
+
+    tipo = models.CharField(
+        max_length=10,
+        choices=TIPOS
+    )
+
+    cantidad = models.DecimalField(
+        max_digits=10,
+        decimal_places=2
+    )
+
+    observacion = models.TextField(
+        blank=True
+    )
+
+    fecha = models.DateTimeField(
+        auto_now_add=True
+    )
+
+    def __str__(self):
+        return f'{self.tipo} - {self.producto.nombre}'
+
+    class Meta:
+        db_table = 'movimientos_inventario'
+        verbose_name = 'Movimiento de inventario'
+        verbose_name_plural = 'Movimientos de inventario'
+        ordering = ['-fecha']
+
+
+========== backend\ventas\models.py ==========
+
+from django.db import models
+from pedidos.models import Pedido
+
+
+class Venta(models.Model):
+
+    ESTADOS = [
+        ('PENDIENTE', 'Pendiente'),
+        ('PAGADA', 'Pagada'),
+        ('ANULADA', 'Anulada'),
+    ]
+
+    pedido = models.OneToOneField(
+        Pedido,
+        on_delete=models.PROTECT,
+        related_name='venta'
+    )
+
+    subtotal = models.DecimalField(
+        max_digits=10,
+        decimal_places=2,
+        default=0
+    )
+
+    descuento = models.DecimalField(
+        max_digits=10,
+        decimal_places=2,
+        default=0
+    )
+
+    total = models.DecimalField(
+        max_digits=10,
+        decimal_places=2,
+        default=0
+    )
+
+    estado = models.CharField(
+        max_length=20,
+        choices=ESTADOS,
+        default='PENDIENTE'
+    )
+
+    fecha_venta = models.DateTimeField(
+        auto_now_add=True
+    )
+
+    observaciones = models.TextField(
+        blank=True
+    )
+
+    def __str__(self):
+        return f'Venta #{self.id}'
+
+    class Meta:
+        db_table = 'ventas'
+        verbose_name = 'Venta'
+        verbose_name_plural = 'Ventas'
+        ordering = ['-fecha_venta']
+
+
+========== backend\pagos\models.py ==========
+
+from django.db import models
+from ventas.models import Venta
+
+
+class Pago(models.Model):
+
+    METODOS_PAGO = [
+        ('EFECTIVO', 'Efectivo'),
+        ('TRANSFERENCIA', 'Transferencia'),
+        ('TARJETA', 'Tarjeta'),
+        ('NEQUI', 'Nequi'),
+        ('DAVIPLATA', 'Daviplata'),
+    ]
+
+    ESTADOS = [
+        ('PENDIENTE', 'Pendiente'),
+        ('APROBADO', 'Aprobado'),
+        ('RECHAZADO', 'Rechazado'),
+    ]
+
+    venta = models.OneToOneField(
+        Venta,
+        on_delete=models.PROTECT,
+        related_name='pago'
+    )
+
+    metodo_pago = models.CharField(
+        max_length=20,
+        choices=METODOS_PAGO
+    )
+
+    valor = models.DecimalField(
+        max_digits=10,
+        decimal_places=2
+    )
+
+    referencia = models.CharField(
+        max_length=100,
+        blank=True
+    )
+
+    estado = models.CharField(
+        max_length=20,
+        choices=ESTADOS,
+        default='PENDIENTE'
+    )
+
+    fecha_pago = models.DateTimeField(
+        auto_now_add=True
+    )
+
+    observaciones = models.TextField(
+        blank=True
+    )
+
+    def __str__(self):
+        return f'Pago #{self.id} - {self.metodo_pago}'
+
+    class Meta:
+        db_table = 'pagos'
+        verbose_name = 'Pago'
+        verbose_name_plural = 'Pagos'
+        ordering = ['-fecha_pago']
+
+
+========== backend\reportes\models.py ==========
+
+from django.db import models
+from django.contrib.auth.models import User
+
+
+class Reporte(models.Model):
+
+    TIPOS_REPORTE = [
+        ('VENTAS', 'Ventas'),
+        ('PEDIDOS', 'Pedidos'),
+        ('PRODUCTOS', 'Productos'),
+        ('INVENTARIO', 'Inventario'),
+        ('PAGOS', 'Pagos'),
+    ]
+
+    nombre = models.CharField(
+        max_length=100
+    )
+
+    tipo = models.CharField(
+        max_length=20,
+        choices=TIPOS_REPORTE
+    )
+
+    descripcion = models.TextField(
+        blank=True
+    )
+
+    generado_por = models.ForeignKey(
+        User,
+        on_delete=models.PROTECT
+    )
+
+    fecha_generacion = models.DateTimeField(
+        auto_now_add=True
+    )
+
+    def __str__(self):
+        return self.nombre
+
+    class Meta:
+        db_table = 'reportes'
+        verbose_name = 'Reporte'
+        verbose_name_plural = 'Reportes'
+        ordering = ['-fecha_generacion']
+
+
+========== backend\usuarios\models.py ==========
+
+from django.db import models
+from django.contrib.auth.models import User
+
+
+class PerfilUsuario(models.Model):
+
+    ROLES = [
+        ('ADMINISTRADOR', 'Administrador'),
+        ('MESERO', 'Mesero'),
+        ('COCINA', 'Cocina'),
+        ('CLIENTE', 'Cliente'),
+    ]
+
+    usuario = models.OneToOneField(
+        User,
+        on_delete=models.CASCADE,
+        related_name='perfil'
+    )
+
+    rol = models.CharField(
+        max_length=20,
+        choices=ROLES,
+        default='MESERO'
+    )
+
+    telefono = models.CharField(
+        max_length=20,
+        blank=True
+    )
+
+    fecha_creacion = models.DateTimeField(
+        auto_now_add=True
+    )
+
+    def __str__(self):
+        return f'{self.usuario.username} - {self.rol}'
+
+    class Meta:
+        db_table = 'perfiles_usuarios'
+        verbose_name = 'Perfil de usuario'
+        verbose_name_plural = 'Perfiles de usuarios'

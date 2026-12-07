@@ -1,0 +1,22 @@
+$kind: http-request
+url: http://127.0.0.1:8000/api/ventas/
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+        "pedido": 10,
+        "descuento": "0.00",
+        "observaciones": "Prueba de venta sin descuento"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Crear venta: HTTP 201", function () { pm.response.to.have.status(201); });
+      const d = pm.response.json();
+      pm.test("Respuesta incluye ID", function () { pm.expect(d.id).to.exist; });
+      pm.collectionVariables.set("test_sale_id", d.id);
+    language: text/javascript
+order: 19000

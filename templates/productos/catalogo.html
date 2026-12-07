@@ -1,0 +1,332 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestro menú | Restaurante El Norteño</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+
+    <style>
+        :root {
+            --vino: #70252b;
+            --vino-oscuro: #4d171c;
+            --cafe: #352016;
+            --dorado: #e6b75c;
+            --beige: #f6f1e9;
+        }
+
+        body {
+            background: var(--beige);
+            font-family: 'Inter', Arial, sans-serif;
+            color: var(--cafe);
+        }
+
+        .menu-principal {
+            background: var(--vino);
+            padding: 15px 0;
+        }
+
+        .navbar-brand {
+            color: var(--dorado) !important;
+            font-weight: 800;
+            letter-spacing: 1px;
+            font-size: 23px;
+        }
+
+        .nav-link {
+            color: white !important;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            color: var(--dorado) !important;
+        }
+
+        .encabezado {
+            background: linear-gradient(120deg, #4d171c, #70252b);
+            color: white;
+            padding: 75px 15px;
+            text-align: center;
+        }
+
+        .encabezado h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 800;
+            color: var(--dorado);
+        }
+
+        .encabezado p {
+            font-size: 18px;
+            margin-top: 12px;
+        }
+
+        .seccion-menu {
+            padding: 55px 0;
+        }
+
+        .titulo-seccion {
+            font-weight: 800;
+            color: var(--vino);
+        }
+
+        .subtitulo {
+            color: #806e60;
+        }
+
+        .buscador {
+            max-width: 520px;
+            margin: 25px auto 40px;
+        }
+
+        .buscador input {
+            border-radius: 30px;
+            padding: 14px 22px;
+            border: 1px solid #e1d4c4;
+            box-shadow: 0 3px 12px #0000000d;
+        }
+
+        .producto {
+            border: none;
+            border-radius: 18px;
+            overflow: hidden;
+            height: 100%;
+            background: white;
+            box-shadow: 0 5px 20px #35201612;
+            transition: transform .25s, box-shadow .25s;
+        }
+
+        .producto:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 28px #35201625;
+        }
+
+        .imagen-producto {
+            height: 230px;
+            width: 100%;
+            object-fit: cover;
+            background: #eadfce;
+        }
+
+        .imagen-vacia {
+            height: 230px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #eadfce;
+            font-size: 75px;
+        }
+
+        .categoria {
+            color: var(--vino);
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .7px;
+        }
+
+        .nombre-producto {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--cafe);
+            margin-top: 10px;
+        }
+
+        .descripcion {
+            color: #76695e;
+            min-height: 48px;
+            font-size: 14px;
+        }
+
+        .precio {
+            color: var(--vino);
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .btn-pedir {
+            background: var(--vino);
+            color: white;
+            border-radius: 10px;
+            padding: 11px 18px;
+            font-weight: 700;
+            width: 100%;
+            border: none;
+        }
+
+        .btn-pedir:hover {
+            background: var(--vino-oscuro);
+            color: var(--dorado);
+        }
+
+        .pie-pagina {
+            background: var(--cafe);
+            color: white;
+            padding: 40px 15px;
+            text-align: center;
+        }
+
+        .pie-pagina h4 {
+            color: var(--dorado);
+            font-weight: 800;
+        }
+
+        .sin-resultados {
+            display: none;
+            text-align: center;
+            padding: 35px;
+            color: #76695e;
+        }
+
+        @media(max-width: 576px) {
+            .encabezado {
+                padding: 50px 15px;
+            }
+
+            .imagen-producto,
+            .imagen-vacia {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark menu-principal">
+    <div class="container">
+        <a class="navbar-brand" href="/">EL NORTEÑO</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+                <li class="nav-item"><a class="nav-link" href="/">Inicio</a></li>
+                <li class="nav-item"><a class="nav-link active" href="{% url 'productos:catalogo' %}">Menú</a></li>
+                <li class="nav-item"><a class="nav-link" href="/#nosotros">Nosotros</a></li>
+                <li class="nav-item"><a class="nav-link" href="/#contacto">Contacto</a></li>
+                <li class="nav-item">
+                    <a class="btn btn-warning fw-bold rounded-pill px-4" href="/accounts/login/">
+                        Iniciar sesión
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<header class="encabezado">
+    <div class="container">
+        <h1>Sabores que representan nuestra tierra</h1>
+        <p>Descubre la tradición y el sabor de la gastronomía boyacense.</p>
+    </div>
+</header>
+
+<main class="container seccion-menu">
+
+    <div class="text-center">
+        <h2 class="titulo-seccion">Nuestro menú</h2>
+        <p class="subtitulo">Preparamos cada plato con tradición, calidad y sabor.</p>
+    </div>
+
+    <div class="buscador">
+        <input type="text" id="buscarProducto" class="form-control"
+               placeholder="Buscar un producto del menú...">
+    </div>
+
+    <div class="row g-4" id="listaProductos">
+
+        {% for producto in productos %}
+        <div class="col-xl-4 col-md-6 producto-item">
+            <div class="card producto">
+
+                {% if producto.imagen %}
+                    <img src="{{ producto.imagen.url }}"
+                         class="imagen-producto"
+                         alt="{{ producto.nombre }}">
+                {% else %}
+                    <div class="imagen-vacia">🍽️</div>
+                {% endif %}
+
+                <div class="card-body p-4 d-flex flex-column">
+
+                    <a href="{% url 'productos:por_categoria' producto.categoria.id %}"
+                       class="categoria text-decoration-none">
+                        {{ producto.categoria.nombre }}
+                    </a>
+
+                    <h5 class="nombre-producto">{{ producto.nombre }}</h5>
+
+                    <p class="descripcion">
+                        {{ producto.descripcion|default:"Disfruta de uno de nuestros deliciosos productos." }}
+                    </p>
+
+                    <div class="mt-auto">
+                        <div class="precio mb-3">
+                            ${{ producto.precio|floatformat:0 }} COP
+                        </div>
+
+                        <a href="/accounts/login/" class="btn btn-pedir">
+                            Iniciar sesión para pedir
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        {% empty %}
+        <div class="col-12 text-center py-5">
+            <h4>No hay productos disponibles.</h4>
+            <p>Pronto tendremos novedades en nuestro menú.</p>
+        </div>
+        {% endfor %}
+
+    </div>
+
+    <div id="sinResultados" class="sin-resultados">
+        <h4>No encontramos ese producto.</h4>
+        <p>Intenta buscar con otro nombre.</p>
+    </div>
+
+</main>
+
+<footer class="pie-pagina">
+    <h4>RESTAURANTE EL NORTEÑO</h4>
+    <p>Tradición boyacense, sabor y calidad.</p>
+    <p>Susacón - Boyacá - Colombia</p>
+    <small>© 2026 Todos los derechos reservados.</small>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    const buscador = document.getElementById('buscarProducto');
+    const productos = document.querySelectorAll('.producto-item');
+    const sinResultados = document.getElementById('sinResultados');
+
+    buscador.addEventListener('input', function () {
+        const texto = this.value.toLowerCase().trim();
+        let encontrados = 0;
+
+        productos.forEach(function (elemento) {
+            const nombre = elemento.innerText.toLowerCase();
+            const coincide = nombre.includes(texto);
+
+            elemento.style.display = coincide ? '' : 'none';
+
+            if (coincide) encontrados++;
+        });
+
+        sinResultados.style.display = encontrados === 0 ? 'block' : 'none';
+    });
+</script>
+
+</body>
+</html>
+
+

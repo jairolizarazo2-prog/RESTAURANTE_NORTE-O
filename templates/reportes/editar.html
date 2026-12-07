@@ -11,11 +11,11 @@
                 {% csrf_token %}
                 {{ form.as_p }}
 
-                <button type="submit" class="btn btn-primary">
+                <button type="submit" class="btn btn-principal">
                     Actualizar reporte
                 </button>
 
-                <a href="{% url 'reportes:lista' %}" class="btn btn-secondary">
+                <a href="{% url 'reportes:lista' %}" class="btn btn-outline-secondary">
                     Cancelar
                 </a>
             </form>
@@ -23,3 +23,4 @@
     </div>
 </div>
 {% endblock %}
+

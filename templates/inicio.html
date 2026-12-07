@@ -1,177 +1,726 @@
-{% load static %}
+﻿{% load static %}
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>Restaurante El Norteño</title>
+    <title>Restaurante El Norteño | Tradición Boyacense</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --vino: #70252B;
+            --cafe: #352016;
+            --dorado: #E6B75C;
+            --crema: #F7F1E8;
+            --marfil: #FFFDF8;
+            --gris: #77716B;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--marfil);
+            color: var(--cafe);
+            font-family: 'Inter', sans-serif;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* NAVEGACIÓN */
+
+        .menu-principal {
+    background: var(--vino);
+    padding: 15px 0;
+    box-shadow: 0 3px 15px rgba(0,0,0,.12);
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 1030;
+}
+
+        .navbar-brand {
+            color: var(--dorado) !important;
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .navbar-nav .nav-link {
+            color: white !important;
+            font-size: 14px;
+            font-weight: 600;
+            margin-left: 14px;
+            transition: .3s;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: var(--dorado) !important;
+        }
+
+        /* PORTADA */
+
+        .portada {
+            min-height: 570px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(53,32,22,.92),
+                    rgba(53,32,22,.60)
+                ),
+                url("{% static 'img/restaurante.jpg' %}");
+
+            background-color: var(--cafe);
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 20px;
+        }
+
+        .portada-contenido {
+            max-width: 850px;
+        }
+
+        .etiqueta-portada {
+            display: inline-block;
+            color: var(--dorado);
+            border: 1px solid var(--dorado);
+            padding: 9px 20px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+        }
+
+        .portada h1 {
+            font-size: clamp(38px, 6vw, 68px);
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 22px;
+        }
+
+        .portada p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #f5eee7;
+            max-width: 650px;
+            margin: 0 auto 30px;
+        }
+
+        .boton-principal {
+            display: inline-block;
+            background: var(--dorado);
+            color: var(--cafe);
+            padding: 14px 28px;
+            border-radius: 7px;
+            font-weight: 800;
+            text-decoration: none;
+            transition: .3s;
+        }
+
+        .boton-principal:hover {
+            background: white;
+            color: var(--vino);
+            transform: translateY(-3px);
+        }
+
+        .boton-secundario {
+            display: inline-block;
+            border: 1px solid white;
+            color: white;
+            padding: 13px 27px;
+            border-radius: 7px;
+            font-weight: 700;
+            text-decoration: none;
+            margin-left: 10px;
+            transition: .3s;
+        }
+
+        .boton-secundario:hover {
+            background: white;
+            color: var(--vino);
+        }
+
+        /* SECCIONES */
+
+        .seccion {
+            padding: 85px 0;
+        }
+
+        .seccion-crema {
+            background: var(--crema);
+        }
+
+        .titulo-seccion {
+            color: var(--cafe);
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .subtitulo-seccion {
+            color: var(--gris);
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 45px;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        .linea-dorada {
+            width: 65px;
+            height: 4px;
+            background: var(--dorado);
+            margin: 18px auto 25px;
+            border-radius: 5px;
+        }
+
+        /* PRODUCTOS */
+
+        .producto {
+            height: 100%;
+            border: none;
+            border-radius: 14px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 5px 22px rgba(53,32,22,.08);
+            transition: .3s;
+        }
+
+        .producto:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 30px rgba(53,32,22,.15);
+        }
+
+        .imagen-producto {
+            width: 100%;
+            height: 245px;
+            object-fit: cover;
+            background: var(--crema);
+        }
+
+        .producto .card-body {
+            padding: 25px;
+        }
+
+        .producto h5 {
+            color: var(--vino);
+            font-size: 21px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .producto p {
+            color: var(--gris);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* CATEGORÍAS */
+
+        .categoria {
+            display: block;
+            height: 100%;
+            text-decoration: none;
+            color: var(--cafe);
+            background: white;
+            border: none;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(53,32,22,.08);
+            transition: .3s;
+        }
+
+        .categoria:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 28px rgba(53,32,22,.15);
+        }
+
+        .imagen-categoria {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            background: var(--crema);
+        }
+
+        .categoria h5 {
+            color: var(--vino);
+            font-size: 21px;
+            font-weight: 700;
+            padding: 18px 12px 8px;
+            margin: 0;
+        }
+
+        .categoria .card-body {
+            padding: 10px 15px 22px;
+        }
+
+        .categoria .boton-categoria {
+            display: inline-block;
+            background: var(--vino);
+            color: white;
+            padding: 9px 20px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .categoria:hover .boton-categoria {
+            background: var(--cafe);
+        }
+
+        /* NOSOTROS */
+
+        .nosotros {
+            background: var(--crema);
+        }
+
+        .nosotros-contenido {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .nosotros p {
+            color: var(--gris);
+            font-size: 16px;
+            line-height: 2;
+            margin-bottom: 15px;
+        }
+
+        .frase-nosotros {
+            color: var(--vino) !important;
+            font-family: 'Playfair Display', serif;
+            font-size: 23px !important;
+            font-weight: 700;
+        }
+
+        /* PIE DE PÁGINA */
+
+        .pie-pagina {
+            background: var(--cafe);
+            color: white;
+            padding: 55px 15px 22px;
+        }
+
+        .pie-pagina h4 {
+            color: var(--dorado);
+            font-size: 27px;
+            font-weight: 800;
+            margin-bottom: 18px;
+        }
+
+        .pie-pagina p {
+            color: #e9dfd5;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .pie-pagina hr {
+            border-color: rgba(255,255,255,.25);
+            margin: 30px auto 20px;
+            max-width: 900px;
+        }
+
+        .pie-pagina small {
+            color: #d6c8bd;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 768px) {
+            .portada {
+                min-height: 480px;
+                padding: 75px 18px;
+            }
+
+            .portada p {
+                font-size: 15px;
+            }
+
+            .boton-secundario {
+                margin: 12px 0 0;
+            }
+
+            .seccion {
+                padding: 60px 0;
+            }
+
+            .imagen-producto,
+            .imagen-categoria {
+                height: 190px;
+            }
+
+            .navbar-brand {
+                font-size: 22px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-    <!-- MENU DE NAVEGACION -->
-    <nav class="navbar navbar-expand-lg navbar-dark menu-principal">
-        <div class="container">
+<!-- NAVEGACIÓN -->
 
-            <a class="navbar-brand fw-bold" href="#">
-                EL NORTEÑO
-            </a>
+<nav class="navbar navbar-expand-lg navbar-dark menu-principal">
+    <div class="container">
 
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+        <a class="navbar-brand" href="{% url 'inicio' %}">
+            EL NORTEÑO
+        </a>
 
-                <span class="navbar-toggler-icon"></span>
-            </button>
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#menu"
+                aria-controls="menu"
+                aria-expanded="false"
+                aria-label="Abrir menú">
 
-            <div class="collapse navbar-collapse" id="menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
 
-                <ul class="navbar-nav ms-auto">
+        <div class="collapse navbar-collapse" id="menu">
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">Inicio</a>
-                    </li>
+            <ul class="navbar-nav ms-auto align-items-lg-center">
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">Productos</a>
-                    </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'inicio' %}">Inicio</a>
+                </li>
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">Nosotros</a>
-                    </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#mas-vendidos">Más vendidos</a>
+                </li>
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">Contacto</a>
-                    </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#categorias">Categorías</a>
+                </li>
 
-                </ul>
+                <li class="nav-item">
+                    <a class="nav-link" href="#nosotros">Nosotros</a>
+                </li>
 
-            </div>
+                <li class="nav-item">
+                    <a class="nav-link" href="#contacto">Contacto</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/accounts/login/">Iniciar sesión</a>
+                </li>
+
+            </ul>
         </div>
-    </nav>
+    </div>
+</nav>
 
-    <!-- PORTADA -->
-    <header class="portada text-center">
+<!-- PORTADA PRINCIPAL -->
 
-        <div class="container">
+<header class="portada text-center">
+    <div class="container portada-contenido">
 
-            <h1>Bienvenidos a Restaurante El Norteño</h1>
+        <span class="etiqueta-portada">
+            SABOR Y TRADICIÓN BOYACENSE
+        </span>
 
-            <p>
-                Tradición boyacense, sabor y calidad en cada plato.
-            </p>
-
-            <a href="#productos" class="btn boton-principal">
-                Ver nuestros productos
-            </a>
-
-        </div>
-
-    </header>
-
-    <!-- PRODUCTOS -->
-    <section class="container py-5" id="productos">
-
-        <h2 class="text-center titulo-seccion">
-            Nuestros platos típicos
-        </h2>
-
-        <div class="row g-4 mt-3">
-
-            <div class="col-md-4">
-
-                <div class="card producto">
-
-                    <div class="imagen-producto">🍲</div>
-
-                    <div class="card-body">
-
-                        <h5>Mute Boyacense</h5>
-
-                        <p>Tradición y sabor de nuestra región.</p>
-
-                        <h5 class="precio">$15.000</h5>
-
-                        <button class="btn boton-principal">
-                            Ver detalles
-                        </button>
-
-                    </div>
-                </div>
-
-            </div>
-
-            <div class="col-md-4">
-
-                <div class="card producto">
-
-                    <div class="imagen-producto">🥘</div>
-
-                    <div class="card-body">
-
-                        <h5>Brevas con Arequipe</h5>
-
-                        <p>Un delicioso postre tradicional.</p>
-
-                        <h5 class="precio">$10.000</h5>
-
-                        <button class="btn boton-principal">
-                            Ver detalles
-                        </button>
-
-                    </div>
-                </div>
-
-            </div>
-
-            <div class="col-md-4">
-
-                <div class="card producto">
-
-                    <div class="imagen-producto">🥯</div>
-
-                    <div class="card-body">
-
-                        <h5>Almojábanas</h5>
-
-                        <p>El auténtico sabor boyacense.</p>
-
-                        <h5 class="precio">$5.000</h5>
-
-                        <button class="btn boton-principal">
-                            Ver detalles
-                        </button>
-
-                    </div>
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- PIE DE PAGINA -->
-    <footer class="pie-pagina text-center">
-
-        <h4>Restaurante El Norteño</h4>
+        <h1>
+            Bienvenidos a<br>
+            Restaurante El Norteño
+        </h1>
 
         <p>
-            Un lugar donde la tradición cobra vida.
+            Tradición boyacense, sabor y calidad en cada plato.
+            Descubre una experiencia gastronómica inspirada
+            en nuestras raíces y costumbres.
         </p>
 
-        <p>Susacón - Boyacá - Colombia</p>
+        <a href="#categorias" class="boton-principal">
+            Explorar nuestro menú
+        </a>
 
-        <p>Todos los derechos reservados © 2026</p>
+        <a href="#nosotros" class="boton-secundario">
+            Conócenos
+        </a>
 
-    </footer>
+    </div>
+</header>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- PRODUCTOS MÁS VENDIDOS -->
+
+<section class="container seccion" id="mas-vendidos">
+
+    <h2 class="titulo-seccion">
+        Nuestros productos más vendidos
+    </h2>
+
+    <div class="linea-dorada"></div>
+
+    <p class="subtitulo-seccion">
+        Descubre algunos de los sabores favoritos de nuestros clientes.
+    </p>
+
+    <div class="row g-4 justify-content-center">
+
+        {% for producto in productos_mas_vendidos|slice:":2" %}
+
+        <div class="col-xl-4 col-lg-5 col-md-6">
+
+            <div class="card producto">
+
+                {% if producto.imagen %}
+                <img src="{{ producto.imagen.url }}"
+                     class="imagen-producto"
+                     alt="{{ producto.nombre }}">
+                {% endif %}
+
+                <div class="card-body">
+
+                    <h5>{{ producto.nombre }}</h5>
+
+                    <p>{{ producto.descripcion }}</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="col-12 text-center">
+            <p class="text-muted">
+                Aún no hay ventas pagadas y entregadas
+                para determinar los productos más vendidos.
+            </p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+</section>
+
+<!-- CATEGORÍAS -->
+
+<section class="seccion seccion-crema" id="categorias">
+
+    <div class="container">
+
+        <h2 class="titulo-seccion">
+            Explora nuestro menú
+        </h2>
+
+        <div class="linea-dorada"></div>
+
+        <p class="subtitulo-seccion">
+            Encuentra diferentes opciones para disfrutar
+            de la gastronomía tradicional boyacense.
+        </p>
+
+        <div class="row g-4 justify-content-center">
+
+            {% for item in categorias_destacadas|slice:":5" %}
+
+            <div class="col-xl-4 col-lg-4 col-md-6">
+
+                <a href="{% url 'productos:por_categoria' item.categoria.id %}"
+                   class="card categoria text-center">
+
+                    {% if item.producto and item.producto.imagen %}
+
+                        <img src="{{ item.producto.imagen.url }}"
+                             class="imagen-categoria"
+                             alt="{{ item.producto.nombre }}">
+
+                    {% else %}
+
+                        <div class="imagen-categoria d-flex align-items-center justify-content-center">
+                            <span class="text-muted">
+                                Imagen no disponible
+                            </span>
+                        </div>
+
+                    {% endif %}
+
+                    <h5>{{ item.categoria.nombre }}</h5>
+
+                    {% if item.producto %}
+
+                    <div class="card-body">
+
+                        <span class="boton-categoria">
+                            Ver productos
+                        </span>
+
+                    </div>
+
+                    {% else %}
+
+                    <div class="card-body">
+                        <p class="text-muted mb-0">
+                            No hay productos disponibles.
+                        </p>
+                    </div>
+
+                    {% endif %}
+
+                </a>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+
+<!-- NOSOTROS -->
+
+<section class="nosotros seccion" id="nosotros">
+
+    <div class="container">
+
+        <h2 class="titulo-seccion">Sobre nosotros</h2>
+        <div class="linea-dorada"></div>
+
+        <div class="nosotros-contenido">
+
+            <p>
+                En el Restaurante El Norteño somos un emprendimiento
+                gastronómico dedicado a ofrecer una experiencia culinaria
+                auténtica, inspirada en los sabores tradicionales de la región.
+                Nacemos con el propósito de brindar a nuestros clientes platos
+                de alta calidad, preparados con ingredientes frescos y
+                cuidadosamente seleccionados, manteniendo siempre el sabor
+                casero que nos caracteriza.
+            </p>
+
+            <p>
+                Nuestro equipo está conformado por personas comprometidas
+                con el buen servicio, la atención cercana y la satisfacción
+                de cada visitante. En el restaurante El Norteño no solo
+                servimos comida, sino que buscamos crear momentos agradables
+                en un ambiente acogedor, donde familias, amigos y visitantes
+                puedan disfrutar de una excelente experiencia gastronómica.
+            </p>
+
+            <p>
+                Trabajamos con valores como la responsabilidad, la calidad,
+                la calidez humana y el respeto por nuestras tradiciones,
+                lo que nos permite consolidarnos como una opción confiable
+                y representativa dentro del sector gastronómico.
+            </p>
+
+            <p>
+                En Restaurante El Norteño agradecemos sinceramente a nuestros
+                clientes por su confianza y preferencia, ya que son el motor
+                de nuestro crecimiento. Su apoyo nos impulsa a seguir
+                mejorando y ofreciendo calidad en cada plato y servicio.
+                Gracias por acompañarnos y hacer este restaurante un lugar
+                lleno de tradición.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PIE DE PÁGINA -->
+
+<footer class="pie-pagina" id="contacto">
+
+    <div class="container">
+
+        <div class="row g-4">
+
+            <div class="col-lg-4">
+
+                <h4>Restaurante El Norteño</h4>
+
+                <p>
+                    Un lugar donde la tradición cobra vida en cada plato,
+                    el sabor auténtico conquista el paladar y la calidez
+                    de nuestro servicio convierte cada visita en una
+                    experiencia inolvidable.
+                </p>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <h4>Contáctenos</h4>
+
+                <p>
+                    <strong>Teléfono:</strong>
+                    <a href="tel:3115903548">3115903548</a>
+                </p>
+
+                <p>
+                    <strong>Correo electrónico:</strong>
+                    <a href="mailto:jairolizarazo2@gmail.com">
+                        jairolizarazo2@gmail.com
+                    </a>
+                </p>
+
+                <p>
+                    <strong>Dirección:</strong> Susacón, Boyacá, Colombia
+                </p>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <h4>Síguenos</h4>
+
+                <p>
+                    Síguenos en nuestras redes sociales para conocer
+                    novedades y ofertas especiales como:
+                    <strong>RESTAURANTE EL NORTEÑO 2.0</strong>
+                </p>
+
+                <div class="redes-sociales">
+                    <span>Facebook</span>
+                    <span>Twitter</span>
+                    <span>Instagram</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <hr>
+
+        <div class="text-center">
+            <small>
+                © 2026 Restaurante El Norteño. Todos los derechos reservados.
+            </small>
+        </div>
+
+    </div>
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
-
 </html>
+
+

@@ -1,71 +1,85 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="es">
+﻿{% extends 'base.html' %}
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Crear pedido | El Norteño</title>
+{% block title %}Nuevo Pedido | El Norteño{% endblock %}
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
-</head>
+{% block extra_css %}
+<style>
+    .formulario-pedido p { margin-bottom: 18px; }
+    .formulario-pedido input,
+    .formulario-pedido select,
+    .formulario-pedido textarea {
+        max-width: 100%;
+    }
+</style>
+{% endblock %}
 
-<body>
+{% block content %}
 
-    <div class="container py-5">
+<div class="mb-4">
+    <h1>Registrar nuevo pedido</h1>
+    <p class="text-muted">Completa la información del pedido y sus productos.</p>
+</div>
 
-        <h2>Registrar nuevo pedido</h2>
+<div class="card">
+    <div class="card-body p-4">
 
-        <div class="card shadow-sm mt-4">
-            <div class="card-body">
+        <form method="POST" class="formulario-pedido">
+            {% csrf_token %}
 
-                <form method="POST">
-                    {% csrf_token %} {{ form.as_p }}
+            {{ form.as_p }}
 
-                    <h5 class="mt-4">Productos del pedido</h5>
+            <hr class="my-4">
 
-                    {{ formset.management_form }} {% if formset.non_form_errors %}
-                    <div class="alert alert-danger">
-                        {{ formset.non_form_errors }}
-                    </div>
-                    {% endif %} {% for detalle in formset %}
+            <h4>Productos del pedido</h4>
 
-                    <div class="row mb-3 border-bottom pb-3">
+            {{ formset.management_form }}
 
-                        {% for hidden in detalle.hidden_fields %} {{ hidden }} {% endfor %}
+            {% if formset.non_form_errors %}
+            <div class="alert alert-danger">
+                {{ formset.non_form_errors }}
+            </div>
+            {% endif %}
 
-                        <div class="col-md-6">
-                            <label>Producto</label> {{ detalle.producto }} {{ detalle.producto.errors }}
-                        </div>
+            {% for detalle in formset %}
+            <div class="row mb-3 border-bottom pb-3">
 
-                        <div class="col-md-3">
-                            <label>Cantidad</label> {{ detalle.cantidad }} {{ detalle.cantidad.errors }}
-                        </div>
+                {% for hidden in detalle.hidden_fields %}
+                    {{ hidden }}
+                {% endfor %}
 
-                        <div class="col-md-3">
-                            <label>Eliminar</label> {{ detalle.DELETE }}
-                        </div>
+                <div class="col-md-6 mb-2">
+                    <label class="form-label">Producto</label>
+                    {{ detalle.producto }}
+                    {{ detalle.producto.errors }}
+                </div>
 
-                    </div>
+                <div class="col-md-3 mb-2">
+                    <label class="form-label">Cantidad</label>
+                    {{ detalle.cantidad }}
+                    {{ detalle.cantidad.errors }}
+                </div>
 
-                    {% endfor %}
+                <div class="col-md-3 mb-2">
+                    <label class="form-label">Eliminar</label>
+                    {{ detalle.DELETE }}
+                </div>
 
-                    <button type="submit" class="btn btn-primary">
+            </div>
+            {% endfor %}
+
+            <div class="d-flex flex-wrap gap-2 mt-4">
+                <button type="submit" class="btn btn-principal">
                     Guardar pedido
                 </button>
 
-                    <a href="{% url 'pedidos:lista' %}" class="btn btn-secondary">
+                <a href="{% url 'pedidos:lista' %}" class="btn btn-outline-secondary">
                     Cancelar
                 </a>
-
-                </form>
-
             </div>
-        </div>
+
+        </form>
 
     </div>
+</div>
 
-</body>
-
-</html>
+{% endblock %}

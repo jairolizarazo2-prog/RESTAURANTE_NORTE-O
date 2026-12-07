@@ -1,3 +1,4 @@
+from usuarios.decorators import roles_permitidos
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 
@@ -9,6 +10,7 @@ from .forms import CategoriaForm
 # LISTAR CATEGORIAS
 # ==================================
 
+@roles_permitidos('ADMINISTRADOR', 'MESERO')
 def listar_categorias(request):
 
     categorias = Categoria.objects.all().order_by('nombre')
@@ -22,6 +24,7 @@ def listar_categorias(request):
 # CREAR CATEGORIA
 # ==================================
 
+@roles_permitidos('ADMINISTRADOR')
 def crear_categoria(request):
 
     if request.method == 'POST':
@@ -50,6 +53,7 @@ def crear_categoria(request):
 # VER DETALLES
 # ==================================
 
+@roles_permitidos('ADMINISTRADOR', 'MESERO')
 def detalle_categoria(request, id):
 
     categoria = get_object_or_404(Categoria, id=id)
@@ -63,6 +67,7 @@ def detalle_categoria(request, id):
 # EDITAR CATEGORIA
 # ==================================
 
+@roles_permitidos('ADMINISTRADOR')
 def editar_categoria(request, id):
 
     categoria = get_object_or_404(Categoria, id=id)
@@ -97,6 +102,7 @@ def editar_categoria(request, id):
 # ELIMINAR (DESACTIVAR) CATEGORIA
 # ==================================
 
+@roles_permitidos('ADMINISTRADOR')
 def eliminar_categoria(request, id):
 
     categoria = get_object_or_404(Categoria, id=id)

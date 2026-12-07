@@ -1,0 +1,31 @@
+$kind: http-request
+url: http://127.0.0.1:8000/api/pedidos/
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "observaciones": "Pedido temporal de pruebas automatizadas",
+      "detalles": [
+        {
+          "producto": 1,
+          "cantidad": 1
+        }
+      ]
+    }
+auth:
+  type: basic
+  credentials:
+    username: "{{usuario_admin}}"
+    password: "{{password_admin}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Crear pedido: HTTP 201", function () { pm.response.to.have.status(201); });
+      const d = pm.response.json();
+      pm.test("Respuesta incluye ID", function () { pm.expect(d.id).to.exist; });
+      pm.collectionVariables.set("test_order_id", d.id);
+    language: text/javascript
+order: 16825

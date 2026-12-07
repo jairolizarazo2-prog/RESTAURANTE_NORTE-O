@@ -1,16 +1,22 @@
-from pathlib import Path
+﻿from pathlib import Path
+import os
+from dotenv import load_dotenv
 
 # Directorio principal del proyecto
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 
-# Configuración de seguridad
-SECRET_KEY = 'django-insecure-1sj8f0_b_+jviv)h)yh%9_r+gl8uq3@-vx=u8&t6ma+g_t2x($'
+# Cargar variables de entorno
+load_dotenv(BASE_DIR / '.env')
 
-DEBUG = True
+# Configuracion de seguridad
+SECRET_KEY = os.getenv('DJANGO_SECRET_KEY')
 
-ALLOWED_HOSTS = []
+DEBUG = os.getenv('DJANGO_DEBUG', 'False').lower() == 'true'
 
-
+ALLOWED_HOSTS = os.getenv(
+    'DJANGO_ALLOWED_HOSTS',
+    'localhost,127.0.0.1'
+).split(',')
 # Aplicaciones instaladas
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -20,8 +26,10 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
 
-    # Módulos del Restaurante El Norteño
-    'usuarios',
+    'rest_framework',
+
+    # Modulos del Restaurante El Norteno
+    'usuarios.apps.UsuariosConfig',
     'categorias',
     'productos',
     'clientes',
@@ -31,6 +39,9 @@ INSTALLED_APPS = [
     'pagos',
     'reportes',
     'cocina',
+
+    # Nuevo modulo de recetas
+    'norteno_menu_recetas',
 ]
 
 
@@ -50,7 +61,7 @@ MIDDLEWARE = [
 ROOT_URLCONF = 'config.urls'
 
 
-# Configuración de plantillas
+# Configuracion de plantillas
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
@@ -76,19 +87,17 @@ WSGI_APPLICATION = 'config.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'restaurante_norteno',
-        'USER': 'root',
-        'PASSWORD': '1234',
-        'HOST': 'localhost',
-        'PORT': '3307',
+        'NAME': os.getenv('DB_NAME'),
+        'USER': os.getenv('DB_USER'),
+        'PASSWORD': os.getenv('DB_PASSWORD'),
+        'HOST': os.getenv('DB_HOST', 'localhost'),
+        'PORT': os.getenv('DB_PORT', '3306'),
         'OPTIONS': {
             'charset': 'utf8mb4',
         },
     }
 }
-
-
-# Validación de contraseñas
+# Validacion de contrasenas
 AUTH_PASSWORD_VALIDATORS = [
     {
         'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
@@ -115,7 +124,7 @@ USE_I18N = True
 USE_TZ = True
 
 
-# Archivos estáticos
+# Archivos estaticos
 STATIC_URL = 'static/'
 
 STATICFILES_DIRS = [
@@ -123,9 +132,31 @@ STATICFILES_DIRS = [
 ]
 
 
-# Correo electrónico para pruebas
+# Correo electronico para pruebas
 EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 
 
 # Tipo de clave primaria
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+
+# Configuracion de Django REST Framework
+REST_FRAMEWORK = {
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.IsAuthenticated',
+    ],
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework.authentication.SessionAuthentication',
+        'rest_framework.authentication.BasicAuthentication',
+    ],
+}
+
+
+# Configuracion de imagenes
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'backend' / 'media'
+
+# Redireccion despues del inicio de sesion
+LOGIN_REDIRECT_URL = '/'
+
+

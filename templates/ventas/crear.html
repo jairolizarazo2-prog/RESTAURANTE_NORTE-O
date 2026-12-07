@@ -1,31 +1,41 @@
-{% extends 'base.html' %} {% block content %}
-<div class="container mt-4">
+﻿{% extends 'base.html' %}
 
-    <h2>Registrar nueva venta</h2>
-    <p>Ingresa la información de la venta.</p>
+{% block title %}Registrar Venta | El Norteño{% endblock %}
 
-    <div class="card shadow-sm mt-3">
-        <div class="card-body">
+{% block content %}
 
-            <form method="POST">
-                {% csrf_token %} {{ form.as_p }}
+<div class="mb-4">
+    <h1>Registrar nueva venta</h1>
+    <p class="text-muted">Ingresa la información de la venta.</p>
+</div>
 
-                <button type="submit" class="btn btn-primary">
+<div class="card">
+    <div class="card-body p-4">
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <div class="d-flex gap-2 flex-wrap mt-4">
+                <button type="submit" class="btn btn-principal">
                     Guardar venta
                 </button>
 
-                <a href="{% url 'ventas:lista' %}" class="btn btn-secondary">
+                <a href="{% url 'ventas:lista' %}" class="btn btn-outline-secondary">
                     Cancelar
                 </a>
+            </div>
+        </form>
 
-            </form>
-
-        </div>
     </div>
 </div>
 
 {{ pedidos_data|json_script:"pedidos-data" }}
 
+{% endblock %}
+
+{% block extra_js %}
 <script>
     const pedidos = JSON.parse(
         document.getElementById('pedidos-data').textContent
@@ -56,5 +66,4 @@
 
     calcularVenta();
 </script>
-
 {% endblock %}

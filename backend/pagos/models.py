@@ -53,6 +53,19 @@ class Pago(models.Model):
         blank=True
     )
 
+    def save(self, *args, **kwargs):
+        super().save(*args, **kwargs)
+
+        if self.estado == 'APROBADO' and self.valor == self.venta.total:
+            Venta.objects.filter(pk=self.venta_id).update(
+                estado='PAGADA'
+            )
+        elif self.estado != 'APROBADO':
+            Venta.objects.filter(
+                pk=self.venta_id,
+                estado='PAGADA'
+            ).update(estado='PENDIENTE')
+
     def __str__(self):
         return f'Pago #{self.id} - {self.metodo_pago}'
 

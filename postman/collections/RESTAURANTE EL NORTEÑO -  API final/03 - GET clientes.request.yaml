@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{base_url}}/api/clientes"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("03 - GET clientes: HTTP 200", function () { pm.response.to.have.status(200); });
+      pm.test("Respuesta JSON válida", function () { pm.response.to.be.json; });
+    language: text/javascript
+order: 3000

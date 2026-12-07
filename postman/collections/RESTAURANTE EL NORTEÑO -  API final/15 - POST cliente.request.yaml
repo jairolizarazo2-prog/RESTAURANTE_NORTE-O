@@ -1,0 +1,30 @@
+$kind: http-request
+url: "{{base_url}}/api/clientes/"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "tipo_documento": "CC",
+      "numero_documento": "{{test_document}}",
+      "nombres": "CLIENTE",
+      "apellidos": "POSTMAN PRUEBA",
+      "telefono": "3000000000",
+      "correo": "postman.prueba@example.com",
+      "direccion": "Registro temporal",
+      "estado": true
+    }
+scripts:
+  - type: beforeRequest
+    code: pm.collectionVariables.set("test_document", String(Date.now()).slice(-10));
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("Crear cliente: HTTP 201", function () { pm.response.to.have.status(201); });
+      const d = pm.response.json();
+      pm.test("Respuesta incluye ID", function () { pm.expect(d.id).to.exist; });
+      pm.collectionVariables.set("test_client_id", d.id);
+    language: text/javascript
+order: 15000

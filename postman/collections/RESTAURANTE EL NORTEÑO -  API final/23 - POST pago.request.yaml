@@ -1,0 +1,24 @@
+$kind: http-request
+url: http://127.0.0.1:8000/api/pagos/
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+        "venta": 8,
+        "metodo_pago": "EFECTIVO",
+        "valor": "20000.00",
+        "referencia": "PRUEBA-EXCESO",
+        "observaciones": "Prueba de validación de pago"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Crear pago: HTTP 201", function () { pm.response.to.have.status(201); });
+      const d = pm.response.json();
+      pm.test("Respuesta incluye ID", function () { pm.expect(d.id).to.exist; });
+      pm.collectionVariables.set("test_payment_id", d.id);
+    language: text/javascript
+order: 20000

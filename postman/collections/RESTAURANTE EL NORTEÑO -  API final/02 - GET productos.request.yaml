@@ -1,0 +1,15 @@
+$kind: http-request
+url: http://127.0.0.1:8000/api/productos/1/
+method: GET
+auth:
+  type: basic
+  credentials:
+    username: "{{usuario_admin}}"
+    password: "{{password_admin}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("02 - GET productos: HTTP 200", function () { pm.response.to.have.status(200); });
+      pm.test("Respuesta JSON válida", function () { pm.response.to.be.json; });
+    language: text/javascript
+order: 2000

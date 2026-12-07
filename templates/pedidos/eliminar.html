@@ -1,52 +1,45 @@
-<!DOCTYPE html>
-<html lang="es">
+﻿{% extends 'base.html' %}
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+{% block title %}Cancelar Pedido | El Norteño{% endblock %}
 
-    <title>Cancelar pedido</title>
+{% block content %}
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
+<div class="row justify-content-center">
+    <div class="col-lg-7">
 
-<body>
+        <div class="card">
+            <div class="card-body text-center p-5">
 
-    <div class="container py-5">
+                <h2>Cancelar pedido #{{ pedido.id }}</h2>
 
-        <div class="card shadow-sm">
-
-            <div class="card-body text-center">
-
-                <h3>Cancelar pedido #{{ pedido.id }}</h3>
-
-                <p class="mt-3">
+                <div class="alert alert-warning mt-4">
                     ¿Estás seguro de que deseas cancelar este pedido?
-                </p>
+                </div>
 
                 <p>
-                    Cliente: {{ pedido.cliente|default:"Sin cliente" }}
+                    <strong>Cliente:</strong>
+                    {{ pedido.cliente|default:"Sin cliente" }}
                 </p>
 
                 <form method="POST">
                     {% csrf_token %}
 
-                    <button type="submit" class="btn btn-danger">
-                    Confirmar cancelación
-                </button>
+                    <div class="d-flex justify-content-center flex-wrap gap-2 mt-4">
+                        <button type="submit" class="btn btn-danger">
+                            Confirmar cancelación
+                        </button>
 
-                    <a href="{% url 'pedidos:lista' %}" class="btn btn-secondary">
-                    Volver
-                </a>
+                        <a href="{% url 'pedidos:lista' %}" class="btn btn-outline-secondary">
+                            Volver
+                        </a>
+                    </div>
 
                 </form>
 
             </div>
-
         </div>
 
     </div>
+</div>
 
-</body>
-
-</html>
+{% endblock %}

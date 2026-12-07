@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{base_url}}/api/perfiles"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("05 - GET perfiles: HTTP 200", function () { pm.response.to.have.status(200); });
+      pm.test("Respuesta JSON válida", function () { pm.response.to.be.json; });
+    language: text/javascript
+order: 5000

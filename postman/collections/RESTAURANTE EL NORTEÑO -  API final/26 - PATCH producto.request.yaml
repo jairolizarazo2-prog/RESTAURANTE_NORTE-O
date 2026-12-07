@@ -1,0 +1,18 @@
+$kind: http-request
+url: http://127.0.0.1:8000/api/productos/13/
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+        "descripcion": "Producto actualizado mediante prueba PATCH",
+        "precio": "16000.00",
+        "estado": true
+    }
+scripts:
+  - type: afterResponse
+    code: 'pm.test("Actualizar producto: HTTP 200", function () { pm.response.to.have.status(200); });'
+    language: text/javascript
+order: 24000

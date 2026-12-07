@@ -1,360 +1,265 @@
-<!DOCTYPE html>
-<html lang="es">
+﻿{% extends 'base.html' %}
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% block title %}Panel de Cocina | El Norteño{% endblock %}
 
-    <title>Cocina | Restaurante El Norteño</title>
+{% block extra_css %}
+<style>
+    .cocina-encabezado {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
 
-    <style>
-        * {
-            box-sizing: border-box;
+    .cocina-subtitulo {
+        color: #81776f;
+        margin-bottom: 0;
+    }
+
+    .indicadores-cocina {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+        margin-bottom: 30px;
+    }
+
+    .indicador-cocina {
+        background: white;
+        border-radius: 14px;
+        padding: 22px;
+        border: 1px solid #eee9e2;
+        border-left: 5px solid #E6B75C;
+        box-shadow: 0 4px 18px rgba(53,32,22,.045);
+    }
+
+    .indicador-cocina h3 {
+        font-size: 14px;
+        color: #756b63;
+        margin-bottom: 12px;
+    }
+
+    .indicador-cocina strong {
+        font-size: 32px;
+        color: #352016;
+    }
+
+    .indicador-cocina.preparando {
+        border-left-color: #b58a45;
+    }
+
+    .indicador-cocina.listos {
+        border-left-color: #39845a;
+    }
+
+    .pedidos-cocina {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+    }
+
+    .pedido-cocina {
+        background: white;
+        border: 1px solid #eee9e2;
+        border-radius: 14px;
+        padding: 22px;
+        box-shadow: 0 4px 18px rgba(53,32,22,.045);
+    }
+
+    .pedido-cocina h3 {
+        color: #70252b;
+        font-weight: 800;
+    }
+
+    .estado-cocina {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 20px;
+        background: #fff1d6;
+        color: #805714;
+        font-size: 12px;
+        font-weight: 800;
+        margin: 8px 0 15px;
+    }
+
+    .estado-cocina.preparando {
+        background: #f5ead7;
+        color: #76501c;
+    }
+
+    .estado-cocina.listo {
+        background: #e0f1e5;
+        color: #23623a;
+    }
+
+    .pedido-cocina li {
+        margin-bottom: 7px;
+    }
+
+    .pedido-cocina p {
+        font-size: 13px;
+        margin-bottom: 9px;
+    }
+
+    .pedido-vacio {
+        background: white;
+        border-radius: 14px;
+        padding: 40px 20px;
+        text-align: center;
+        grid-column: 1 / -1;
+        border: 1px solid #eee9e2;
+    }
+
+    @media(max-width: 700px) {
+        .indicadores-cocina {
+            grid-template-columns: 1fr;
         }
-        
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f3f4f6;
-            color: #252525;
-        }
-        
-        .layout {
-            display: flex;
-            min-height: 100vh;
-        }
-        
-        .sidebar {
-            width: 245px;
-            background: #222;
-            color: white;
-            padding: 25px 18px;
-        }
-        
-        .sidebar h2 {
-            font-size: 21px;
-            margin-bottom: 35px;
-        }
-        
-        .sidebar a {
-            display: block;
-            color: white;
-            text-decoration: none;
-            padding: 14px;
-            margin-bottom: 10px;
-            border-radius: 8px;
-        }
-        
-        .sidebar a:hover,
-        .sidebar a.active {
-            background: #d97706;
-        }
-        
-        .contenido {
-            flex: 1;
-            padding: 30px;
-            min-width: 0;
-        }
-        
-        .encabezado {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-            margin-bottom: 30px;
-        }
-        
-        .encabezado h1 {
-            margin: 0;
-            font-size: 28px;
-        }
-        
-        .subtitulo {
-            color: #777;
-            margin-top: 8px;
-        }
-        
-        .fecha {
-            background: white;
-            padding: 12px 18px;
-            border-radius: 8px;
-            font-weight: bold;
-        }
-        
-        .indicadores {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-            margin-bottom: 30px;
-        }
-        
-        .tarjeta {
-            padding: 24px;
-            border-radius: 12px;
-            background: white;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
-        }
-        
-        .tarjeta h3 {
-            font-size: 15px;
-            margin: 0 0 15px;
-        }
-        
-        .tarjeta h2 {
-            font-size: 32px;
-            margin: 0;
-        }
-        
-        .pendientes {
-            border-left: 5px solid #d97706;
-        }
-        
-        .preparando {
-            border-left: 5px solid #2563eb;
-        }
-        
-        .listos {
-            border-left: 5px solid #198754;
-        }
-        
-        .seccion-titulo {
-            margin: 30px 0 20px;
-        }
-        
-        .pedidos {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
-        }
-        
-        .pedido {
-            background: white;
-            padding: 22px;
-            border-radius: 12px;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
-        }
-        
-        .pedido h3 {
-            margin-top: 0;
-        }
-        
-        .estado {
-            display: inline-block;
-            padding: 7px 12px;
-            border-radius: 20px;
-            background: #fff3cd;
-            color: #856404;
-            font-size: 13px;
-            font-weight: bold;
-        }
-        
-        .estado.preparando {
-            background: #dbeafe;
-            color: #1d4ed8;
-        }
-        
-        .estado.listo {
-            background: #d1e7dd;
-            color: #146c43;
-        }
-        
-        .pedido ul {
-            padding-left: 20px;
-            line-height: 1.8;
-        }
-        
-        .boton {
-            display: inline-block;
-            border: none;
-            padding: 12px 16px;
-            border-radius: 7px;
-            background: #198754;
-            color: white;
-            font-weight: bold;
-            cursor: pointer;
-            margin-top: 12px;
-        }
-        
-        .boton:hover {
-            opacity: 0.85;
-        }
-        
-        .vacio {
-            background: white;
-            padding: 40px;
-            text-align: center;
-            border-radius: 12px;
-            grid-column: 1 / -1;
-        }
-        
-        @media (max-width: 750px) {
-            .layout {
-                flex-direction: column;
-            }
-            .sidebar {
-                width: 100%;
-            }
-            .indicadores {
-                grid-template-columns: 1fr;
-            }
-            .contenido {
-                padding: 18px;
-            }
-        }
-    </style>
-</head>
+    }
+</style>
+{% endblock %}
 
-<body>
+{% block content %}
 
-    <div class="layout">
+<div class="cocina-encabezado">
+    <div>
+        <h1>Panel de Cocina</h1>
+        <p class="cocina-subtitulo">
+            Gestión y preparación de pedidos del restaurante.
+        </p>
+    </div>
+    <span class="badge text-bg-light p-3">Restaurante El Norteño</span>
+</div>
 
-        <aside class="sidebar">
+<div class="indicadores-cocina">
 
-            <h2>🍽️ EL NORTEÑO</h2>
+    <div class="indicador-cocina">
+        <h3>Pedidos pendientes</h3>
+        <strong>{{ pendientes }}</strong>
+    </div>
 
-            <a href="{% url 'panel_cocina' %}" class="active">
-            🍳 Panel de cocina
-        </a>
+    <div class="indicador-cocina preparando">
+        <h3>En preparación</h3>
+        <strong>{{ preparando }}</strong>
+    </div>
 
-            <a href="{% url 'historial_cocina' %}">
-            📋 Historial
-        </a>
+    <div class="indicador-cocina listos">
+        <h3>Pedidos listos</h3>
+        <strong>{{ listos }}</strong>
+    </div>
 
-        </aside>
+</div>
 
-        <main class="contenido">
+<h2 class="mb-3">Pedidos recibidos</h2>
 
-            <div class="encabezado">
+<div class="pedidos-cocina">
 
-                <div>
-                    <h1>Panel de Cocina</h1>
-                    <p class="subtitulo">
-                        Gestión y preparación de pedidos
-                    </p>
-                </div>
+    {% for preparacion in preparaciones %}
 
-                <div class="fecha">
-                    Restaurante El Norteño
-                </div>
+    <div class="pedido-cocina">
 
-            </div>
+        <h3>Pedido #{{ preparacion.pedido.id }}</h3>
 
-            <div class="indicadores">
+        {% if preparacion.estado == 'PENDIENTE' %}
+            <span class="estado-cocina">PENDIENTE</span>
+        {% elif preparacion.estado == 'PREPARANDO' %}
+            <span class="estado-cocina preparando">PREPARANDO</span>
+        {% elif preparacion.estado == 'LISTO' %}
+            <span class="estado-cocina listo">LISTO</span>
+        {% endif %}
 
-                <div class="tarjeta pendientes">
-                    <h3>Pedidos pendientes</h3>
-                    <h2>{{ pendientes }}</h2>
-                </div>
+        <h5>Productos solicitados</h5>
 
-                <div class="tarjeta preparando">
-                    <h3>En preparación</h3>
-                    <h2>{{ preparando }}</h2>
-                </div>
+        <ul>
+            {% for detalle in preparacion.pedido.detalles.all %}
+                <li>
+                    {{ detalle.nombre_producto_historico }}
+                    - Cantidad: {{ detalle.cantidad }}
+                </li>
+            {% empty %}
+                <li>Sin productos registrados.</li>
+            {% endfor %}
+        </ul>
 
-                <div class="tarjeta listos">
-                    <h3>Pedidos listos</h3>
-                    <h2>{{ listos }}</h2>
-                </div>
+        <hr>
 
-            </div>
+        <p><strong>Cliente:</strong>
+            {{ preparacion.pedido.cliente|default:"Cliente general" }}
+        </p>
 
-            <h2 class="seccion-titulo">
-                Pedidos recibidos
-            </h2>
+        <p><strong>Mesero:</strong>
+            {{ preparacion.pedido.usuario.username }}
+        </p>
 
-            <div class="pedidos">
+        <p><strong>Fecha:</strong>
+            {{ preparacion.pedido.fecha_pedido|date:"d/m/Y H:i" }}
+        </p>
 
-                {% for preparacion in preparaciones %}
+        <p><strong>Observaciones:</strong>
+            {{ preparacion.observaciones|default:"Sin observaciones" }}
+        </p>
 
-                <div class="pedido">
+        {% if preparacion.estado == 'PENDIENTE' %}
 
-                    <h3>Pedido #{{ preparacion.pedido.id }}</h3>
+            <form method="POST" action="{% url 'iniciar_preparacion' preparacion.id %}">
+                {% csrf_token %}
+                <button class="btn btn-principal w-100 mt-2" type="submit">
+                    Iniciar preparación
+                </button>
+            </form>
 
-                    {% if preparacion.estado == 'PENDIENTE' %}
-                    <span class="estado">PENDIENTE</span> {% elif preparacion.estado == 'PREPARANDO' %}
-                    <span class="estado preparando">PREPARANDO</span> {% elif preparacion.estado == 'LISTO' %}
-                    <span class="estado listo">LISTO</span> {% endif %}
+        {% elif preparacion.estado == 'PREPARANDO' %}
 
-                    <h4>Productos solicitados</h4>
+            <form method="POST" action="{% url 'marcar_listo' preparacion.id %}">
+                {% csrf_token %}
+                <button class="btn btn-principal w-100 mt-2" type="submit">
+                    Marcar como listo
+                </button>
+            </form>
 
-                    <ul>
-                        {% for detalle in preparacion.pedido.detalles.all %}
-                        <li>
-                            {{ detalle.producto.nombre }} - Cantidad: {{ detalle.cantidad }}
-                        </li>
-                        {% empty %}
-                        <li>Sin productos registrados.</li>
-                        {% endfor %}
-                    </ul>
+        {% elif preparacion.estado == 'LISTO' %}
 
-                    <p>
-                        <strong>Cliente:</strong> {{ preparacion.pedido.cliente|default:"Cliente general" }}
-                    </p>
+            <form method="POST" action="{% url 'marcar_entregado' preparacion.id %}">
+                {% csrf_token %}
+                <button class="btn btn-principal w-100 mt-2" type="submit">
+                    Registrar entrega
+                </button>
+            </form>
 
-                    <p>
-                        <strong>Mesero:</strong> {{ preparacion.pedido.usuario.username }}
-                    </p>
-
-                    <p>
-                        <strong>Fecha:</strong> {{ preparacion.pedido.fecha_pedido|date:"d/m/Y H:i" }}
-                    </p>
-
-                    <p>
-                        <strong>Observaciones:</strong> {{ preparacion.observaciones|default:"Sin observaciones" }}
-                    </p>
-
-                    {% if preparacion.estado == 'PENDIENTE' %}
-
-                    <form method="POST" action="{% url 'iniciar_preparacion' preparacion.id %}">
-                        {% csrf_token %}
-                        <button class="boton" type="submit">
-                        Iniciar preparación
-                    </button>
-                    </form>
-
-                    {% elif preparacion.estado == 'PREPARANDO' %}
-
-                    <form method="POST" action="{% url 'marcar_listo' preparacion.id %}">
-                        {% csrf_token %}
-                        <button class="boton" type="submit">
-                        Marcar como listo
-                    </button>
-                    </form>
-
-                    {% elif preparacion.estado == 'LISTO' %}
-
-                    <form method="POST" action="{% url 'marcar_entregado' preparacion.id %}">
-                        {% csrf_token %}
-                        <button class="boton" type="submit">
-                        Registrar entrega
-                    </button>
-                    </form>
-
-                    {% endif %}
-
-                </div>
-
-                {% empty %}
-
-                <div class="vacio">
-                    <h3>No hay pedidos pendientes</h3>
-                    <p>Los nuevos pedidos aparecerán aquí.</p>
-                </div>
-
-                {% endfor %}
-
-            </div>
-
-        </main>
+        {% endif %}
 
     </div>
-    <script>
-        // Actualizar automáticamente cada 10 segundos
-        setInterval(function() {
-            window.location.reload();
-        }, 10000);
-    </script>
-</body>
 
-</html>
+    {% empty %}
+
+    <div class="pedido-vacio">
+        <h3>No hay pedidos pendientes</h3>
+        <p>Los nuevos pedidos aparecerán aquí.</p>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+<div class="mt-4">
+    <a href="{% url 'historial_cocina' %}" class="btn btn-outline-secondary">
+        Consultar historial de cocina
+    </a>
+</div>
+
+
+<div class="mt-4 d-flex flex-wrap gap-2">
+    <a href="{% url 'historial_cocina' %}" class="btn btn-principal">
+        📋 Ver historial de cocina
+    </a>
+</div>
+
+{% endblock %}
+{% block extra_js %}
+<script>
+    setInterval(function() {
+        window.location.reload();
+    }, 10000);
+</script>
+{% endblock %}
+

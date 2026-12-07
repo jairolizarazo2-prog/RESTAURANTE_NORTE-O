@@ -1,0 +1,33 @@
+$kind: http-request
+url: http://127.0.0.1:8000/api/inventario/
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+        "nombre": "Insumo temporal diciembre",
+        "descripcion": "Insumo creado para pruebas automatizadas",
+        "unidad_medida": "Kilogramo",
+        "cantidad": "20.00",
+        "stock_minimo": "5.00",
+        "estado": true
+    }
+auth:
+  type: basic
+  credentials:
+    username: "{{usuario_admin}}"
+    password: "{{password_admin}}"
+scripts:
+  - type: beforeRequest
+    code: pm.collectionVariables.set("test_inventory_name", "POSTMAN_INVENTARIO_" + Date.now());
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("Crear artículo inventario: HTTP 201", function () { pm.response.to.have.status(201); });
+      const d = pm.response.json();
+      pm.test("Respuesta incluye ID", function () { pm.expect(d.id).to.exist; });
+      pm.collectionVariables.set("test_inventory_id", d.id);
+    language: text/javascript
+order: 17000

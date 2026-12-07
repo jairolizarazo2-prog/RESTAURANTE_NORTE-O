@@ -1,4 +1,4 @@
-{% load static %}
+﻿{% load static %}
 <!DOCTYPE html>
 <html lang="es">
 
@@ -18,7 +18,7 @@
         <div class="mb-4">
             <h1 class="fw-bold">Editar producto</h1>
             <p class="text-muted">
-                Modifica la información de: {{ producto.nombre }}
+                Modifica la informaciÃ³n de: {{ producto.nombre }}
             </p>
         </div>
 
@@ -49,7 +49,7 @@
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label">Fotografía del producto</label> {% if producto.imagen %}
+                        <label class="form-label">FotografÃ­a del producto</label> {% if producto.imagen %}
                         <div class="mb-2">
                             <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}" width="120" class="rounded">
                         </div>
@@ -63,11 +63,11 @@
                     </label>
                     </div>
 
-                    <button type="submit" class="btn btn-success">
+                    <button type="submit" class="btn btn-principal">
                     Actualizar producto
                 </button>
 
-                    <a href="{% url 'productos:listar' %}" class="btn btn-secondary">
+                    <a href="{% url 'productos:listar' %}" class="btn btn-outline-secondary">
                     Cancelar
                 </a>
 
@@ -83,3 +83,5 @@
 </body>
 
 </html>
+
+

@@ -1,0 +1,4022 @@
+﻿
+========== C:\Users\57311\Desktop\RESTAURANTE_EL_NORTENO\templates\categorias\crear.html ==========
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nueva categorÃ­a | El NorteÃ±o</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+</head>
+
+<body>
+
+    <nav class="navbar navbar-dark" style="background-color: #3B2418;">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">
+            RESTAURANTE EL NORTEÃ‘O
+        </a>
+
+            <a href="{% url 'categorias:listar' %}" class="btn btn-outline-light btn-sm">
+            Volver
+        </a>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+
+        <div class="row justify-content-center">
+
+            <div class="col-md-7 col-lg-6">
+
+                <div class="card shadow">
+
+                    <div class="card-header text-white" style="background-color: #3B2418;">
+
+                        <h4 class="mb-0">Registrar nueva categorÃ­a</h4>
+
+                    </div>
+
+                    <div class="card-body p-4">
+
+                        <form method="POST">
+
+                            {% csrf_token %}
+
+                            <div class="mb-3">
+                                <label class="form-label">Nombre de la categorÃ­a</label> {{ form.nombre }} {% for error in form.nombre.errors %}
+                                <div class="text-danger small">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">DescripciÃ³n</label> {{ form.descripcion }} {% for error in form.descripcion.errors %}
+                                <div class="text-danger small">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+
+                            <div class="form-check mb-4">
+                                {{ form.estado }}
+                                <label class="form-check-label">
+                                CategorÃ­a activa
+                            </label>
+                            </div>
+
+                            <div class="d-flex justify-content-between">
+
+                                <a href="{% url 'categorias:listar' %}" class="btn btn-secondary">
+                                Cancelar
+                            </a>
+
+                                <button type="submit" class="btn boton-principal">
+                                Guardar categorÃ­a
+                            </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer class="pie-pagina text-center">
+        <h5>Restaurante El NorteÃ±o</h5>
+        <p>TradiciÃ³n boyacense, sabor y calidad.</p>
+    </footer>
+
+</body>
+
+</html>
+
+========== C:\Users\57311\Desktop\RESTAURANTE_EL_NORTENO\templates\categorias\detalle.html ==========
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Detalles de categorÃ­a | El NorteÃ±o</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+</head>
+
+<body>
+
+    <nav class="navbar navbar-dark" style="background-color: #3B2418;">
+        <div class="container">
+
+            <a class="navbar-brand fw-bold" href="/">
+            RESTAURANTE EL NORTEÃ‘O
+        </a>
+
+            <a href="{% url 'categorias:listar' %}" class="btn btn-outline-light btn-sm">
+            Volver
+        </a>
+
+        </div>
+    </nav>
+
+    <div class="container py-5">
+
+        <div class="row justify-content-center">
+
+            <div class="col-md-7">
+
+                <div class="card shadow">
+
+                    <div class="card-header text-white" style="background-color: #3B2418;">
+
+                        <h4 class="mb-0">Detalles de la categorÃ­a</h4>
+
+                    </div>
+
+                    <div class="card-body p-4">
+
+                        <div class="mb-4">
+                            <label class="fw-bold">Identificador:</label>
+                            <p>{{ categoria.id }}</p>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="fw-bold">Nombre:</label>
+                            <p>{{ categoria.nombre }}</p>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="fw-bold">DescripciÃ³n:</label>
+                            <p>
+                                {{ categoria.descripcion|default:"Sin descripciÃ³n" }}
+                            </p>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="fw-bold">Estado:</label> {% if categoria.estado %}
+                            <span class="badge bg-success">Activa</span> {% else %}
+                            <span class="badge bg-secondary">Inactiva</span> {% endif %}
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="fw-bold">Fecha de creaciÃ³n:</label>
+
+                            <p>
+                                {{ categoria.fecha_creacion|date:"d/m/Y H:i" }}
+                            </p>
+                        </div>
+
+                        <hr>
+
+                        <div class="d-flex justify-content-between">
+
+                            <a href="{% url 'categorias:listar' %}" class="btn btn-secondary">
+                            Regresar
+                        </a>
+
+                            <a href="{% url 'categorias:editar' categoria.id %}" class="btn boton-principal">
+                            Editar categorÃ­a
+                        </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer class="pie-pagina text-center">
+        <h5>Restaurante El NorteÃ±o</h5>
+        <p>TradiciÃ³n boyacense, sabor y calidad.</p>
+    </footer>
+
+</body>
+
+</html>
+
+========== C:\Users\57311\Desktop\RESTAURANTE_EL_NORTENO\templates\categorias\editar.html ==========
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Editar categorÃ­a | El NorteÃ±o</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+</head>
+
+<body>
+
+    <nav class="navbar navbar-dark" style="background-color: #3B2418;">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">
+            RESTAURANTE EL NORTEÃ‘O
+        </a>
+
+            <a href="{% url 'categorias:listar' %}" class="btn btn-outline-light btn-sm">
+            Volver
+        </a>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+
+        <div class="row justify-content-center">
+
+            <div class="col-md-7 col-lg-6">
+
+                <div class="card shadow">
+
+                    <div class="card-header text-white" style="background-color: #3B2418;">
+
+                        <h4 class="mb-0">Editar categorÃ­a</h4>
+
+                    </div>
+
+                    <div class="card-body p-4">
+
+                        <form method="POST">
+
+                            {% csrf_token %}
+
+                            <div class="mb-3">
+                                <label class="form-label">
+                                Nombre de la categorÃ­a
+                            </label> {{ form.nombre }} {% for error in form.nombre.errors %}
+                                <div class="text-danger small">
+                                    {{ error }}
+                                </div>
+                                {% endfor %}
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">
+                                DescripciÃ³n
+                            </label> {{ form.descripcion }} {% for error in form.descripcion.errors %}
+                                <div class="text-danger small">
+                                    {{ error }}
+                                </div>
+                                {% endfor %}
+                            </div>
+
+                            <div class="form-check mb-4">
+
+                                {{ form.estado }}
+
+                                <label class="form-check-label">
+                                CategorÃ­a activa
+                            </label>
+
+                            </div>
+
+                            <div class="d-flex justify-content-between">
+
+                                <a href="{% url 'categorias:listar' %}" class="btn btn-secondary">
+                                Cancelar
+                            </a>
+
+                                <button type="submit" class="btn boton-principal">
+                                Actualizar categorÃ­a
+                            </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer class="pie-pagina text-center">
+        <h5>Restaurante El NorteÃ±o</h5>
+        <p>TradiciÃ³n boyacense, sabor y calidad.</p>
+    </footer>
+
+</body>
+
+</html>S
+
+========== C:\Users\57311\Desktop\RESTAURANTE_EL_NORTENO\templates\categorias\eliminar.html ==========
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Desactivar categorÃ­a | El NorteÃ±o</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+</head>
+
+<body>
+
+    <nav class="navbar navbar-dark" style="background-color: #3B2418;">
+        <div class="container">
+
+            <a class="navbar-brand fw-bold" href="/">
+            RESTAURANTE EL NORTEÃ‘O
+        </a>
+
+            <a href="{% url 'categorias:listar' %}" class="btn btn-outline-light btn-sm">
+            Volver
+        </a>
+
+        </div>
+    </nav>
+
+    <div class="container py-5">
+
+        <div class="row justify-content-center">
+
+            <div class="col-md-6">
+
+                <div class="card shadow">
+
+                    <div class="card-header text-white bg-danger">
+                        <h4 class="mb-0">Desactivar categorÃ­a</h4>
+                    </div>
+
+                    <div class="card-body p-4 text-center">
+
+                        <h5>Â¿EstÃ¡s seguro de desactivar esta categorÃ­a?</h5>
+
+                        <p class="mt-3">
+                            CategorÃ­a:
+                            <strong>{{ categoria.nombre }}</strong>
+                        </p>
+
+                        <p class="text-muted">
+                            La categorÃ­a dejarÃ¡ de estar activa, pero conservarÃ¡ su informaciÃ³n en el sistema.
+                        </p>
+
+                        <form method="POST">
+
+                            {% csrf_token %}
+
+                            <div class="d-flex justify-content-center gap-3">
+
+                                <a href="{% url 'categorias:listar' %}" class="btn btn-secondary">
+                                Cancelar
+                            </a>
+
+                                <button type="submit" class="btn btn-danger">
+                                SÃ­, desactivar
+                            </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer class="pie-pagina text-center">
+        <h5>Restaurante El NorteÃ±o</h5>
+        <p>TradiciÃ³n boyacense, sabor y calidad.</p>
+    </footer>
+
+</body>
+
+</html>
+
+========== C:\Users\57311\Desktop\RESTAURANTE_EL_NORTENO\templates\categorias\lista.html ==========
+{% extends "base.html" %}
+
+{% block title %}GestiÃ³n de categorÃ­as | El NorteÃ±o{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+    <div>
+        <h2 class="mb-1">GestiÃ³n de categorÃ­as</h2>
+        <p class="text-muted mb-0">
+            Administra las categorÃ­as gastronÃ³micas del restaurante.
+        </p>
+    </div>
+
+    <a href="{% url 'categorias:crear' %}" class="btn btn-principal">
+        + Nueva categorÃ­a
+    </a>
+</div>
+
+<div class="tarjeta p-0 overflow-hidden">
+
+    <div class="p-3 text-white" style="background:#70252b;">
+        <h5 class="mb-0">Listado de categorÃ­as</h5>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>DescripciÃ³n</th>
+                    <th>Estado</th>
+                    <th>Fecha de creaciÃ³n</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for categoria in categorias %}
+                <tr>
+                    <td>{{ categoria.id }}</td>
+
+                    <td class="fw-bold">
+                        {{ categoria.nombre }}
+                    </td>
+
+                    <td>
+                        {{ categoria.descripcion|default:"Sin descripciÃ³n" }}
+                    </td>
+
+                    <td>
+                        {% if categoria.estado %}
+                            <span class="badge bg-success">Activa</span>
+                        {% else %}
+                            <span class="badge bg-secondary">Inactiva</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {{ categoria.fecha_creacion|date:"d/m/Y" }}
+                    </td>
+
+                    <td>
+                        <div class="d-flex flex-wrap gap-1">
+                            <a href="{% url 'categorias:detalle' categoria.id %}"
+                               class="btn btn-sm btn-info">
+                                Ver
+                            </a>
+
+                            <a href="{% url 'categorias:editar' categoria.id %}"
+                               class="btn btn-sm btn-warning">
+                                Editar
+                            </a>
+
+                            {% if categoria.estado %}
+                            <a href="{% url 'categorias:eliminar' categoria.id %}"
+                               class="btn btn-sm btn-danger">
+                                Desactivar
+                            </a>
+                            {% endif %}
+                        </div>
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="text-center py-4">
+                        No hay categorÃ­as registradas.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+</div>
+
+{% endblock %}
+
+========== C:\Users\57311\Desktop\RESTAURANTE_EL_NORTENO\templates\productos\catalogo.html ==========
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú - Restaurante El Norteño</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #fff3dc;
+            font-family: Arial, sans-serif;
+        }
+
+        .menu-principal {
+            background: #352016;
+        }
+
+        .navbar-brand {
+            color: #e6b75c !important;
+            font-weight: bold;
+        }
+
+        .encabezado {
+            background: #654532;
+            color: white;
+            padding: 55px 15px;
+            text-align: center;
+        }
+
+        .titulo {
+            color: #352016;
+            font-weight: bold;
+        }
+
+        .producto {
+            border: none;
+            border-radius: 12px;
+            overflow: hidden;
+            height: 100%;
+            box-shadow: 0 4px 12px rgba(0,0,0,.12);
+        }
+
+        .imagen-producto {
+            height: 180px;
+            background: #ead3b5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 55px;
+        }
+
+        .precio {
+            color: #9a3928;
+            font-weight: bold;
+        }
+
+        .categoria {
+            color: #8a6a42;
+            font-size: 14px;
+        }
+
+        .pie-pagina {
+            background: #352016;
+            color: white;
+            padding: 25px;
+            margin-top: 50px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark menu-principal">
+    <div class="container">
+        <a class="navbar-brand" href="/">EL NORTEÑO</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="/">Inicio</a></li>
+                <li class="nav-item"><a class="nav-link active" href="{% url 'productos:catalogo' %}">Productos</a></li>
+                <li class="nav-item"><a class="nav-link" href="/#nosotros">Nosotros</a></li>
+                <li class="nav-item"><a class="nav-link" href="/#contacto">Contacto</a></li>
+                <li class="nav-item"><a class="nav-link" href="/accounts/login/">Iniciar sesión</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<header class="encabezado">
+    <div class="container">
+        <h1>Nuestro menú</h1>
+        <p>Descubre los sabores tradicionales de Boyacá.</p>
+    </div>
+</header>
+
+<main class="container py-5">
+    <h2 class="titulo text-center mb-4">Nuestros productos</h2>
+
+    <div class="row g-4">
+        {% for producto in productos %}
+        <div class="col-md-4">
+            <div class="card producto">
+
+                <div class="imagen-producto">
+                    {% if forloop.counter == 1 %}
+                        🍲
+                    {% elif forloop.counter == 2 %}
+                        🥘
+                    {% elif forloop.counter == 3 %}
+                        🫓
+                    {% elif forloop.counter == 4 %}
+                        🍽️
+                    {% elif forloop.counter == 5 %}
+                        🍰
+                    {% else %}
+                        🥤
+                    {% endif %}
+                </div>
+
+                <div class="card-body">
+                    <span class="categoria">{{ producto.categoria.nombre }}</span>
+                    <h5 class="mt-2">{{ producto.nombre }}</h5>
+                    <p>{{ producto.descripcion|default:"Delicioso plato de nuestra región." }}</p>
+                    <h5 class="precio">${{ producto.precio|floatformat:0 }}</h5>
+                    <a href="/accounts/login/" class="btn btn-dark">
+                        Iniciar sesión para pedir
+                    </a>
+                </div>
+
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center">
+            <p>Actualmente no tenemos productos disponibles.</p>
+        </div>
+        {% endfor %}
+    </div>
+</main>
+
+<footer class="pie-pagina">
+    <h4>Restaurante El Norteño</h4>
+    <p>Tradición boyacense, sabor y calidad.</p>
+    <p>Susacón - Boyacá - Colombia</p>
+    <small>© 2026 Todos los derechos reservados.</small>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
+
+
+========== C:\Users\57311\Desktop\RESTAURANTE_EL_NORTENO\templates\productos\crear.html ==========
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuevo producto | Restaurante El NorteÃ±o</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+</head>
+
+<body>
+
+    <div class="container py-5">
+
+        <div class="mb-4">
+            <h1 class="fw-bold">Registrar producto</h1>
+            <p class="text-muted">Completa la informaciÃ³n del nuevo producto.</p>
+        </div>
+
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %} {% if form.errors %}
+                    <div class="alert alert-danger">
+                        Por favor, revisa los campos del formulario. {{ form.errors }}
+                    </div>
+                    {% endif %}
+
+                    <div class="mb-3">
+                        <label class="form-label">Nombre del producto</label> {{ form.nombre }}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">DescripciÃ³n</label> {{ form.descripcion }}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">CategorÃ­a</label> {{ form.categoria }}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Precio (COP)</label> {{ form.precio }}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">FotografÃ­a del producto</label> {{ form.imagen }}
+                    </div>
+
+                    <div class="form-check mb-4">
+                        {{ form.estado }}
+                        <label class="form-check-label">Producto activo</label>
+                    </div>
+
+                    <button type="submit" class="btn btn-success">
+                    Guardar producto
+                </button>
+
+                    <a href="{% url 'productos:listar' %}" class="btn btn-secondary">
+                    Cancelar
+                </a>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
+
+========== C:\Users\57311\Desktop\RESTAURANTE_EL_NORTENO\templates\productos\detalle.html ==========
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle del producto | Restaurante El NorteÃ±o</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+</head>
+
+<body>
+
+    <div class="container py-5">
+
+        <div class="mb-4">
+            <h1 class="fw-bold">Detalle del producto</h1>
+            <p class="text-muted">InformaciÃ³n completa del producto registrado.</p>
+        </div>
+
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+
+                <div class="row">
+
+                    <div class="col-md-4 text-center mb-4">
+                        {% if producto.imagen %}
+                        <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}" class="img-fluid rounded shadow-sm"> {% else %}
+                        <div class="bg-light rounded p-5">
+                            <span class="text-muted">Sin fotografÃ­a</span>
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="col-md-8">
+
+                        <h2 class="fw-bold">{{ producto.nombre }}</h2>
+
+                        <hr>
+
+                        <p>
+                            <strong>ID:</strong> {{ producto.id }}
+                        </p>
+
+                        <p>
+                            <strong>DescripciÃ³n:</strong><br> {{ producto.descripcion|default:"Sin descripciÃ³n" }}
+                        </p>
+
+                        <p>
+                            <strong>CategorÃ­a:</strong> {{ producto.categoria.nombre }}
+                        </p>
+
+                        <p>
+                            <strong>Precio:</strong> ${{ producto.precio|floatformat:0 }} COP
+                        </p>
+
+                        <p>
+                            <strong>Estado:</strong> {% if producto.estado %}
+                            <span class="badge bg-success">Activo</span> {% else %}
+                            <span class="badge bg-secondary">Inactivo</span> {% endif %}
+                        </p>
+
+                        <p>
+                            <strong>Fecha de registro:</strong> {{ producto.fecha_creacion|date:"d/m/Y H:i" }}
+                        </p>
+
+                        <div class="mt-4">
+
+                            <a href="{% url 'productos:editar' producto.id %}" class="btn btn-warning">
+                            Editar producto
+                        </a>
+
+                            <a href="{% url 'productos:listar' %}" class="btn btn-secondary">
+                            Volver a productos
+                        </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
+
+========== C:\Users\57311\Desktop\RESTAURANTE_EL_NORTENO\templates\productos\editar.html ==========
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar producto | Restaurante El NorteÃ±o</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+</head>
+
+<body>
+
+    <div class="container py-5">
+
+        <div class="mb-4">
+            <h1 class="fw-bold">Editar producto</h1>
+            <p class="text-muted">
+                Modifica la informaciÃ³n de: {{ producto.nombre }}
+            </p>
+        </div>
+
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %} {% if form.errors %}
+                    <div class="alert alert-danger">
+                        Revisa los campos del formulario. {{ form.errors }}
+                    </div>
+                    {% endif %}
+
+                    <div class="mb-3">
+                        <label class="form-label">Nombre del producto</label> {{ form.nombre }}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">DescripciÃ³n</label> {{ form.descripcion }}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">CategorÃ­a</label> {{ form.categoria }}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Precio (COP)</label> {{ form.precio }}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">FotografÃ­a del producto</label> {% if producto.imagen %}
+                        <div class="mb-2">
+                            <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}" width="120" class="rounded">
+                        </div>
+                        {% endif %} {{ form.imagen }}
+                    </div>
+
+                    <div class="form-check mb-4">
+                        {{ form.estado }}
+                        <label class="form-check-label">
+                        Producto activo
+                    </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-success">
+                    Actualizar producto
+                </button>
+
+                    <a href="{% url 'productos:listar' %}" class="btn btn-secondary">
+                    Cancelar
+                </a>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
+
+========== C:\Users\57311\Desktop\RESTAURANTE_EL_NORTENO\templates\productos\eliminar.html ==========
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desactivar producto | Restaurante El NorteÃ±o</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+</head>
+
+<body>
+
+    <div class="container py-5">
+
+        <div class="card shadow-sm border-0 mx-auto" style="max-width: 600px;">
+
+            <div class="card-body p-5 text-center">
+
+                <h1 class="fw-bold text-danger mb-3">
+                    Desactivar producto
+                </h1>
+
+                <p class="fs-5">
+                    Â¿EstÃ¡s seguro de que deseas desactivar el producto?
+                </p>
+
+                <h4 class="fw-bold mb-4">
+                    {{ producto.nombre }}
+                </h4>
+
+                <div class="alert alert-warning">
+                    El producto dejarÃ¡ de estar activo, pero su informaciÃ³n permanecerÃ¡ guardada en el sistema.
+                </div>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <button type="submit" class="btn btn-danger">
+                    SÃ­, desactivar
+                </button>
+
+                    <a href="{% url 'productos:listar' %}" class="btn btn-secondary">
+                    Cancelar
+                </a>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
+
+========== C:\Users\57311\Desktop\RESTAURANTE_EL_NORTENO\templates\productos\lista.html ==========
+{% extends "base.html" %}
+
+{% block title %}GestiÃ³n de productos | El NorteÃ±o{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+    <div>
+        <h2 class="mb-1">GestiÃ³n de productos</h2>
+        <p class="text-muted mb-0">
+            Administra el menÃº de Restaurante El NorteÃ±o.
+        </p>
+    </div>
+
+    <a href="{% url 'productos:crear' %}" class="btn btn-principal">
+        + Nuevo producto
+    </a>
+</div>
+
+<div class="tarjeta p-0 overflow-hidden">
+
+    <div class="p-3 text-white" style="background:#70252b;">
+        <h5 class="mb-0">Listado de productos</h5>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Imagen</th>
+                    <th>Producto</th>
+                    <th>CategorÃ­a</th>
+                    <th>Precio</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for producto in productos %}
+                <tr>
+                    <td>{{ producto.id }}</td>
+
+                    <td>
+                        {% if producto.imagen %}
+                            <img src="{{ producto.imagen.url }}"
+                                 width="60" height="60"
+                                 style="object-fit:cover;border-radius:9px;"
+                                 alt="{{ producto.nombre }}">
+                        {% else %}
+                            <span class="text-muted">Sin imagen</span>
+                        {% endif %}
+                    </td>
+
+                    <td class="fw-bold">{{ producto.nombre }}</td>
+
+                    <td>{{ producto.categoria.nombre }}</td>
+
+                    <td class="fw-bold">
+                        ${{ producto.precio|floatformat:0 }}
+                    </td>
+
+                    <td>
+                        {% if producto.estado %}
+                            <span class="badge bg-success">Activo</span>
+                        {% else %}
+                            <span class="badge bg-secondary">Inactivo</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <div class="d-flex flex-wrap gap-1">
+
+                            <a href="{% url 'productos:detalle' producto.id %}"
+                               class="btn btn-sm btn-info">
+                                Ver
+                            </a>
+
+                            <a href="{% url 'productos:editar' producto.id %}"
+                               class="btn btn-sm btn-warning">
+                                Editar
+                            </a>
+
+                            {% if producto.estado %}
+                            <a href="{% url 'productos:eliminar' producto.id %}"
+                               class="btn btn-sm btn-danger">
+                                Desactivar
+                            </a>
+                            {% endif %}
+
+                        </div>
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="text-center py-4">
+                        TodavÃ­a no hay productos registrados.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+</div>
+
+{% endblock %}
+
+========== C:\Users\57311\Desktop\RESTAURANTE_EL_NORTENO\templates\productos\por_categoria.html ==========
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ categoria.nombre }} | Restaurante El NorteÃ±o</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body { background: #fff3dc; font-family: Arial, sans-serif; }
+        .encabezado { background: #352016; color: white; padding: 35px 15px; }
+        .encabezado h1 { color: #e6b75c; font-weight: bold; }
+        .producto { border: none; border-radius: 12px; overflow: hidden; height: 100%; box-shadow: 0 3px 12px #0002; }
+        .imagen-producto { width: 100%; height: 220px; object-fit: contain; background: #f5e8d5; }
+        .precio { color: #9a3928; font-weight: bold; }
+        .boton { background: #bd5635; color: white; }
+        .boton:hover { background: #963d27; color: white; }
+    </style>
+</head>
+<body>
+
+<header class="encabezado text-center">
+    <div class="container">
+        <h1>{{ categoria.nombre }}</h1>
+        <p>Descubre nuestros sabores tradicionales.</p>
+        <a href="{% url 'inicio' %}" class="btn btn-warning">Volver al inicio</a>
+    </div>
+</header>
+
+<main class="container py-5">
+    <div class="row g-4">
+        {% for producto in productos %}
+        <div class="col-md-4 col-sm-6">
+            <div class="card producto">
+                {% if producto.imagen %}
+                    <img src="{{ producto.imagen.url }}" class="imagen-producto" alt="{{ producto.nombre }}">
+                {% endif %}
+
+                <div class="card-body">
+                    <h5>{{ producto.nombre }}</h5>
+                    <p>{{ producto.descripcion }}</p>
+                    <h5 class="precio">${{ producto.precio|floatformat:0 }}</h5>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center">
+            <h4>No hay productos disponibles en esta categorÃ­a.</h4>
+        </div>
+        {% endfor %}
+    </div>
+</main>
+
+<footer class="text-center p-4 text-white" style="background:#352016;">
+    Restaurante El NorteÃ±o - SusacÃ³n, BoyacÃ¡
+</footer>
+
+</body>
+</html>
+
+
+========== C:\Users\57311\Desktop\RESTAURANTE_EL_NORTENO\templates\clientes\crear.html ==========
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar cliente | Restaurante El NorteÃ±o</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+</head>
+
+<body>
+
+    <div class="container py-5">
+
+        <div class="mb-4">
+            <h1 class="fw-bold">Registrar cliente</h1>
+            <p class="text-muted">Completa los datos del nuevo cliente.</p>
+        </div>
+
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+
+                <form method="POST">
+                    {% csrf_token %} {% if form.errors %}
+                    <div class="alert alert-danger">
+                        Revisa los campos del formulario. {{ form.errors }}
+                    </div>
+                    {% endif %}
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Tipo de documento</label> {{ form.tipo_documento }}
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">NÃºmero de documento</label> {{ form.numero_documento }}
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Nombres</label> {{ form.nombres }}
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Apellidos</label> {{ form.apellidos }}
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">TelÃ©fono</label> {{ form.telefono }}
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Correo electrÃ³nico</label> {{ form.correo }}
+                        </div>
+
+                        <div class="col-12 mb-3">
+                            <label class="form-label">DirecciÃ³n</label> {{ form.direccion }}
+                        </div>
+
+                        <div class="col-12 mb-4">
+                            <div class="form-check">
+                                {{ form.estado }}
+                                <label class="form-check-label">
+                                Cliente activo
+                            </label>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="btn btn-success">
+                    Guardar cliente
+                </button>
+
+                    <a href="{% url 'clientes:listar' %}" class="btn btn-secondary">
+                    Cancelar
+                </a>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
+
+========== C:\Users\57311\Desktop\RESTAURANTE_EL_NORTENO\templates\clientes\detalle.html ==========
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle del cliente | Restaurante El NorteÃ±o</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+</head>
+
+<body>
+
+    <div class="container py-5">
+
+        <div class="mb-4">
+            <h1 class="fw-bold">Detalle del cliente</h1>
+            <p class="text-muted">InformaciÃ³n completa del cliente registrado.</p>
+        </div>
+
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+
+                <h3 class="fw-bold mb-4">
+                    {{ cliente.nombres }} {{ cliente.apellidos }}
+                </h3>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <strong>ID:</strong> {{ cliente.id }}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <strong>Tipo de documento:</strong> {{ cliente.get_tipo_documento_display }}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <strong>NÃºmero de documento:</strong> {{ cliente.numero_documento }}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <strong>TelÃ©fono:</strong> {{ cliente.telefono }}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <strong>Correo electrÃ³nico:</strong> {{ cliente.correo|default:"No registrado" }}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <strong>DirecciÃ³n:</strong> {{ cliente.direccion|default:"No registrada" }}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <strong>Estado:</strong> {% if cliente.estado %}
+                        <span class="badge bg-success">Activo</span> {% else %}
+                        <span class="badge bg-secondary">Inactivo</span> {% endif %}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <strong>Fecha de registro:</strong> {{ cliente.fecha_registro|date:"d/m/Y H:i" }}
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <a href="{% url 'clientes:editar' cliente.id %}" class="btn btn-warning">
+                Editar cliente
+            </a>
+
+                <a href="{% url 'clientes:listar' %}" class="btn btn-secondary">
+                Volver a clientes
+            </a>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
+
+========== C:\Users\57311\Desktop\RESTAURANTE_EL_NORTENO\templates\clientes\editar.html ==========
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar cliente | Restaurante El NorteÃ±o</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+</head>
+
+<body>
+
+    <div class="container py-5">
+
+        <div class="mb-4">
+            <h1 class="fw-bold">Editar cliente</h1>
+            <p class="text-muted">
+                Modifica la informaciÃ³n de {{ cliente.nombres }} {{ cliente.apellidos }}.
+            </p>
+        </div>
+
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+
+                <form method="POST">
+                    {% csrf_token %} {% if form.errors %}
+                    <div class="alert alert-danger">
+                        Revisa los campos del formulario. {{ form.errors }}
+                    </div>
+                    {% endif %}
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Tipo de documento</label> {{ form.tipo_documento }}
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">NÃºmero de documento</label> {{ form.numero_documento }}
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Nombres</label> {{ form.nombres }}
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Apellidos</label> {{ form.apellidos }}
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">TelÃ©fono</label> {{ form.telefono }}
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Correo electrÃ³nico</label> {{ form.correo }}
+                        </div>
+
+                        <div class="col-12 mb-3">
+                            <label class="form-label">DirecciÃ³n</label> {{ form.direccion }}
+                        </div>
+
+                        <div class="col-12 mb-4">
+                            <div class="form-check">
+                                {{ form.estado }}
+                                <label class="form-check-label">
+                                Cliente activo
+                            </label>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="btn btn-success">
+                    Actualizar cliente
+                </button>
+
+                    <a href="{% url 'clientes:listar' %}" class="btn btn-secondary">
+                    Cancelar
+                </a>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
+
+========== C:\Users\57311\Desktop\RESTAURANTE_EL_NORTENO\templates\clientes\eliminar.html ==========
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desactivar cliente | Restaurante El NorteÃ±o</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+</head>
+
+<body>
+
+    <div class="container py-5">
+
+        <div class="card shadow-sm border-0 mx-auto" style="max-width: 600px;">
+
+            <div class="card-body p-5 text-center">
+
+                <h1 class="fw-bold text-danger mb-3">
+                    Desactivar cliente
+                </h1>
+
+                <p class="fs-5">
+                    Â¿EstÃ¡s seguro de que deseas desactivar este cliente?
+                </p>
+
+                <h4 class="fw-bold mb-4">
+                    {{ cliente.nombres }} {{ cliente.apellidos }}
+                </h4>
+
+                <div class="alert alert-warning">
+                    El cliente dejarÃ¡ de estar activo, pero sus datos permanecerÃ¡n guardados en el sistema.
+                </div>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <button type="submit" class="btn btn-danger">
+                    SÃ­, desactivar
+                </button>
+
+                    <a href="{% url 'clientes:listar' %}" class="btn btn-secondary">
+                    Cancelar
+                </a>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
+
+========== C:\Users\57311\Desktop\RESTAURANTE_EL_NORTENO\templates\clientes\lista.html ==========
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clientes | Restaurante El NorteÃ±o</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+</head>
+
+<body>
+
+    <div class="container py-5">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h1 class="fw-bold">GestiÃ³n de clientes</h1>
+                <p class="text-muted">Administra la informaciÃ³n de tus clientes.</p>
+            </div>
+
+            <a href="{% url 'clientes:crear' %}" class="btn btn-success">
+            + Nuevo cliente
+        </a>
+        </div>
+
+        {% if messages %} {% for message in messages %}
+        <div class="alert alert-success alert-dismissible fade show">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        {% endfor %} {% endif %}
+
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-dark">
+                            <tr>
+                                <th>ID</th>
+                                <th>Documento</th>
+                                <th>Nombre completo</th>
+                                <th>TelÃ©fono</th>
+                                <th>Correo</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for cliente in clientes %}
+                            <tr>
+                                <td>{{ cliente.id }}</td>
+
+                                <td>
+                                    {{ cliente.get_tipo_documento_display }}<br> {{ cliente.numero_documento }}
+                                </td>
+
+                                <td>{{ cliente.nombres }} {{ cliente.apellidos }}</td>
+
+                                <td>{{ cliente.telefono }}</td>
+
+                                <td>{{ cliente.correo|default:"No registrado" }}</td>
+
+                                <td>
+                                    {% if cliente.estado %}
+                                    <span class="badge bg-success">Activo</span> {% else %}
+                                    <span class="badge bg-secondary">Inactivo</span> {% endif %}
+                                </td>
+
+                                <td>
+                                    <a href="{% url 'clientes:detalle' cliente.id %}" class="btn btn-sm btn-info">Ver</a>
+
+                                    <a href="{% url 'clientes:editar' cliente.id %}" class="btn btn-sm btn-warning">Editar</a> {% if cliente.estado %}
+                                    <a href="{% url 'clientes:eliminar' cliente.id %}" class="btn btn-sm btn-danger">Desactivar</a> {% endif %}
+                                </td>
+                            </tr>
+
+                            {% empty %}
+                            <tr>
+                                <td colspan="7" class="text-center py-4">
+                                    TodavÃ­a no hay clientes registrados.
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+
+                    </table>
+                </div>
+
+            </div>
+        </div>
+
+        <a href="{% url 'inicio' %}" class="btn btn-outline-secondary mt-4">
+        Volver al inicio
+    </a>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
+
+========== C:\Users\57311\Desktop\RESTAURANTE_EL_NORTENO\templates\pedidos\carrito_cliente.html ==========
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi carrito - El Norteño</title>
+<style>
+body{font-family:Arial;background:#f4f5f7;margin:0;color:#333}
+header{background:#252525;color:white;padding:20px;text-align:center}
+nav{background:#a52a2a;padding:14px;text-align:center}
+nav a{color:white;margin:12px;text-decoration:none}
+.contenedor{max-width:950px;margin:30px auto;background:white;padding:25px;border-radius:12px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:13px;border-bottom:1px solid #ddd;text-align:left}
+button{background:#a52a2a;color:white;border:0;padding:10px;border-radius:5px;cursor:pointer}
+input{width:65px;padding:8px}
+.total{font-size:23px;font-weight:bold;text-align:right}
+a{color:#a52a2a}
+</style>
+</head>
+<body>
+<header><h1>MI CARRITO</h1></header>
+<nav>
+<a href="{% url 'pedidos:menu_cliente' %}">Seguir comprando</a>
+<a href="{% url 'pedidos:mis_pedidos' %}">Mis pedidos</a>
+</nav>
+<div class="contenedor">
+<h2>Productos seleccionados</h2>
+{% for message in messages %}<p>{{ message }}</p>{% endfor %}
+{% if items %}
+<table>
+<tr><th>Producto</th><th>Precio</th><th>Cantidad</th><th>Subtotal</th><th>Acciones</th></tr>
+{% for item in items %}
+<tr>
+<td>{{ item.producto.nombre }}</td>
+<td>${{ item.producto.precio|floatformat:0 }}</td>
+<td>
+<form method="post" action="{% url 'pedidos:actualizar_carrito' item.producto.id %}">
+{% csrf_token %}
+<input type="number" name="cantidad" min="0" max="99" value="{{ item.cantidad }}">
+<button type="submit">Actualizar</button>
+</form>
+</td>
+<td>${{ item.subtotal|floatformat:0 }}</td>
+<td>
+<form method="post" action="{% url 'pedidos:quitar_carrito' item.producto.id %}">
+{% csrf_token %}
+<button type="submit">Eliminar</button>
+</form>
+</td>
+</tr>
+{% endfor %}
+</table>
+<p class="total">TOTAL: ${{ total|floatformat:0 }}</p>
+<form method="post" action="{% url 'pedidos:confirmar_pedido_cliente' %}">
+{% csrf_token %}
+<label>Observaciones del pedido:</label><br>
+<textarea name="observaciones" rows="3" style="width:100%;margin:10px 0"></textarea><br>
+<button type="submit">Confirmar pedido</button>
+</form>
+{% else %}
+<p>Tu carrito está vacío.</p>
+<a href="{% url 'pedidos:menu_cliente' %}">Ir al menú</a>
+{% endif %}
+</div>
+</body>
+</html>
+
+
+========== C:\Users\57311\Desktop\RESTAURANTE_EL_NORTENO\templates\pedidos\crear.html ==========
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Crear pedido | El NorteÃ±o</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+</head>
+
+<body>
+
+    <div class="container py-5">
+
+        <h2>Registrar nuevo pedido</h2>
+
+        <div class="card shadow-sm mt-4">
+            <div class="card-body">
+
+                <form method="POST">
+                    {% csrf_token %} {{ form.as_p }}
+
+                    <h5 class="mt-4">Productos del pedido</h5>
+
+                    {{ formset.management_form }} {% if formset.non_form_errors %}
+                    <div class="alert alert-danger">
+                        {{ formset.non_form_errors }}
+                    </div>
+                    {% endif %} {% for detalle in formset %}
+
+                    <div class="row mb-3 border-bottom pb-3">
+
+                        {% for hidden in detalle.hidden_fields %} {{ hidden }} {% endfor %}
+
+                        <div class="col-md-6">
+                            <label>Producto</label> {{ detalle.producto }} {{ detalle.producto.errors }}
+                        </div>
+
+                        <div class="col-md-3">
+                            <label>Cantidad</label> {{ detalle.cantidad }} {{ detalle.cantidad.errors }}
+                        </div>
+
+                        <div class="col-md-3">
+                            <label>Eliminar</label> {{ detalle.DELETE }}
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                    <button type="submit" class="btn btn-primary">
+                    Guardar pedido
+                </button>
+
+                    <a href="{% url 'pedidos:lista' %}" class="btn btn-secondary">
+                    Cancelar
+                </a>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
+
+========== C:\Users\57311\Desktop\RESTAURANTE_EL_NORTENO\templates\pedidos\detalle.html ==========
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Detalle del pedido | El Norteño</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+<div class="container py-5">
+
+    <h2>Detalle del pedido #{{ pedido.id }}</h2>
+
+    <div class="card shadow-sm mt-4">
+        <div class="card-body">
+
+            <p><strong>Cliente:</strong> {{ pedido.cliente|default:"Sin cliente" }}</p>
+            <p><strong>Mesero:</strong> {{ pedido.usuario }}</p>
+            <p><strong>Fecha:</strong> {{ pedido.fecha_pedido|date:"d/m/Y H:i" }}</p>
+            <p><strong>Estado:</strong> {{ pedido.get_estado_display }}</p>
+            <p><strong>Observaciones:</strong> {{ pedido.observaciones|default:"Sin observaciones" }}</p>
+
+            <hr>
+
+            <h5>Productos del pedido</h5>
+
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Producto</th>
+                            <th>Cantidad</th>
+                            <th>Precio unitario</th>
+                            <th>Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for detalle in detalles %}
+                        <tr>
+                            <td>{{ detalle.nombre_producto_historico }}</td>
+                            <td>{{ detalle.cantidad }}</td>
+                            <td>${{ detalle.precio_unitario|floatformat:2 }}</td>
+                            <td>${{ detalle.subtotal|floatformat:2 }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="4">No hay productos.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <h4 class="text-end">Total: ${{ pedido.total|floatformat:2 }}</h4>
+
+            <hr>
+
+            <h4 class="mb-3">Ingredientes necesarios para la preparación</h4>
+
+            {% for detalle in detalles %}
+            <div class="card mb-3">
+                <div class="card-header bg-primary text-white">
+                    <strong>{{ detalle.nombre_producto_historico }}</strong>
+                    — {{ detalle.cantidad }} porciones
+                </div>
+
+                <div class="card-body">
+                    {% if detalle.receta %}
+                    <div class="table-responsive">
+                        <table class="table table-sm table-bordered">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Insumo</th>
+                                    <th>Cantidad por porción</th>
+                                    <th>Consumo total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for ingrediente in detalle.receta.ingredientes.all %}
+                                <tr>
+                                    <td>{{ ingrediente.insumo.nombre }}</td>
+                                    <td>{{ ingrediente.cantidad|floatformat:3 }} {{ ingrediente.insumo.unidad_medida }}</td>
+                                    <td>
+                                        <strong>{{ ingrediente.total_consumo|floatformat:3 }} {{ ingrediente.insumo.unidad_medida }}</strong>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="alert alert-warning mb-0">
+                        Este producto no tiene una receta activa registrada.
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+
+            <div class="alert alert-info">
+                <strong>Importante:</strong> Las cantidades son informativas.
+                El descuento real del inventario se realiza al iniciar la preparación en cocina.
+            </div>
+
+            <a href="{% url 'pedidos:lista' %}" class="btn btn-secondary mt-3">
+                Volver a pedidos
+            </a>
+
+        </div>
+    </div>
+</div>
+</body>
+</html>
+
+
+========== C:\Users\57311\Desktop\RESTAURANTE_EL_NORTENO\templates\pedidos\detalle_mi_pedido.html ==========
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detalle del pedido - El Norteño</title>
+<style>
+body{font-family:Arial;background:#f4f5f7;margin:0}
+header{background:#252525;color:white;padding:20px;text-align:center}
+main{max-width:850px;margin:30px auto;background:white;padding:25px;border-radius:12px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:13px;border-bottom:1px solid #ddd;text-align:left}
+a{color:#a52a2a}
+.total{text-align:right;font-size:22px;font-weight:bold}
+</style>
+</head>
+<body>
+<header><h1>DETALLE DEL PEDIDO #{{ pedido.id }}</h1></header>
+<main>
+<p><strong>Fecha:</strong> {{ pedido.fecha_pedido|date:"d/m/Y H:i" }}</p>
+<p><strong>Estado:</strong> {{ pedido.get_estado_display }}</p>
+<p><strong>Observaciones:</strong> {{ pedido.observaciones|default:"Sin observaciones" }}</p>
+<h2>Productos</h2>
+<table>
+<tr><th>Producto</th><th>Cantidad</th><th>Precio</th><th>Subtotal</th></tr>
+{% for detalle in pedido.detalles.all %}
+<tr>
+<td>{{ detalle.nombre_producto_historico|default:detalle.producto.nombre }}</td>
+<td>{{ detalle.cantidad }}</td>
+<td>${{ detalle.precio_unitario|floatformat:0 }}</td>
+<td>${{ detalle.subtotal|floatformat:0 }}</td>
+</tr>
+{% endfor %}
+</table>
+<p class="total">TOTAL: ${{ pedido.total|floatformat:0 }}</p>
+<a href="{% url 'pedidos:mis_pedidos' %}">Volver a mis pedidos</a>
+</main>
+</body>
+</html>
+
+
+========== C:\Users\57311\Desktop\RESTAURANTE_EL_NORTENO\templates\pedidos\editar.html ==========
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Editar pedido | El NorteÃ±o</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+</head>
+
+<body>
+
+    <div class="container py-5">
+
+        <h2>Editar pedido #{{ pedido.id }}</h2>
+
+        <div class="card shadow-sm mt-4">
+            <div class="card-body">
+
+                <form method="POST">
+                    {% csrf_token %} {{ form.as_p }}
+
+                    <h5>Productos</h5>
+
+                    {{ formset.management_form }} {% for detalle in formset %}
+
+                    <div class="row mb-3">
+
+                        {% for hidden in detalle.hidden_fields %} {{ hidden }} {% endfor %}
+
+                        <div class="col-md-6">
+                            {{ detalle.producto.label_tag }} {{ detalle.producto }} {{ detalle.producto.errors }}
+                        </div>
+
+                        <div class="col-md-3">
+                            {{ detalle.cantidad.label_tag }} {{ detalle.cantidad }} {{ detalle.cantidad.errors }}
+                        </div>
+
+                        <div class="col-md-3">
+                            <label>Eliminar</label> {{ detalle.DELETE }}
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                    <button type="submit" class="btn btn-primary">
+                    Actualizar pedido
+                </button>
+
+                    <a href="{% url 'pedidos:lista' %}" class="btn btn-secondary">
+                    Volver
+                </a>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
+
+========== C:\Users\57311\Desktop\RESTAURANTE_EL_NORTENO\templates\pedidos\eliminar.html ==========
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Cancelar pedido</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="container py-5">
+
+        <div class="card shadow-sm">
+
+            <div class="card-body text-center">
+
+                <h3>Cancelar pedido #{{ pedido.id }}</h3>
+
+                <p class="mt-3">
+                    Â¿EstÃ¡s seguro de que deseas cancelar este pedido?
+                </p>
+
+                <p>
+                    Cliente: {{ pedido.cliente|default:"Sin cliente" }}
+                </p>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <button type="submit" class="btn btn-danger">
+                    Confirmar cancelaciÃ³n
+                </button>
+
+                    <a href="{% url 'pedidos:lista' %}" class="btn btn-secondary">
+                    Volver
+                </a>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
+
+========== C:\Users\57311\Desktop\RESTAURANTE_EL_NORTENO\templates\pedidos\lista.html ==========
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pedidos | Restaurante El NorteÃ±o</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+</head>
+
+<body>
+
+    <div class="container py-5">
+
+        <div class="d-flex justify-content-between mb-4">
+            <div>
+                <h2>GestiÃ³n de Pedidos</h2>
+                <p class="text-muted">AdministraciÃ³n de pedidos</p>
+            </div>
+
+            <a href="{% url 'pedidos:crear' %}" class="btn btn-primary">
+            + Nuevo pedido
+        </a>
+        </div>
+
+        {% if messages %} {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">
+            {{ message }}
+        </div>
+        {% endfor %} {% endif %}
+
+        <div class="card shadow-sm">
+            <div class="card-body table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-dark">
+                        <tr>
+                            <th>N.Âº</th>
+                            <th>Cliente</th>
+                            <th>Mesero</th>
+                            <th>Fecha</th>
+                            <th>Estado</th>
+                            <th>Total</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for pedido in pedidos %}
+
+                        <tr>
+                            <td>{{ pedido.id }}</td>
+
+                            <td>{{ pedido.cliente|default:"Sin cliente" }}</td>
+
+                            <td>{{ pedido.usuario }}</td>
+
+                            <td>{{ pedido.fecha_pedido|date:"d/m/Y H:i" }}</td>
+
+                            <td>
+                                {% if pedido.estado == 'PENDIENTE' %}
+                                <span class="badge bg-warning text-dark">Pendiente</span> {% elif pedido.estado == 'PREPARANDO' %}
+                                <span class="badge bg-primary">En preparaciÃ³n</span> {% elif pedido.estado == 'LISTO' %}
+                                <span class="badge bg-success">Listo</span> {% elif pedido.estado == 'ENTREGADO' %}
+                                <span class="badge bg-secondary">Entregado</span> {% else %}
+                                <span class="badge bg-danger">Cancelado</span> {% endif %}
+                            </td>
+
+                            <td>${{ pedido.total|floatformat:2 }}</td>
+
+                            <td>
+                                <a href="{% url 'pedidos:detalle' pedido.id %}" class="btn btn-sm btn-info">Ver</a> {% if pedido.estado != 'ENTREGADO' and pedido.estado != 'CANCELADO' %}
+
+                                <a href="{% url 'pedidos:editar' pedido.id %}" class="btn btn-sm btn-warning">Editar</a>
+
+                                <a href="{% url 'pedidos:cancelar' pedido.id %}" class="btn btn-sm btn-danger">Cancelar</a> {% endif %}
+                            </td>
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+                            <td colspan="7" class="text-center py-4">
+                                No hay pedidos registrados.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+
+        <a href="{% url 'inicio' %}" class="btn btn-outline-secondary mt-3">
+        Volver al inicio
+    </a>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
+
+========== C:\Users\57311\Desktop\RESTAURANTE_EL_NORTENO\templates\pedidos\menu_cliente.html ==========
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menú - Restaurante El Norteño</title>
+<style>
+body{font-family:Arial;background:#f4f5f7;margin:0;color:#333}
+header{background:#252525;color:white;padding:22px;text-align:center}
+nav{background:#a52a2a;padding:14px;text-align:center}
+nav a{color:white;margin:12px;text-decoration:none;font-weight:bold}
+.contenedor{max-width:1100px;margin:30px auto;padding:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.card{background:white;padding:18px;border-radius:12px;box-shadow:0 2px 8px #ccc}
+.card img{width:100%;height:160px;object-fit:cover;border-radius:8px}
+.precio{font-size:20px;color:#a52a2a;font-weight:bold}
+button{background:#a52a2a;color:white;border:0;padding:11px 16px;border-radius:6px;cursor:pointer}
+.mensaje{background:#d9f5df;padding:12px;margin:10px 0;border-radius:6px}
+</style>
+</head>
+<body>
+<header><h1>RESTAURANTE EL NORTEÑO</h1><p>Menú de nuestros platos</p></header>
+<nav>
+<a href="{% url 'pedidos:menu_cliente' %}">Menú</a>
+<a href="{% url 'pedidos:ver_carrito' %}">Mi carrito ({{ carrito_total }})</a>
+<a href="{% url 'pedidos:mis_pedidos' %}">Mis pedidos</a>
+<a href="{% url 'logout' %}">Cerrar sesión</a>
+</nav>
+<div class="contenedor">
+<h2>Bienvenido, {{ request.user.username }}</h2>
+{% for message in messages %}<div class="mensaje">{{ message }}</div>{% endfor %}
+<div class="grid">
+{% for producto in productos %}
+<div class="card">
+{% if producto.imagen %}<img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}">{% endif %}
+<h3>{{ producto.nombre }}</h3>
+<p>{{ producto.descripcion|default:"Delicioso plato de nuestra casa." }}</p>
+<p class="precio">${{ producto.precio|floatformat:0 }}</p>
+<form method="post" action="{% url 'pedidos:agregar_carrito' producto.id %}">
+{% csrf_token %}
+<button type="submit">Agregar al carrito</button>
+</form>
+</div>
+{% empty %}
+<p>No hay productos disponibles en este momento.</p>
+{% endfor %}
+</div>
+</div>
+</body>
+</html>
+
+
+========== C:\Users\57311\Desktop\RESTAURANTE_EL_NORTENO\templates\pedidos\mis_pedidos.html ==========
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mis pedidos - El NorteÃ±o</title>
+<style>
+body{font-family:Arial;background:#f4f5f7;margin:0}
+header{background:#252525;color:white;padding:20px;text-align:center}
+nav{background:#a52a2a;padding:14px;text-align:center}
+nav a{color:white;margin:12px;text-decoration:none}
+main{max-width:950px;margin:30px auto;background:white;padding:25px;border-radius:12px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:14px;border-bottom:1px solid #ddd;text-align:left}
+a{color:#a52a2a}
+</style>
+</head>
+<body>
+<header><h1>HISTORIAL DE PEDIDOS</h1></header>
+<nav><a href="{% url 'pedidos:menu_cliente' %}">MenÃº</a><a href="{% url 'pedidos:ver_carrito' %}">Mi carrito</a></nav>
+<main>
+<h2>Mis pedidos</h2>
+<table>
+<tr><th>NÃºmero</th><th>Fecha</th><th>Estado</th><th>Total</th><th>Detalle</th><th>Pago</th></tr>
+{% for pedido in pedidos %}
+<tr>
+<td>#{{ pedido.id }}</td>
+<td>{{ pedido.fecha_pedido|date:"d/m/Y H:i" }}</td>
+<td>{{ pedido.get_estado_display }}</td>
+<td>${{ pedido.total|floatformat:0 }}</td>
+<td><a href="{% url 'pedidos:detalle_mi_pedido' pedido.id %}">Ver pedido</a></td>
+<td>
+{% if pedido.estado == 'ENTREGADO' %}
+<a href="{% url 'pagos:pagar_pedido_cliente' pedido.id %}">Pagar pedido</a>
+{% else %}No disponible{% endif %}
+</td>
+</tr>
+{% empty %}
+<tr><td colspan="6">TodavÃ­a no tienes pedidos registrados.</td></tr>
+{% endfor %}
+</table>
+</main>
+</body>
+</html>
+
+
+========== C:\Users\57311\Desktop\RESTAURANTE_EL_NORTENO\templates\inventario\crear.html ==========
+```html {% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Registrar inventario | El NorteÃ±o</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+</head>
+
+<body>
+
+    <div class="container py-5">
+
+        <h2>Registrar producto en inventario</h2>
+        <p class="text-muted">Ingresa la informaciÃ³n del producto o insumo.</p>
+
+        <div class="card shadow-sm mt-4">
+            <div class="card-body">
+
+                <form method="POST">
+                    {% csrf_token %} {{ form.as_p }}
+
+                    <button type="submit" class="btn btn-primary">
+                    Guardar producto
+                </button>
+
+                    <a href="{% url 'inventario:lista' %}" class="btn btn-secondary">
+                    Cancelar
+                </a>
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
+```
+
+========== C:\Users\57311\Desktop\RESTAURANTE_EL_NORTENO\templates\inventario\crear_movimiento.html ==========
+```html {% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Registrar movimiento | El NorteÃ±o</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+</head>
+
+<body>
+
+    <div class="container py-5">
+
+        <h2>Registrar movimiento de inventario</h2>
+        <p class="text-muted">Registra entradas o salidas de productos e insumos.</p>
+
+        <div class="card shadow-sm mt-4">
+            <div class="card-body">
+
+                {% if messages %} {% for message in messages %}
+                <div class="alert alert-warning">{{ message }}</div>
+                {% endfor %} {% endif %}
+
+                <form method="POST">
+                    {% csrf_token %} {{ form.as_p }}
+
+                    <button type="submit" class="btn btn-primary">
+                    Guardar movimiento
+                </button>
+
+                    <a href="{% url 'inventario:movimientos' %}" class="btn btn-secondary">
+                    Cancelar
+                </a>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
+```
+
+========== C:\Users\57311\Desktop\RESTAURANTE_EL_NORTENO\templates\inventario\editar.html ==========
+```html {% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Editar inventario | El NorteÃ±o</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+</head>
+
+<body>
+
+    <div class="container py-5">
+
+        <h2>Editar producto de inventario</h2>
+        <p class="text-muted">Actualiza la informaciÃ³n del producto o insumo.</p>
+
+        <div class="card shadow-sm mt-4">
+            <div class="card-body">
+
+                <form method="POST">
+                    {% csrf_token %} {{ form.as_p }}
+
+                    <button type="submit" class="btn btn-primary">
+                    Guardar cambios
+                </button>
+
+                    <a href="{% url 'inventario:lista' %}" class="btn btn-secondary">
+                    Cancelar
+                </a>
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
+```
+
+========== C:\Users\57311\Desktop\RESTAURANTE_EL_NORTENO\templates\inventario\eliminar.html ==========
+```html {% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Desactivar producto | El NorteÃ±o</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+</head>
+
+<body>
+
+    <div class="container py-5">
+
+        <div class="card shadow-sm mx-auto" style="max-width: 550px;">
+            <div class="card-body text-center">
+
+                <h2 class="text-danger">Desactivar producto</h2>
+
+                <p class="mt-4">
+                    Â¿EstÃ¡s seguro de que deseas desactivar el producto
+                    <strong>{{ inventario.nombre }}</strong>?
+                </p>
+
+                <p class="text-muted">
+                    El producto dejarÃ¡ de estar activo, pero su informaciÃ³n se conservarÃ¡.
+                </p>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <button type="submit" class="btn btn-danger">
+                    SÃ­, desactivar
+                </button>
+
+                    <a href="{% url 'inventario:lista' %}" class="btn btn-secondary">
+                    Cancelar
+                </a>
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
+```
+
+========== C:\Users\57311\Desktop\RESTAURANTE_EL_NORTENO\templates\inventario\lista.html ==========
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Inventario | El Norteño</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+</head>
+
+<body>
+    <div class="container py-5">
+
+        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+            <div>
+                <h2>Control de inventario</h2>
+                <p class="text-muted">Administración de productos e insumos</p>
+            </div>
+
+            <div class="d-flex gap-2 flex-wrap">
+                <a href="{% url 'inventario:crear' %}" class="btn btn-primary">+ Nuevo insumo</a>
+                <a href="{% url 'inventario:crear_movimiento' %}" class="btn btn-success">Registrar entrada / salida</a>
+                <a href="{% url 'inventario:movimientos' %}" class="btn btn-dark">Historial de movimientos</a>
+            </div>
+        </div>
+
+        {% if messages %} {% for message in messages %}
+        <div class="alert alert-info">{{ message }}</div>
+        {% endfor %} {% endif %}
+
+        {% if alertas %}
+        <div class="alert alert-warning shadow-sm mb-4">
+            <h5 class="alert-heading">⚠️ Alertas de inventario ({{ total_alertas }})</h5>
+            <p>Los siguientes insumos necesitan reposición:</p>
+            <ul class="mb-0">
+                {% for insumo in alertas %}
+                <li>
+                    <strong>{{ insumo.nombre }}</strong>:
+                    existencia {{ insumo.cantidad }} {{ insumo.unidad_medida }}
+                    | Stock mínimo: {{ insumo.stock_minimo }}
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% else %}
+        <div class="alert alert-success shadow-sm mb-4">
+            ✓ Todos los insumos activos tienen existencias superiores al mínimo.
+        </div>
+        {% endif %}
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Unidad</th>
+                                <th>Cantidad</th>
+                                <th>Stock mínimo</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for producto in inventarios %}
+                            <tr>
+                                <td>{{ producto.nombre }}</td>
+                                <td>{{ producto.unidad_medida }}</td>
+                                <td>{{ producto.cantidad }}</td>
+                                <td>{{ producto.stock_minimo }}</td>
+                                <td>
+                                    {% if not producto.estado %}
+                                    <span class="badge bg-secondary">Inactivo</span> {% elif producto.stock_bajo %}
+                                    <span class="badge bg-danger">Stock bajo</span> {% else %}
+                                    <span class="badge bg-success">Disponible</span> {% endif %}
+                                </td>
+                                <td>
+                                    {% if producto.estado %}
+                                    <a href="{% url 'inventario:editar' producto.pk %}" class="btn btn-warning btn-sm">Editar</a>
+                                    <a href="{% url 'inventario:eliminar' producto.pk %}" class="btn btn-danger btn-sm">Desactivar</a> {% endif %}
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="6" class="text-center">No hay insumos registrados.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <a href="/" class="btn btn-secondary">Volver al inicio</a>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
+
+
+========== C:\Users\57311\Desktop\RESTAURANTE_EL_NORTENO\templates\inventario\movimientos.html ==========
+```html {% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Movimientos de inventario | El NorteÃ±o</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+</head>
+
+<body>
+
+    <div class="container py-5">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2>Movimientos de inventario</h2>
+                <p class="text-muted">Control de entradas y salidas de insumos.</p>
+            </div>
+
+            <a href="{% url 'inventario:crear_movimiento' %}" class="btn btn-primary">
+            + Registrar movimiento
+        </a>
+        </div>
+
+        {% if messages %} {% for message in messages %}
+        <div class="alert alert-success">{{ message }}</div>
+        {% endfor %} {% endif %}
+
+        <div class="card shadow-sm">
+            <div class="card-body table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Producto</th>
+                            <th>Tipo</th>
+                            <th>Cantidad</th>
+                            <th>ObservaciÃ³n</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for movimiento in movimientos %}
+                        <tr>
+                            <td>{{ movimiento.fecha|date:"d/m/Y H:i" }}</td>
+                            <td>{{ movimiento.producto.nombre }}</td>
+
+                            <td>
+                                {% if movimiento.tipo == 'ENTRADA' %}
+                                <span class="badge bg-success">Entrada</span> {% else %}
+                                <span class="badge bg-danger">Salida</span> {% endif %}
+                            </td>
+
+                            <td>{{ movimiento.cantidad }} {{ movimiento.producto.unidad_medida }}</td>
+                            <td>{{ movimiento.observacion|default:"Sin observaciones" }}</td>
+                        </tr>
+
+                        {% empty %}
+                        <tr>
+                            <td colspan="5" class="text-center text-muted">
+                                TodavÃ­a no hay movimientos registrados.
+                            </td>
+                        </tr>
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+                <a href="{% url 'inventario:lista' %}" class="btn btn-secondary">
+                Volver al inventario
+            </a>
+
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
+```
+
+========== C:\Users\57311\Desktop\RESTAURANTE_EL_NORTENO\templates\ventas\crear.html ==========
+{% extends 'base.html' %} {% block content %}
+<div class="container mt-4">
+
+    <h2>Registrar nueva venta</h2>
+    <p>Ingresa la informaciÃ³n de la venta.</p>
+
+    <div class="card shadow-sm mt-3">
+        <div class="card-body">
+
+            <form method="POST">
+                {% csrf_token %} {{ form.as_p }}
+
+                <button type="submit" class="btn btn-primary">
+                    Guardar venta
+                </button>
+
+                <a href="{% url 'ventas:lista' %}" class="btn btn-secondary">
+                    Cancelar
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+{{ pedidos_data|json_script:"pedidos-data" }}
+
+<script>
+    const pedidos = JSON.parse(
+        document.getElementById('pedidos-data').textContent
+    );
+
+    const pedidoSelect = document.getElementById('id_pedido');
+    const subtotalInput = document.getElementById('id_subtotal');
+    const descuentoInput = document.getElementById('id_descuento');
+    const totalInput = document.getElementById('id_total');
+
+    function calcularVenta() {
+        const pedido = pedidos.find(
+            p => p.id == pedidoSelect.value
+        );
+
+        const subtotal = pedido ? pedido.total : 0;
+        const descuento = parseFloat(descuentoInput.value) || 0;
+
+        subtotalInput.value = subtotal.toFixed(2);
+
+        const total = Math.max(0, subtotal - descuento);
+
+        totalInput.value = total.toFixed(2);
+    }
+
+    pedidoSelect.addEventListener('change', calcularVenta);
+    descuentoInput.addEventListener('input', calcularVenta);
+
+    calcularVenta();
+</script>
+
+{% endblock %}
+
+========== C:\Users\57311\Desktop\RESTAURANTE_EL_NORTENO\templates\ventas\editar.html ==========
+```html {% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Editar venta | El NorteÃ±o</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+</head>
+
+<body>
+
+    <div class="container py-5">
+
+        <h2>Editar venta</h2>
+        <p class="text-muted">Actualiza la informaciÃ³n de la venta.</p>
+
+        <div class="card shadow-sm mt-4">
+            <div class="card-body">
+
+                <form method="POST">
+                    {% csrf_token %} {{ form.as_p }}
+
+                    <button type="submit" class="btn btn-primary">
+                    Guardar cambios
+                </button>
+
+                    <a href="{% url 'ventas:lista' %}" class="btn btn-secondary">
+                    Cancelar
+                </a>
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
+```
+
+========== C:\Users\57311\Desktop\RESTAURANTE_EL_NORTENO\templates\ventas\eliminar.html ==========
+{% extends 'base.html' %} {% block content %}
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-danger text-white">
+            <h4>Confirmar anulaciÃ³n de venta</h4>
+        </div>
+
+        <div class="card-body">
+            <p>Â¿EstÃ¡s seguro de que deseas anular esta venta?</p>
+
+            <p><strong>Venta:</strong> #{{ venta.id }}</p>
+            <p><strong>Pedido:</strong> #{{ venta.pedido.id }}</p>
+            <p><strong>Total:</strong> ${{ venta.total }}</p>
+            <p><strong>Estado actual:</strong> {{ venta.estado }}</p>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <button type="submit" class="btn btn-danger">
+                    Confirmar anulaciÃ³n
+                </button>
+
+                <a href="{% url 'ventas:lista' %}" class="btn btn-secondary">
+                    Cancelar
+                </a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+========== C:\Users\57311\Desktop\RESTAURANTE_EL_NORTENO\templates\ventas\lista.html ==========
+```html {% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ventas | El NorteÃ±o</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+</head>
+
+<body>
+
+    <div class="container py-5">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2>GestiÃ³n de ventas</h2>
+                <p class="text-muted">AdministraciÃ³n de las ventas del restaurante.</p>
+            </div>
+
+            <a href="{% url 'ventas:crear' %}" class="btn btn-primary">
+            + Registrar venta
+        </a>
+        </div>
+
+        {% if messages %} {% for message in messages %}
+        <div class="alert alert-success">{{ message }}</div>
+        {% endfor %} {% endif %}
+
+        <div class="card shadow-sm">
+            <div class="card-body table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-dark">
+                        <tr>
+                            <th>NÃºmero</th>
+                            <th>Pedido</th>
+                            <th>Subtotal</th>
+                            <th>Descuento</th>
+                            <th>Total</th>
+                            <th>Estado</th>
+                            <th>Fecha</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for venta in ventas %}
+                        <tr>
+                            <td>#{{ venta.id }}</td>
+                            <td>#{{ venta.pedido.id }}</td>
+                            <td>${{ venta.subtotal }}</td>
+                            <td>${{ venta.descuento }}</td>
+                            <td>${{ venta.total }}</td>
+
+                            <td>
+                                {% if venta.estado == 'PAGADA' %}
+                                <span class="badge bg-success">Pagada</span> {% elif venta.estado == 'ANULADA' %}
+                                <span class="badge bg-danger">Anulada</span> {% else %}
+                                <span class="badge bg-warning text-dark">Pendiente</span> {% endif %}
+                            </td>
+
+                            <td>{{ venta.fecha_venta|date:"d/m/Y H:i" }}</td>
+
+                            <td>
+                                {% if venta.estado != 'ANULADA' %}
+                                <a href="{% url 'ventas:editar' venta.pk %}" class="btn btn-warning btn-sm">
+                                    Editar
+                                </a>
+
+                                <a href="{% url 'ventas:eliminar' venta.pk %}" class="btn btn-danger btn-sm">
+                                    Anular
+                                </a> {% endif %}
+                            </td>
+                        </tr>
+
+                        {% empty %}
+                        <tr>
+                            <td colspan="8" class="text-center text-muted">
+                                No hay ventas registradas.
+                            </td>
+                        </tr>
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+                <a href="/" class="btn btn-secondary">Volver al inicio</a>
+
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
+```
+
+========== C:\Users\57311\Desktop\RESTAURANTE_EL_NORTENO\templates\pagos\crear.html ==========
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h4>Registrar nuevo pago</h4>
+        </div>
+        <div class="card-body">
+            <form method="POST">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="btn btn-primary">Guardar pago</button>
+                <a href="{% url 'pagos:lista' %}" class="btn btn-secondary">Cancelar</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
+========== C:\Users\57311\Desktop\RESTAURANTE_EL_NORTENO\templates\pagos\editar.html ==========
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-warning">
+            <h4>Editar pago #{{ pago.id }}</h4>
+        </div>
+        <div class="card-body">
+            <form method="POST">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="btn btn-primary">Actualizar pago</button>
+                <a href="{% url 'pagos:lista' %}" class="btn btn-secondary">Cancelar</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
+========== C:\Users\57311\Desktop\RESTAURANTE_EL_NORTENO\templates\pagos\eliminar.html ==========
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-danger text-white">
+            <h4>Confirmar anulación de pago</h4>
+        </div>
+        <div class="card-body">
+            <p>¿Estás seguro de que deseas anular este pago?</p>
+            <p><strong>Pago:</strong> #{{ pago.id }}</p>
+            <p><strong>Venta:</strong> #{{ pago.venta.id }}</p>
+            <p><strong>Valor:</strong> ${{ pago.valor }}</p>
+            <p><strong>Estado:</strong> {{ pago.get_estado_display }}</p>
+            <form method="POST">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">Confirmar anulación</button>
+                <a href="{% url 'pagos:lista' %}" class="btn btn-secondary">Cancelar</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
+========== C:\Users\57311\Desktop\RESTAURANTE_EL_NORTENO\templates\pagos\lista.html ==========
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Gestión de pagos</h2>
+        <a href="{% url 'pagos:crear' %}" class="btn btn-primary">+ Registrar pago</a>
+    </div>
+
+    {% for message in messages %}
+        <div class="alert alert-success">{{ message }}</div>
+    {% endfor %}
+
+    <div class="card shadow-sm">
+        <div class="card-body table-responsive">
+            <table class="table table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Número</th>
+                        <th>Venta</th>
+                        <th>Método</th>
+                        <th>Valor</th>
+                        <th>Referencia</th>
+                        <th>Estado</th>
+                        <th>Fecha</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for pago in pagos %}
+                    <tr>
+                        <td>#{{ pago.id }}</td>
+                        <td>#{{ pago.venta.id }}</td>
+                        <td>{{ pago.get_metodo_pago_display }}</td>
+                        <td>${{ pago.valor }}</td>
+                        <td>{{ pago.referencia|default:"Sin referencia" }}</td>
+                        <td>{{ pago.get_estado_display }}</td>
+                        <td>{{ pago.fecha_pago|date:"d/m/Y H:i" }}</td>
+                        <td>
+                            <a href="{% url 'pagos:editar' pago.id %}" class="btn btn-warning btn-sm">Editar</a>
+                            {% if pago.estado != 'RECHAZADO' %}
+                            <a href="{% url 'pagos:eliminar' pago.id %}" class="btn btn-danger btn-sm">Anular</a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="8" class="text-center">No hay pagos registrados.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
+========== C:\Users\57311\Desktop\RESTAURANTE_EL_NORTENO\templates\pagos\mis_pagos.html ==========
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mis pagos - Restaurante El NorteÃ±o</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f3f4f6;
+    margin:0;
+    color:#333;
+}
+
+header{
+    background:#252525;
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+
+main{
+    max-width:1100px;
+    margin:30px auto;
+    padding:25px;
+    background:white;
+    border-radius:12px;
+    box-shadow:0 4px 15px #00000010;
+}
+
+h2{margin-top:0}
+
+.tabla-contenedor{
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:700px;
+}
+
+th,td{
+    padding:15px 12px;
+    border-bottom:1px solid #e5e5e5;
+    text-align:left;
+}
+
+th{
+    background:#a52a2a;
+    color:white;
+}
+
+tr:hover{background:#fafafa}
+
+.estado{
+    display:inline-block;
+    padding:7px 12px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:bold;
+}
+
+.PENDIENTE{
+    background:#fff0c2;
+    color:#805900;
+}
+
+.APROBADO{
+    background:#d8f5df;
+    color:#176b31;
+}
+
+.RECHAZADO{
+    background:#ffe0e0;
+    color:#a52020;
+}
+
+.vacio{
+    text-align:center;
+    padding:35px;
+    color:#777;
+}
+
+.boton{
+    display:inline-block;
+    background:#a52a2a;
+    color:white;
+    padding:12px 20px;
+    border-radius:7px;
+    text-decoration:none;
+    margin-top:20px;
+}
+
+.boton:hover{background:#822020}
+
+@media(max-width:700px){
+    main{margin:15px;padding:15px}
+    header{padding:18px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>RESTAURANTE EL NORTEÃ‘O</h1>
+    <h2>Historial de pagos</h2>
+    <p>Consulta tus transacciones y estados de pago</p>
+</header>
+
+<main>
+
+<h2>Mis transacciones</h2>
+
+<p>AquÃ­ puedes consultar los pagos registrados de tus pedidos.</p>
+
+<div class="tabla-contenedor">
+<table>
+
+<thead>
+<tr>
+    <th>NÃºmero de pago</th>
+    <th>Pedido</th>
+    <th>MÃ©todo de pago</th>
+    <th>Valor</th>
+    <th>Estado</th>
+    <th>Fecha</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for pago in pagos %}
+<tr>
+    <td>#{{ pago.id }}</td>
+    <td>#{{ pago.venta.pedido_id }}</td>
+    <td>{{ pago.get_metodo_pago_display }}</td>
+    <td>${{ pago.valor|floatformat:0 }}</td>
+    <td>
+        <span class="estado {{ pago.estado }}">
+            {{ pago.get_estado_display }}
+        </span>
+    </td>
+    <td>{{ pago.fecha_pago|date:"d/m/Y H:i" }}</td>
+</tr>
+
+{% empty %}
+<tr>
+    <td colspan="6" class="vacio">
+        TodavÃ­a no tienes pagos registrados.
+    </td>
+</tr>
+{% endfor %}
+
+</tbody>
+</table>
+</div>
+
+<a class="boton" href="{% url 'pedidos:mis_pedidos' %}">
+    Volver a mis pedidos
+</a>
+
+</main>
+</body>
+</html>
+
+========== C:\Users\57311\Desktop\RESTAURANTE_EL_NORTENO\templates\pagos\pagar_pedido.html ==========
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Realizar pago - Restaurante El NorteÃ±o</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+    font-family:Arial,sans-serif;
+    background:#f3f4f6;
+    margin:0;
+    color:#333;
+}
+header{
+    background:#252525;
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+main{
+    max-width:650px;
+    margin:35px auto;
+    background:white;
+    padding:30px;
+    border-radius:14px;
+    box-shadow:0 4px 15px #00000012;
+}
+h2{color:#333}
+.total{
+    background:#fff4f0;
+    padding:18px;
+    border-radius:10px;
+    color:#a52a2a;
+    font-size:28px;
+    font-weight:bold;
+}
+label{
+    display:block;
+    margin-top:18px;
+    font-weight:bold;
+}
+input,select,textarea{
+    width:100%;
+    padding:13px;
+    margin-top:8px;
+    border:1px solid #ccc;
+    border-radius:7px;
+    font-size:15px;
+}
+button{
+    width:100%;
+    background:#a52a2a;
+    color:white;
+    padding:15px;
+    border:0;
+    border-radius:8px;
+    margin-top:22px;
+    cursor:pointer;
+    font-size:16px;
+    font-weight:bold;
+}
+button:hover{background:#822020}
+a{color:#a52a2a}
+.info{
+    background:#f5f5f5;
+    padding:14px;
+    border-radius:8px;
+    margin-top:15px;
+    font-size:14px;
+}
+.mensaje{
+    padding:12px;
+    margin:10px 0;
+    background:#fff3cd;
+    border-radius:7px;
+}
+@media(max-width:700px){
+    main{margin:15px;padding:20px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>RESTAURANTE EL NORTEÃ‘O</h1>
+    <h2>Realizar pago</h2>
+</header>
+
+<main>
+
+<h2>Pedido #{{ pedido.id }}</h2>
+
+<p>Estado del pedido: {{ pedido.get_estado_display }}</p>
+
+<div class="total">
+    Total a pagar: ${{ venta.total|floatformat:0 }}
+</div>
+
+{% if messages %}
+    {% for message in messages %}
+        <div class="mensaje">{{ message }}</div>
+    {% endfor %}
+{% endif %}
+
+<form method="post">
+    {% csrf_token %}
+
+    <label for="metodo_pago">Selecciona tu mÃ©todo de pago</label>
+
+    <select name="metodo_pago" id="metodo_pago" required>
+        <option value="">Seleccionar mÃ©todo</option>
+        {% for codigo,nombre in metodos %}
+        <option value="{{ codigo }}">{{ nombre }}</option>
+        {% endfor %}
+    </select>
+
+    <div id="informacion_pago" class="info">
+        Selecciona un mÃ©todo para conocer las instrucciones de pago.
+    </div>
+
+    <div id="campo_referencia">
+        <label for="referencia">Referencia de pago</label>
+        <input
+            type="text"
+            id="referencia"
+            name="referencia"
+            maxlength="100"
+            placeholder="Ingresa el nÃºmero de referencia">
+    </div>
+
+    <label for="observaciones">Observaciones</label>
+    <textarea
+        id="observaciones"
+        name="observaciones"
+        rows="3"
+        placeholder="InformaciÃ³n adicional (opcional)"></textarea>
+
+    <button type="submit">Confirmar y registrar pago</button>
+</form>
+
+<p>
+    <a href="{% url 'pedidos:mis_pedidos' %}">
+        Volver a mis pedidos
+    </a>
+</p>
+
+</main>
+
+<script>
+const metodo = document.getElementById('metodo_pago');
+const referencia = document.getElementById('referencia');
+const informacion = document.getElementById('informacion_pago');
+const campoReferencia = document.getElementById('campo_referencia');
+
+function actualizarMetodo(){
+
+    const valor = metodo.value;
+
+    referencia.required = false;
+    referencia.value = '';
+
+    if(valor === 'TRANSFERENCIA'){
+        informacion.textContent =
+        'Realiza la transferencia y registra el nÃºmero de referencia para que el restaurante pueda verificarla.';
+        referencia.required = true;
+        campoReferencia.style.display = 'block';
+    }
+    else if(valor === 'NEQUI'){
+        informacion.textContent =
+        'Realiza el pago por Nequi y registra la referencia de la transacciÃ³n.';
+        referencia.required = true;
+        campoReferencia.style.display = 'block';
+    }
+    else if(valor === 'DAVIPLATA'){
+        informacion.textContent =
+        'Realiza el pago por Daviplata y registra la referencia de la transacciÃ³n.';
+        referencia.required = true;
+        campoReferencia.style.display = 'block';
+    }
+    else if(valor === 'EFECTIVO'){
+        informacion.textContent =
+        'Seleccionaste efectivo. El restaurante deberÃ¡ confirmar la recepciÃ³n del dinero.';
+        campoReferencia.style.display = 'none';
+    }
+    else if(valor === 'TARJETA'){
+        informacion.textContent =
+        'El pago con tarjeta requiere una pasarela de pagos para procesar el cobro electrÃ³nico. Esta solicitud no realiza un cobro automÃ¡tico.';
+        campoReferencia.style.display = 'none';
+    }
+    else{
+        informacion.textContent =
+        'Selecciona un mÃ©todo para conocer las instrucciones de pago.';
+        campoReferencia.style.display = 'block';
+    }
+}
+
+metodo.addEventListener('change', actualizarMetodo);
+actualizarMetodo();
+</script>
+
+</body>
+</html>
+
+========== C:\Users\57311\Desktop\RESTAURANTE_EL_NORTENO\templates\pagos\panel.html ==========
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel de pagos - El NorteÃ±o</title>
+<style>
+body{font-family:Arial;background:#f2f3f5;margin:0;color:#333}
+header{background:#252525;color:white;padding:22px;text-align:center}
+main{max-width:1150px;margin:30px auto;padding:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px}
+.card{background:white;padding:22px;border-radius:12px;box-shadow:0 2px 8px #ddd}
+.card h3{color:#777;font-size:15px}
+.numero{font-size:27px;font-weight:bold;color:#a52a2a}
+table{width:100%;border-collapse:collapse;background:white;margin-top:25px}
+th,td{padding:13px;border-bottom:1px solid #ddd;text-align:left}
+th{background:#a52a2a;color:white}
+.estado{font-weight:bold}
+nav{background:#a52a2a;padding:15px;text-align:center}
+nav a{color:white;text-decoration:none;margin:12px}
+button{padding:7px;margin:3px;cursor:pointer;background:#a52a2a;color:white;border:0;border-radius:4px}</style>
+</head>
+<body>
+<header><h1>RESTAURANTE EL NORTEÃ‘O</h1><h2>Panel administrativo de pagos</h2></header>
+<nav>
+<a href="{% url 'reportes:panel' %}">Reportes</a>
+<a href="{% url 'pagos:lista' %}">GestiÃ³n de pagos</a>
+<a href="{% url 'ventas:lista' %}">Ventas</a>
+<a href="{% url 'inicio' %}">Inicio</a>
+</nav>
+<main>
+<div class="grid">
+<div class="card"><h3>Total de pagos</h3><div class="numero">{{ total_pagos }}</div></div>
+<div class="card"><h3>Pendientes</h3><div class="numero">{{ pendientes }}</div></div>
+<div class="card"><h3>Aprobados</h3><div class="numero">{{ aprobados }}</div></div>
+<div class="card"><h3>Rechazados</h3><div class="numero">{{ rechazados }}</div></div>
+<div class="card"><h3>Dinero recaudado</h3><div class="numero">${{ total_recaudado|floatformat:0 }}</div></div>
+</div>
+<h2>Ãšltimas transacciones</h2>
+<table>
+<tr><th>Pago</th><th>Venta</th><th>Cliente</th><th>MÃ©todo</th><th>Valor</th><th>Estado</th><th>Fecha</th><th>Acciones</th></tr>
+{% for pago in pagos %}
+<tr>
+<td>#{{ pago.id }}</td>
+<td>#{{ pago.venta_id }}</td>
+<td>{{ pago.venta.pedido.cliente|default:"Sin cliente" }}</td>
+<td>{{ pago.get_metodo_pago_display }}</td>
+<td>${{ pago.valor|floatformat:0 }}</td>
+<td class="estado">{{ pago.get_estado_display }}</td>
+<td>{{ pago.fecha_pago|date:"d/m/Y H:i" }}</td>
+<td>
+{% if pago.estado == 'PENDIENTE' %}
+<form method="post" action="{% url 'pagos:cambiar_estado' pago.id 'APROBADO' %}" style="display:inline">
+{% csrf_token %}<button type="submit">Aprobar</button>
+</form>
+<form method="post" action="{% url 'pagos:cambiar_estado' pago.id 'RECHAZADO' %}" style="display:inline">
+{% csrf_token %}<button type="submit">Rechazar</button>
+</form>
+{% else %}Sin acciones{% endif %}
+</td>
+</tr>
+{% empty %}
+<tr><td colspan="8">No hay pagos registrados.</td></tr>
+{% endfor %}
+</table>
+</main>
+</body>
+</html>
+
+
+========== C:\Users\57311\Desktop\RESTAURANTE_EL_NORTENO\templates\reportes\crear.html ==========
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h4>Crear nuevo reporte</h4>
+        </div>
+        <div class="card-body">
+            <form method="POST">
+                {% csrf_token %}
+                {{ form.as_p }}
+
+                <button type="submit" class="btn btn-primary">
+                    Guardar reporte
+                </button>
+
+                <a href="{% url 'reportes:lista' %}" class="btn btn-secondary">
+                    Cancelar
+                </a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
+========== C:\Users\57311\Desktop\RESTAURANTE_EL_NORTENO\templates\reportes\editar.html ==========
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-warning">
+            <h4>Editar reporte #{{ reporte.id }}</h4>
+        </div>
+        <div class="card-body">
+            <form method="POST">
+                {% csrf_token %}
+                {{ form.as_p }}
+
+                <button type="submit" class="btn btn-primary">
+                    Actualizar reporte
+                </button>
+
+                <a href="{% url 'reportes:lista' %}" class="btn btn-secondary">
+                    Cancelar
+                </a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
+========== C:\Users\57311\Desktop\RESTAURANTE_EL_NORTENO\templates\reportes\eliminar.html ==========
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-danger text-white">
+            <h4>Confirmar eliminación del reporte</h4>
+        </div>
+
+        <div class="card-body">
+            <p>¿Estás seguro de que deseas eliminar este reporte?</p>
+
+            <p><strong>Número:</strong> #{{ reporte.id }}</p>
+            <p><strong>Nombre:</strong> {{ reporte.nombre }}</p>
+            <p><strong>Tipo:</strong> {{ reporte.get_tipo_display }}</p>
+            <p><strong>Fecha:</strong> {{ reporte.fecha_generacion|date:"d/m/Y H:i" }}</p>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <button type="submit" class="btn btn-danger">
+                    Confirmar eliminación
+                </button>
+
+                <a href="{% url 'reportes:lista' %}" class="btn btn-secondary">
+                    Cancelar
+                </a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
+========== C:\Users\57311\Desktop\RESTAURANTE_EL_NORTENO\templates\reportes\lista.html ==========
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Gestión de reportes</h2>
+        <a href="{% url 'reportes:crear' %}" class="btn btn-primary">
+            + Crear reporte
+        </a>
+    </div>
+
+    {% for message in messages %}
+        <div class="alert alert-success">{{ message }}</div>
+    {% endfor %}
+
+    <div class="card shadow-sm">
+        <div class="card-body table-responsive">
+            <table class="table table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Número</th>
+                        <th>Nombre</th>
+                        <th>Tipo</th>
+                        <th>Descripción</th>
+                        <th>Generado por</th>
+                        <th>Fecha</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for reporte in reportes %}
+                    <tr>
+                        <td>#{{ reporte.id }}</td>
+                        <td>{{ reporte.nombre }}</td>
+                        <td>{{ reporte.get_tipo_display }}</td>
+                        <td>{{ reporte.descripcion|default:"Sin descripción" }}</td>
+                        <td>{{ reporte.generado_por.username }}</td>
+                        <td>{{ reporte.fecha_generacion|date:"d/m/Y H:i" }}</td>
+                        <td>
+                            <a href="{% url 'reportes:editar' reporte.id %}" class="btn btn-warning btn-sm">Editar</a>
+                            <a href="{% url 'reportes:eliminar' reporte.id %}" class="btn btn-danger btn-sm">Eliminar</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center">No hay reportes registrados.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
+========== C:\Users\57311\Desktop\RESTAURANTE_EL_NORTENO\templates\reportes\panel.html ==========
+{% extends 'base.html' %} {% block content %}
+
+<div class="container-fluid mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2>Panel de estadísticas</h2>
+            <p class="text-muted">Restaurante El Norteño</p>
+        </div>
+
+        <a href="{% url 'reportes:lista' %}" class="btn btn-secondary">
+            Historial de reportes
+        </a>
+        <a href="{% url 'reportes:exportar_excel' %}?fecha_desde={{ fecha_desde }}&fecha_hasta={{ fecha_hasta }}"
+           class="btn btn-success">
+            Descargar Excel
+        </a>
+
+        <a href="{% url 'reportes:exportar_pdf' %}?fecha_desde={{ fecha_desde }}&fecha_hasta={{ fecha_hasta }}"
+           class="btn btn-danger">
+            Descargar PDF
+        </a>
+    </div>
+
+    <!-- FILTRO POR FECHAS -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">Consultar estadísticas por período</h5>
+        </div>
+        <div class="card-body">
+            <form method="GET" class="row g-3 align-items-end">
+                <div class="col-md-4">
+                    <label class="form-label">Fecha desde</label>
+                    <input type="date" name="fecha_desde"
+                           class="form-control"
+                           value="{{ fecha_desde }}" required>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Fecha hasta</label>
+                    <input type="date" name="fecha_hasta"
+                           class="form-control"
+                           value="{{ fecha_hasta }}" required>
+                </div>
+
+                <div class="col-md-4 d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">
+                        Consultar
+                    </button>
+                    <a href="{% url 'reportes:panel' %}"
+                       class="btn btn-secondary">
+                        Limpiar
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- INDICADORES GENERALES -->
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4 col-lg-2">
+            <div class="card bg-primary text-white shadow-sm">
+                <div class="card-body">
+                    <h6>Ingresos totales</h6>
+                    <h4>${{ total_ingresos|floatformat:0 }}</h4>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-lg-2">
+            <div class="card bg-success text-white shadow-sm">
+                <div class="card-body">
+                    <h6>Ventas pagadas</h6>
+                    <h4>{{ cantidad_ventas }}</h4>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-lg-2">
+            <div class="card bg-info text-white shadow-sm">
+                <div class="card-body">
+                    <h6>Ingresos de hoy</h6>
+                    <h4>${{ ingresos_hoy|floatformat:0 }}</h4>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-lg-2">
+            <div class="card bg-dark text-white shadow-sm">
+                <div class="card-body">
+                    <h6>Ingresos del mes</h6>
+                    <h4>${{ ingresos_mes|floatformat:0 }}</h4>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-lg-2">
+            <div class="card bg-warning shadow-sm">
+                <div class="card-body">
+                    <h6>Ventas pendientes</h6>
+                    <h4>{{ ventas_pendientes }}</h4>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-lg-2">
+            <div class="card bg-danger text-white shadow-sm">
+                <div class="card-body">
+                    <h6>Ventas anuladas</h6>
+                    <h4>{{ ventas_anuladas }}</h4>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- VENTAS DIARIAS -->
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Ventas de los últimos siete días</h5>
+        </div>
+
+        <div class="card-body table-responsive">
+
+            <table class="table table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Cantidad de ventas</th>
+                        <th>Ingresos</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for venta in ventas_diarias %}
+                    <tr>
+                        <td>{{ venta.dia|date:"d/m/Y" }}</td>
+                        <td>{{ venta.cantidad }}</td>
+                        <td>${{ venta.ingresos|floatformat:0 }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="3" class="text-center">
+                            No hay ventas pagadas en este periodo.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+
+    <!-- VENTAS MENSUALES -->
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">Ventas mensuales</h5>
+        </div>
+
+        <div class="card-body table-responsive">
+
+            <table class="table table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>Mes</th>
+                        <th>Cantidad de ventas</th>
+                        <th>Ingresos</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for venta in ventas_mensuales %}
+                    <tr>
+                        <td>{{ venta.mes }}</td>
+                        <td>{{ venta.cantidad }}</td>
+                        <td>${{ venta.ingresos|floatformat:0 }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="3" class="text-center">
+                            No hay información disponible.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+
+    <div class="row g-4">
+
+        <!-- PRODUCTOS MAS VENDIDOS -->
+
+        <div class="col-lg-6">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">Productos más vendidos</h5>
+                </div>
+
+                <div class="card-body table-responsive">
+
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Cantidad</th>
+                                <th>Ingresos</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for producto in productos_mas_vendidos %}
+                            <tr>
+                                <td>{{ producto.nombre_producto_historico }}</td>
+                                <td>{{ producto.cantidad_vendida }}</td>
+                                <td>${{ producto.ingresos|floatformat:0 }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="3" class="text-center">
+                                    No hay productos vendidos.
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- METODOS DE PAGO -->
+
+        <div class="col-lg-6">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">Métodos de pago</h5>
+                </div>
+
+                <div class="card-body table-responsive">
+
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Método</th>
+                                <th>Pagos</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for metodo in metodos_pago %}
+                            <tr>
+                                <td>{{ metodo.metodo_pago }}</td>
+                                <td>{{ metodo.cantidad }}</td>
+                                <td>${{ metodo.total|floatformat:0 }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="3" class="text-center">
+                                    No hay pagos aprobados.
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- ESTADOS DE VENTAS -->
+
+        <div class="col-lg-6">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-header bg-warning">
+                    <h5 class="mb-0">Estado de las ventas</h5>
+                </div>
+
+                <div class="card-body">
+
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Estado</th>
+                                <th>Cantidad</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for estado in estados_ventas %}
+                            <tr>
+                                <td>{{ estado.estado }}</td>
+                                <td>{{ estado.cantidad }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="2">No hay ventas registradas.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- INVENTARIO -->
+
+        <div class="col-lg-6">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-header bg-danger text-white">
+                    <h5 class="mb-0">Estado del inventario</h5>
+                </div>
+
+                <div class="card-body">
+
+                    <div class="alert alert-warning">
+                        Productos con stock bajo:
+                        <strong>{{ productos_stock_bajo }}</strong>
+                    </div>
+
+                    <div class="table-responsive">
+
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Insumo</th>
+                                    <th>Cantidad</th>
+                                    <th>Stock mínimo</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {% for producto in inventarios %}
+                                <tr>
+                                    <td>{{ producto.nombre }}</td>
+                                    <td>{{ producto.cantidad }} {{ producto.unidad_medida }}</td>
+                                    <td>{{ producto.stock_minimo }}</td>
+
+                                    <td>
+                                        {% if producto.stock_bajo %}
+                                        <span class="badge bg-danger">Stock bajo</span> {% else %}
+                                        <span class="badge bg-success">Disponible</span> {% endif %}
+                                    </td>
+                                </tr>
+
+                                {% empty %}
+                                <tr>
+                                    <td colspan="4" class="text-center">
+                                        No hay inventario registrado.
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+

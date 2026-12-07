@@ -1,0 +1,28 @@
+$kind: http-request
+url: http://127.0.0.1:8000/api/movimientos-inventario/
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+        "producto": 8,
+        "tipo": "ENTRADA",
+        "cantidad": "10.00",
+        "observacion": "Entrada temporal para pruebas de API"
+    }
+auth:
+  type: basic
+  credentials:
+    username: "{{usuario_admin}}"
+    password: "{{password_admin}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Crear movimiento: HTTP 201", function () { pm.response.to.have.status(201); });
+      const d = pm.response.json();
+      pm.test("Respuesta incluye ID", function () { pm.expect(d.id).to.exist; });
+      pm.collectionVariables.set("test_movement_id", d.id);
+    language: text/javascript
+order: 18000

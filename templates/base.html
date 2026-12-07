@@ -1,57 +1,303 @@
+﻿{% load static %}
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>{% block title %}Restaurante El Norteño{% endblock %}</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
+        :root {
+            --cafe: #352016;
+            --vino: #70252b;
+            --vino-oscuro: #4d171c;
+            --dorado: #E6B75C;
+            --fondo: #f6f4f1;
+        }
+
+        * { box-sizing: border-box; }
+
         body {
-            background-color: #fff8e8;
-            font-family: Arial, sans-serif;
+            margin: 0;
+            background: var(--fondo);
+            color: #343434;
+            font-family: 'Inter', Arial, sans-serif;
         }
-        
-        .navbar {
-            background-color: #7b241c;
-        }
-        
-        .navbar-brand {
+
+        .barra-superior {
+            background: var(--vino);
             color: white;
-            font-weight: bold;
+            min-height: 76px;
+            box-shadow: 0 4px 15px rgba(0,0,0,.15);
         }
-        
-        .contenido {
-            padding: 25px;
+
+        .marca {
+            color: white;
+            font-size: 21px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .marca span { color: var(--dorado); }
+
+        .usuario { color: #f5e8d5; font-size: 13px; }
+
+        .contenedor-principal {
+            display: flex;
+            min-height: calc(100vh - 130px);
+        }
+
+        .menu-lateral {
+            width: 255px;
+            flex-shrink: 0;
+            background: white;
+            padding: 25px 16px;
+            border-right: 1px solid #eee9e2;
+        }
+
+        .menu-titulo {
+            color: #a49a90;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            margin: 24px 12px 12px;
+        }
+
+        .menu-lateral a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #615b56;
+            text-decoration: none;
+            padding: 12px 14px;
+            border-radius: 9px;
+            margin-bottom: 5px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .menu-lateral a:hover {
+            background: #f8eee9;
+            color: var(--vino);
+            transform: translateX(3px);
+        }
+
+        .menu-lateral a.activo {
+            background: var(--vino);
+            color: white;
+        }
+
+        .icono { font-size: 18px; width: 23px; text-align: center; }
+
+        .area-contenido {
+            flex: 1;
+            min-width: 0;
+            padding: 32px;
+        }
+
+        .area-contenido h1,
+        .area-contenido h2,
+        .area-contenido h3,
+        .area-contenido h4 {
+            color: var(--cafe);
+            font-weight: 800;
+        }
+
+        .tarjeta, .card {
+            background: white;
+            border-radius: 14px;
+            border: 1px solid #eeeae5;
+            box-shadow: 0 4px 18px rgba(53,32,22,.045);
+        }
+
+        .btn { border-radius: 8px; font-weight: 600; }
+
+        .btn-principal, .boton-principal {
+            background: var(--vino);
+            color: white;
+            border: none;
+        }
+
+        .btn-principal:hover, .boton-principal:hover {
+            background: var(--vino-oscuro);
+            color: white;
+        }
+
+        .form-control, .form-select {
+            border: 1px solid #e2ddd6;
+            border-radius: 8px;
+            padding: 10px 12px;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--dorado);
+            box-shadow: 0 0 0 .2rem rgba(230,183,92,.18);
+        }
+
+        .form-label {
+            color: var(--cafe);
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .table { vertical-align: middle; }
+
+        .table thead th {
+            background: #f5f1eb;
+            color: var(--cafe);
+            font-size: 12px;
+            font-weight: 800;
+            padding: 15px;
+        }
+
+        .table tbody td { padding: 13px 15px; font-size: 13px; }
+
+        .alert { border-radius: 10px; }
+
+        .pie-pagina {
+            color: #91877e;
+            font-size: 12px;
+            text-align: center;
+            padding: 20px;
+            background: white;
+            border-top: 1px solid #eee9e2;
+        }
+
+        @media (max-width: 768px) {
+            .contenedor-principal { display: block; }
+
+            .menu-lateral {
+                width: 100%;
+                padding: 10px;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 4px;
+            }
+
+            .menu-titulo {
+                width: 100%;
+                margin: 12px 8px 5px;
+            }
+
+            .menu-lateral a {
+                display: inline-flex;
+                padding: 9px 11px;
+                margin: 0;
+                font-size: 12px;
+            }
+
+            .area-contenido { padding: 20px 12px; }
+            .marca { font-size: 16px; }
         }
     </style>
+
+    {% block extra_css %}{% endblock %}
 </head>
 
 <body>
 
-    <nav class="navbar navbar-dark">
-        <div class="container">
-            <a class="navbar-brand" href="/">
-                RESTAURANTE EL NORTEÑO
-            </a>
-        </div>
-    </nav>
+<header class="barra-superior">
+    <div class="container-fluid px-4 py-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <a href="/" class="marca">RESTAURANTE <span>EL NORTEÑO</span></a>
 
-    <main class="container contenido">
+        {% if user.is_authenticated %}
+        <div class="d-flex align-items-center gap-3">
+            <span class="usuario">
+                Bienvenido, {{ user.first_name|default:user.username }}
+            </span>
 
-        {% if messages %} {% for message in messages %}
-        <div class="alert alert-{{ message.tags }}">
-            {{ message }}
+            <form method="post" action="/accounts/logout/">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-sm btn-outline-light">Cerrar sesión</button>
+            </form>
         </div>
-        {% endfor %} {% endif %} {% block content %} {% endblock %}
+        {% else %}
+        <a href="/accounts/login/" class="btn btn-sm btn-outline-light">Iniciar sesión</a>
+        {% endif %}
+    </div>
+</header>
+
+<div class="contenedor-principal">
+
+    <aside class="menu-lateral">
+
+        <div class="menu-titulo">GENERAL</div>
+        <a href="/" class="{% if request.path == '/' %}activo{% endif %}">
+            <span class="icono">⌂</span> Inicio
+        </a>
+
+        <div class="menu-titulo">GESTIÓN DEL RESTAURANTE</div>
+
+        <a href="/categorias/" class="{% if '/categorias/' in request.path %}activo{% endif %}">
+            <span class="icono">▦</span> Categorías
+        </a>
+
+        <a href="/productos/" class="{% if '/productos/' in request.path %}activo{% endif %}">
+            <span class="icono">▣</span> Productos
+        </a>
+
+        <a href="/clientes/" class="{% if '/clientes/' in request.path %}activo{% endif %}">
+            <span class="icono">♙</span> Clientes
+        </a>
+
+        <a href="/pedidos/" class="{% if '/pedidos/' in request.path %}activo{% endif %}">
+            <span class="icono">▤</span> Pedidos
+        </a>
+
+        <a href="/cocina/" class="{% if '/cocina/' in request.path %}activo{% endif %}">
+            <span class="icono">♨</span> Cocina
+        </a>
+
+        <div class="menu-titulo">ADMINISTRACIÓN</div>
+
+        <a href="/inventario/" class="{% if '/inventario/' in request.path %}activo{% endif %}">
+            <span class="icono">▧</span> Inventario
+        </a>
+
+        <a href="/ventas/" class="{% if '/ventas/' in request.path %}activo{% endif %}">
+            <span class="icono">$</span> Ventas
+        </a>
+
+        <a href="/pagos/" class="{% if '/pagos/' in request.path %}activo{% endif %}">
+            <span class="icono">▣</span> Pagos
+        </a>
+
+        <a href="/reportes/" class="{% if '/reportes/' in request.path %}activo{% endif %}">
+            <span class="icono">▥</span> Reportes
+        </a>
+
+    </aside>
+
+    <main class="area-contenido">
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}{% endblock %}
 
     </main>
+</div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<footer class="pie-pagina">
+    © {% now "Y" %} Restaurante El Norteño | Sistema de gestión
+    <br>Susacón - Boyacá
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+{% block extra_js %}{% endblock %}
 
 </body>
-
 </html>
+
+

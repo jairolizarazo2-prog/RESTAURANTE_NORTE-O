@@ -1,0 +1,11 @@
+$kind: http-request
+url: http://127.0.0.1:8000/api/movimientos-inventario/12/
+method: PATCH
+body:
+  type: json
+  content: "{\r
+
+    \    \"observacion\": \"Movimiento actualizado mediante prueba PATCH\"\r
+
+    }"
+order: 28880

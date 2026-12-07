@@ -1,0 +1,18 @@
+$kind: http-request
+url: http://127.0.0.1:8000/api/clientes/7/
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+        "telefono": "3019876543",
+        "direccion": "Dirección actualizada mediante PATCH",
+        "estado": true
+    }
+scripts:
+  - type: afterResponse
+    code: 'pm.test("Actualizar cliente: HTTP 200", function () { pm.response.to.have.status(200); });'
+    language: text/javascript
+order: 25000

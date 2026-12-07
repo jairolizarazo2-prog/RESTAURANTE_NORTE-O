@@ -1,0 +1,20 @@
+$kind: http-request
+url: http://127.0.0.1:8000/api/perfiles/
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"usuario\": 9,\r
+
+    \    \"rol\": \"MESERO\",\r
+
+    \    \"telefono\": \"3001234567\"\r
+
+    }"
+auth:
+  type: basic
+  credentials:
+    username: "{{usuario_admin}}"
+    password: "{{password_admin}}"
+order: 16637

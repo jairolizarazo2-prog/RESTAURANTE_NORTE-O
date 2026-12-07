@@ -1,68 +1,68 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="es">
+﻿{% extends 'base.html' %}
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+{% block title %}Editar Pedido | El Norteño{% endblock %}
 
-    <title>Editar pedido | El Norteño</title>
+{% block content %}
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
-</head>
+<div class="mb-4">
+    <h1>Editar pedido #{{ pedido.id }}</h1>
+    <p class="text-muted">Actualiza la información y los productos del pedido.</p>
+</div>
 
-<body>
+<div class="card">
+    <div class="card-body p-4">
 
-    <div class="container py-5">
+        <form method="POST">
+            {% csrf_token %}
 
-        <h2>Editar pedido #{{ pedido.id }}</h2>
+            {{ form.as_p }}
 
-        <div class="card shadow-sm mt-4">
-            <div class="card-body">
+            <hr class="my-4">
 
-                <form method="POST">
-                    {% csrf_token %} {{ form.as_p }}
+            <h4>Productos</h4>
 
-                    <h5>Productos</h5>
+            {{ formset.management_form }}
 
-                    {{ formset.management_form }} {% for detalle in formset %}
+            {% for detalle in formset %}
+            <div class="row mb-3 border-bottom pb-3">
 
-                    <div class="row mb-3">
+                {% for hidden in detalle.hidden_fields %}
+                    {{ hidden }}
+                {% endfor %}
 
-                        {% for hidden in detalle.hidden_fields %} {{ hidden }} {% endfor %}
+                <div class="col-md-6 mb-2">
+                    {{ detalle.producto.label_tag }}
+                    {{ detalle.producto }}
+                    {{ detalle.producto.errors }}
+                </div>
 
-                        <div class="col-md-6">
-                            {{ detalle.producto.label_tag }} {{ detalle.producto }} {{ detalle.producto.errors }}
-                        </div>
+                <div class="col-md-3 mb-2">
+                    {{ detalle.cantidad.label_tag }}
+                    {{ detalle.cantidad }}
+                    {{ detalle.cantidad.errors }}
+                </div>
 
-                        <div class="col-md-3">
-                            {{ detalle.cantidad.label_tag }} {{ detalle.cantidad }} {{ detalle.cantidad.errors }}
-                        </div>
+                <div class="col-md-3 mb-2">
+                    <label class="form-label">Eliminar</label>
+                    {{ detalle.DELETE }}
+                </div>
 
-                        <div class="col-md-3">
-                            <label>Eliminar</label> {{ detalle.DELETE }}
-                        </div>
+            </div>
+            {% endfor %}
 
-                    </div>
-
-                    {% endfor %}
-
-                    <button type="submit" class="btn btn-primary">
+            <div class="d-flex flex-wrap gap-2 mt-4">
+                <button type="submit" class="btn btn-principal">
                     Actualizar pedido
                 </button>
 
-                    <a href="{% url 'pedidos:lista' %}" class="btn btn-secondary">
+                <a href="{% url 'pedidos:lista' %}" class="btn btn-outline-secondary">
                     Volver
                 </a>
-
-                </form>
-
             </div>
-        </div>
+
+        </form>
 
     </div>
+</div>
 
-</body>
-
-</html>
+{% endblock %}

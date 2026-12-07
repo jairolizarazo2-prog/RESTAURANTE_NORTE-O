@@ -37,6 +37,8 @@ class Preparacion(models.Model):
         blank=True
     )
 
+    inventario_descontado = models.BooleanField(default=False)
+
     def __str__(self):
         return f'PreparaciÃ³n del pedido #{self.pedido.id}'
 
@@ -44,3 +46,4 @@ class Preparacion(models.Model):
         db_table = 'preparaciones'
         verbose_name = 'PreparaciÃ³n'
         verbose_name_plural = 'Preparaciones'
+

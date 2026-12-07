@@ -1,0 +1,25 @@
+$kind: http-request
+url: http://127.0.0.1:8000/api/reportes/
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+        "nombre": "Reporte de prueba diciembre",
+        "tipo": "VENTAS",
+        "descripcion": "Reporte temporal creado para pruebas POST"
+    }
+scripts:
+  - type: beforeRequest
+    code: pm.collectionVariables.set("test_report_name", "POSTMAN_REPORTE_" + Date.now());
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("Crear reporte: HTTP 201", function () { pm.response.to.have.status(201); });
+      const d = pm.response.json();
+      pm.test("Respuesta incluye ID", function () { pm.expect(d.id).to.exist; });
+      pm.collectionVariables.set("test_report_id", d.id);
+    language: text/javascript
+order: 22000

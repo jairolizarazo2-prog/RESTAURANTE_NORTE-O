@@ -1,0 +1,11 @@
+$kind: http-request
+url: http://127.0.0.1:8000/api/pagos/4/
+method: PATCH
+body:
+  type: json
+  content: "{\r
+
+    \    \"estado\": \"APROBADO\"\r
+
+    }"
+order: 29815

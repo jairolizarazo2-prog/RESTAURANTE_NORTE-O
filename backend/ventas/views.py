@@ -1,3 +1,4 @@
+from usuarios.decorators import roles_permitidos
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
@@ -7,6 +8,7 @@ from .forms import VentaForm
 
 
 @login_required
+@roles_permitidos('ADMINISTRADOR', 'MESERO')
 def lista_ventas(request):
     ventas = Venta.objects.select_related(
         'pedido',
@@ -21,6 +23,7 @@ def lista_ventas(request):
 
 
 @login_required
+@roles_permitidos('ADMINISTRADOR')
 def crear_venta(request):
     if request.method == 'POST':
         form = VentaForm(request.POST)
@@ -69,6 +72,7 @@ def crear_venta(request):
 
 
 @login_required
+@roles_permitidos('ADMINISTRADOR')
 def editar_venta(request, pk):
     venta = get_object_or_404(Venta, pk=pk)
 
@@ -111,6 +115,7 @@ def editar_venta(request, pk):
 
 
 @login_required
+@roles_permitidos('ADMINISTRADOR')
 def eliminar_venta(request, pk):
     venta = get_object_or_404(Venta, pk=pk)
 

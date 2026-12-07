@@ -1,4 +1,4 @@
-from django.db import models
+﻿from django.db import models
 from django.contrib.auth.models import User
 
 
@@ -8,6 +8,7 @@ class PerfilUsuario(models.Model):
         ('ADMINISTRADOR', 'Administrador'),
         ('MESERO', 'Mesero'),
         ('COCINA', 'Cocina'),
+        ('CLIENTE', 'Cliente'),
     ]
 
     usuario = models.OneToOneField(

@@ -40,13 +40,17 @@ class Venta(models.Model):
         default='PENDIENTE'
     )
 
-    fecha_venta = models.DateTimeField(
-        auto_now_add=True
-    )
+    fecha_venta = models.DateTimeField(auto_now_add=True)
 
-    observaciones = models.TextField(
-        blank=True
-    )
+    observaciones = models.TextField(blank=True)
+
+    def calcular_totales(self):
+        self.subtotal = self.pedido.total
+        self.total = self.subtotal - self.descuento
+
+    def save(self, *args, **kwargs):
+        self.calcular_totales()
+        super().save(*args, **kwargs)
 
     def __str__(self):
         return f'Venta #{self.id}'

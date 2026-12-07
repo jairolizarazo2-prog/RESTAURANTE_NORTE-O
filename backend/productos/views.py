@@ -1,9 +1,11 @@
+from usuarios.decorators import roles_permitidos
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from .models import Producto
 from .forms import ProductoForm
 
 
+@roles_permitidos('ADMINISTRADOR', 'MESERO')
 def listar_productos(request):
     productos = Producto.objects.select_related(
         'categoria'
@@ -14,6 +16,7 @@ def listar_productos(request):
     })
 
 
+@roles_permitidos('ADMINISTRADOR')
 def crear_producto(request):
     if request.method == 'POST':
         form = ProductoForm(request.POST, request.FILES)
@@ -30,6 +33,7 @@ def crear_producto(request):
     })
 
 
+@roles_permitidos('ADMINISTRADOR', 'MESERO')
 def detalle_producto(request, id):
     producto = get_object_or_404(Producto, id=id)
 
@@ -38,6 +42,7 @@ def detalle_producto(request, id):
     })
 
 
+@roles_permitidos('ADMINISTRADOR')
 def editar_producto(request, id):
     producto = get_object_or_404(Producto, id=id)
 
@@ -61,6 +66,7 @@ def editar_producto(request, id):
     })
 
 
+@roles_permitidos('ADMINISTRADOR')
 def eliminar_producto(request, id):
     producto = get_object_or_404(Producto, id=id)
 
@@ -73,4 +79,28 @@ def eliminar_producto(request, id):
 
     return render(request, 'productos/eliminar.html', {
         'producto': producto
+    })
+
+def catalogo_publico(request):
+    productos = Producto.objects.filter(
+        estado=True
+    ).select_related('categoria').order_by('nombre')
+
+    return render(request, 'productos/catalogo.html', {
+        'productos': productos
+    })
+
+def productos_por_categoria(request, categoria_id):
+    from categorias.models import Categoria
+
+    categoria = get_object_or_404(Categoria, id=categoria_id)
+
+    productos = Producto.objects.filter(
+        categoria=categoria,
+        estado=True
+    ).order_by('nombre')
+
+    return render(request, 'productos/por_categoria.html', {
+        'categoria': categoria,
+        'productos': productos
     })

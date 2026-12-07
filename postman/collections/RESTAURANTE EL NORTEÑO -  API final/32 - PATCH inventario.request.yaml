@@ -1,0 +1,19 @@
+$kind: http-request
+url: http://127.0.0.1:8000/api/inventario/8/
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+        "descripcion": "Insumo actualizado mediante prueba PATCH",
+        "cantidad": "25.00",
+        "stock_minimo": "5.00",
+        "estado": true
+    }
+scripts:
+  - type: afterResponse
+    code: 'pm.test("Actualizar preparación: HTTP 200", function () { pm.response.to.have.status(200); });'
+    language: text/javascript
+order: 28000

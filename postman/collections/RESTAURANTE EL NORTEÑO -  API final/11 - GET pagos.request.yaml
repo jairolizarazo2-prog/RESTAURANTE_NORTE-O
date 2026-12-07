@@ -1,0 +1,10 @@
+$kind: http-request
+url: http://127.0.0.1:8000/api/pagos/4/
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("11 - GET pagos: HTTP 200", function () { pm.response.to.have.status(200); });
+      pm.test("Respuesta JSON válida", function () { pm.response.to.be.json; });
+    language: text/javascript
+order: 11000

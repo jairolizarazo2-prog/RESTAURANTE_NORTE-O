@@ -1,19 +1,96 @@
-﻿# Entorno virtual
+# Entorno virtual
 venv/
-env/
+.venv/
 
-# Archivos temporales Python
+# Python
 __pycache__/
-**/__pycache__/
 *.pyc
-*.pyo
 
-# Variables de entorno
+# Django
+*.log
+
+# Variables sensibles
 .env
+.env.*
 
-# Visual Studio Code
-.vscode/
+# Archivos temporales
+*.tmp
+
+# Base de datos local
+*.sqlite3
 
 # Archivos del sistema
 .DS_Store
 Thumbs.db
+
+# Entornos virtuales
+venv/
+.venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.log
+
+# Variables y secretos
+.env
+.env.*
+!.env.example
+
+# Bases de datos locales
+*.sqlite3
+*.db
+*.sql
+
+# Archivos temporales
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+
+# Archivos de respaldo
+respaldo*/
+*_respaldo*
+*.bak
+
+# Archivos generados
+media/
+staticfiles/
+
+# Postman: conservar colecciones, excluir configuraciones privadas
+.postman/
+postman/environments/
+postman/globals/
+
+# Archivos auxiliares de desarrollo
+actualizar_*.py
+agregar_*.py
+aplicar_*.py
+asignar_*.py
+boton_*.py
+cargar_*.py
+completar_*.py
+conectar_*.py
+corregir_*.py
+crear_*.py
+historial_*.py
+integrar_*.py
+limpiar_*.py
+probar_*.py
+reemplazar_*.py
+registrar_*.py
+
+# Respaldos y archivos temporales
+respaldo*/
+*.bak
+*_backup.*
+*_respaldo.*
+
+# Datos de prueba
+respaldo_productos.json
+
+# Postman
+.postman/
+postman/environments/
+postman/globals/

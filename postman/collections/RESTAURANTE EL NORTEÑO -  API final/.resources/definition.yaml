@@ -1,0 +1,26 @@
+$kind: collection
+description: Suite integral basada en REPORTE_API.txt. Incluye consultas de los 12 recursos y ciclo de pruebas con datos temporales relacionados. Requiere servidor Django activo y usuario administrador. Ejecutar en orden, una iteración. Algunas operaciones de negocio pueden requerir ajustes según validaciones adicionales.
+variables:
+  base_url: http://127.0.0.1:8000
+  test_category_id: ""
+  test_product_id: ""
+  test_client_id: ""
+  test_inventory_id: ""
+  test_movement_id: ""
+  test_user_id: ""
+  test_order_id: ""
+  test_preparation_id: ""
+  test_sale_id: ""
+  test_payment_id: ""
+  test_report_id: ""
+  test_category_name: ""
+  test_product_name: ""
+  test_document: ""
+  test_inventory_name: ""
+  test_username: ""
+  test_report_name: ""
+auth:
+  type: basic
+  credentials:
+    username: "{{usuario_admin}}"
+    password: "{{password_admin}}"

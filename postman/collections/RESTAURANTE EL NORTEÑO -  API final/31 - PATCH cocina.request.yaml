@@ -1,0 +1,11 @@
+$kind: http-request
+url: http://127.0.0.1:8000/api/cocina/7/
+method: PATCH
+body:
+  type: json
+  content: "{\r
+
+    \    \"observaciones\": \"Preparación actualizada mediante prueba PATCH\"\r
+
+    }"
+order: 27978

@@ -1,0 +1,28 @@
+$kind: http-request
+url: "{{base_url}}/api/usuarios/"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "username": "{{test_username}}",
+      "first_name": "Usuario",
+      "last_name": "Postman",
+      "email": "postman.usuario@example.com",
+      "password": "PruebaTemporal2026!",
+      "is_active": true
+    }
+scripts:
+  - type: beforeRequest
+    code: pm.collectionVariables.set("test_username", "postman_" + Date.now());
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("Crear usuario: HTTP 201", function () { pm.response.to.have.status(201); });
+      const d = pm.response.json();
+      pm.test("Respuesta incluye ID", function () { pm.expect(d.id).to.exist; });
+      pm.collectionVariables.set("test_user_id", d.id);
+    language: text/javascript
+order: 16000

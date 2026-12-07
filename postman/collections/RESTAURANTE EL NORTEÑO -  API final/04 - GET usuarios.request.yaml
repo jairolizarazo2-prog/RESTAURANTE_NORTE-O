@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{base_url}}/api/usuarios"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("04 - GET usuarios: HTTP 200", function () { pm.response.to.have.status(200); });
+      pm.test("Respuesta JSON válida", function () { pm.response.to.be.json; });
+    language: text/javascript
+order: 4000
