@@ -37,6 +37,7 @@ INSTALLED_APPS = [
     'inventario',
     'ventas',
     'pagos',
+    'modulo_facturacion.apps.ModuloFacturacionConfig',
     'reportes',
     'cocina',
 
@@ -65,7 +66,7 @@ ROOT_URLCONF = 'config.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [BASE_DIR / 'frontend' / 'templates'],
+        'DIRS': [BASE_DIR / 'frontend', BASE_DIR / 'frontend' / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -129,7 +130,6 @@ STATIC_URL = '/static/'
 
 STATICFILES_DIRS = [
     BASE_DIR / 'frontend',
-    BASE_DIR / 'frontend' / 'static',
 ]
 
 
@@ -159,9 +159,3 @@ MEDIA_ROOT = BASE_DIR / 'backend' / 'media'
 
 # Redireccion despues del inicio de sesion
 LOGIN_REDIRECT_URL = '/'
-
-
-
-
-
-

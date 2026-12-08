@@ -18,13 +18,13 @@ class Inventario(models.Model):
 
     cantidad = models.DecimalField(
         max_digits=10,
-        decimal_places=2,
+        decimal_places=3,
         default=0
     )
 
     stock_minimo = models.DecimalField(
         max_digits=10,
-        decimal_places=2,
+        decimal_places=3,
         default=0
     )
 
@@ -70,7 +70,7 @@ class MovimientoInventario(models.Model):
 
     cantidad = models.DecimalField(
         max_digits=10,
-        decimal_places=2
+        decimal_places=3
     )
 
     observacion = models.TextField(

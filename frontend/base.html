@@ -255,16 +255,12 @@
 
         <div class="menu-titulo">ADMINISTRACIÓN</div>
 
+        <a href="/facturacion/" class="{% if '/facturacion/' in request.path %}activo{% endif %}">
+            <span class="icono">▤</span> Facturación
+        </a>
+
         <a href="/inventario/" class="{% if '/inventario/' in request.path %}activo{% endif %}">
             <span class="icono">▧</span> Inventario
-        </a>
-
-        <a href="/ventas/" class="{% if '/ventas/' in request.path %}activo{% endif %}">
-            <span class="icono">$</span> Ventas
-        </a>
-
-        <a href="/pagos/" class="{% if '/pagos/' in request.path %}activo{% endif %}">
-            <span class="icono">▣</span> Pagos
         </a>
 
         <a href="/reportes/" class="{% if '/reportes/' in request.path %}activo{% endif %}">
@@ -299,5 +295,7 @@
 
 </body>
 </html>
+
+
 
 

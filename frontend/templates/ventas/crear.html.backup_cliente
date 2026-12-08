@@ -1,0 +1,41 @@
+﻿{% extends 'base.html' %}
+
+{% block title %}Registrar Venta | El Norteño{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+    <h1>Registrar nueva venta</h1>
+    <p class="text-muted">Ingresa la información de la venta.</p>
+</div>
+
+<div class="card">
+    <div class="card-body p-4">
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <div class="d-flex gap-2 flex-wrap mt-4">
+                <button type="submit" class="btn btn-principal">
+                    Guardar venta
+                </button>
+
+                <a href="{% url 'ventas:lista' %}" class="btn btn-outline-secondary">
+                    Cancelar
+                </a>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+{{ pedidos_data|json_script:"pedidos-data" }}
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/ventas.js"></script>
+{% endblock %}
+

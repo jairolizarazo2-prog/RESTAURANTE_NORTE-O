@@ -1,0 +1,503 @@
+{% extends "base.html" %}
+{% load l10n %}
+
+{% block title %}Facturaci&oacute;n | Restaurante El Norte&ntilde;o{% endblock %}
+
+{% block content %}
+
+<style>
+.facturacion {
+    padding: 25px;
+    background: #FFFFFF;
+    min-height: 100vh;
+    color: #30251F;
+}
+
+.fact-header {
+    background: #FFFFFF;
+    color: #652029;
+    padding: 30px;
+    border-radius: 16px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 18px rgba(101,32,41,.18);
+}
+
+.fact-header h2 {
+    font-size: 27px;
+    color: #652029 !important;
+    font-weight: 800;
+    margin: 0 0 8px;
+    letter-spacing: 1px;
+}
+
+.fact-header p {
+    margin: 0;
+    color: #444444;
+}
+
+.fact-card {
+    background: #FFFFFF;
+    padding: 23px;
+    border-radius: 15px;
+    margin-bottom: 24px;
+    border: 1px solid #EFE5D9;
+    box-shadow: 0 4px 15px rgba(48,37,31,.06);
+}
+
+.fact-card h4 {
+    color: #76232C;
+    font-weight: 750;
+    margin-bottom: 20px;
+}
+
+.fact-resumen {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.fact-indicador {
+    background: white;
+    border: 1px solid #EFE5D9;
+    border-left: 5px solid #76232C;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.04);
+}
+
+.fact-indicador span {
+    display: block;
+    color: #766A61;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.fact-indicador strong {
+    font-size: 27px;
+    color: #76232C;
+}
+
+.fact-tabla {
+    overflow-x: auto;
+}
+
+.fact-tabla table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    min-width: 1050px;
+}
+
+.fact-tabla thead th {
+    background: #EFE5D9;
+    color: #652029;
+    padding: 14px 12px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.fact-tabla tbody td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #F0EAE4;
+    vertical-align: middle;
+    font-size: 13px;
+}
+
+.fact-tabla tbody tr:hover {
+    background: #FCF9F6;
+}
+
+.fact-input {
+    width: 115px;
+    border: 1px solid #D9CFC5;
+    border-radius: 7px;
+    padding: 9px;
+}
+
+.fact-select {
+    width: 145px;
+    border: 1px solid #D9CFC5;
+    border-radius: 7px;
+    padding: 9px;
+    background: white;
+}
+
+.fact-referencia {
+    width: 135px;
+    border: 1px solid #D9CFC5;
+    border-radius: 7px;
+    padding: 9px;
+}
+
+.fact-input:focus,
+.fact-select:focus,
+.fact-referencia:focus {
+    outline: none;
+    border-color: #76232C;
+    box-shadow: 0 0 0 3px rgba(118,35,44,.10);
+}
+
+.fact-total {
+    color: #76232C;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.fact-btn {
+    background: #76232C;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 15px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.fact-btn:hover {
+    background: #652029;
+}
+
+.fact-estado {
+    background: #DDF3E5;
+    color: #16713A;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.fact-vacio {
+    text-align: center;
+    padding: 35px;
+    color: #766A61;
+}
+
+@media(max-width:768px) {
+    .facturacion {
+        padding: 12px;
+    }
+
+    .fact-header {
+        padding: 22px;
+    }
+
+    .fact-header h2 {
+        font-size: 22px;
+    }
+
+    .fact-card {
+        padding: 15px;
+    }
+}
+</style>
+
+<div class="facturacion">
+
+    <header class="fact-header">
+        <h2>FACTURACI&Oacute;N</h2>
+        <p>Gesti&oacute;n de ventas, descuentos y pagos | Restaurante El Norte&ntilde;o</p>
+    </header>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <section class="fact-resumen">
+
+        <div class="fact-indicador">
+            <span>VENTAS PENDIENTES</span>
+            <strong>{{ ventas_pendientes|length }}</strong>
+        </div>
+
+        <div class="fact-indicador">
+            <span>FACTURACIONES REGISTRADAS</span>
+            <strong>{{ pagos_realizados|length }}</strong>
+        </div>
+
+    </section>
+
+    <section class="fact-card">
+
+        <h4>Ventas pendientes de facturaci&oacute;n</h4>
+
+        <div class="fact-tabla">
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Pedido</th>
+                        <th>Cliente</th>
+                        <th>Subtotal</th>
+                        <th>Descuento</th>
+                        <th>Total</th>
+                        <th>M&eacute;todo de pago</th>
+                        <th>Referencia</th>
+                        <th>Acci&oacute;n</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                {% for venta in ventas_pendientes %}
+
+                    <tr>
+
+                        <td>
+                            <strong>#{{ venta.pedido.id }}</strong>
+                        </td>
+
+                        <td>
+                            {% if venta.pedido.cliente %}
+                                {{ venta.pedido.cliente }}
+                            {% else %}
+                                Cliente no registrado
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <span class="subtotal"
+                                  data-subtotal="{{ venta.pedido.total|unlocalize }}">
+                                ${{ venta.pedido.total|floatformat:2 }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <input type="number"
+                                   name="descuento"
+                                   form="form-{{ venta.id }}"
+                                   class="fact-input descuento"
+                                   value="{{ venta.descuento|unlocalize }}"
+                                   min="0"
+                                   max="{{ venta.pedido.total }}"
+                                   step="0.01"
+                                   required>
+                        </td>
+
+                        <td>
+                            <span class="fact-total total-calculado">
+                                ${{ venta.total|floatformat:2 }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <select name="metodo_pago"
+                                    form="form-{{ venta.id }}"
+                                    class="fact-select metodo-pago"
+                                    required>
+
+                                <option value="">Seleccionar</option>
+
+                                {% for codigo, nombre in metodos_pago %}
+                                    <option value="{{ codigo }}">
+                                        {{ nombre }}
+                                    </option>
+                                {% endfor %}
+
+                            </select>
+                        </td>
+
+                        <td>
+                            <input type="text"
+                                   name="referencia"
+                                   form="form-{{ venta.id }}"
+                                   class="fact-referencia referencia"
+                                   placeholder="Referencia">
+                        </td>
+
+                        <td>
+                            <form id="form-{{ venta.id }}"
+                                  method="POST"
+                                  action="{% url 'confirmar_facturacion' %}"
+                                  class="form-facturacion">
+
+                                {% csrf_token %}
+
+                                <input type="hidden"
+                                       name="venta_id"
+                                       value="{{ venta.id }}">
+
+                                <button type="submit" class="fact-btn">
+                                    Confirmar pago
+                                </button>
+
+                            </form>
+                        </td>
+
+                    </tr>
+
+                {% empty %}
+
+                    <tr>
+                        <td colspan="8" class="fact-vacio">
+                            No hay ventas pendientes de facturaci&oacute;n.
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+    <section class="fact-card">
+
+        <h4>Historial de facturaciones</h4>
+
+        <div class="fact-tabla">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Pedido</th>
+                        <th>Cliente</th>
+                        <th>M&eacute;todo de pago</th>
+                        <th>Valor pagado</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                {% for pago in pagos_realizados %}
+
+                    <tr>
+
+                        <td>
+                            {{ pago.fecha_pago|date:"d/m/Y H:i" }}
+                        </td>
+
+                        <td>
+                            #{{ pago.venta.pedido.id }}
+                        </td>
+
+                        <td>
+                            {% if pago.venta.pedido.cliente %}
+                                {{ pago.venta.pedido.cliente }}
+                            {% else %}
+                                Cliente no registrado
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {{ pago.get_metodo_pago_display }}
+                        </td>
+
+                        <td>
+                            <strong class="fact-total">
+                                ${{ pago.valor|floatformat:2 }}
+                            </strong>
+                        </td>
+
+                        <td>
+                            <span class="fact-estado">
+                                APROBADO
+                            </span>
+                        </td>
+
+                    </tr>
+
+                {% empty %}
+
+                    <tr>
+                        <td colspan="6" class="fact-vacio">
+                            Todav&iacute;a no hay facturaciones registradas.
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+
+    document.querySelectorAll('.form-facturacion').forEach(function(form) {
+
+        const id = form.id.replace('form-', '');
+        const fila = form.closest('tr');
+
+        const descuento = fila.querySelector('.descuento');
+        const subtotalElemento = fila.querySelector('.subtotal');
+        const totalElemento = fila.querySelector('.total-calculado');
+        const metodo = fila.querySelector('.metodo-pago');
+        const referencia = fila.querySelector('.referencia');
+
+        const subtotal = Number(subtotalElemento.dataset.subtotal) || 0;
+
+        function calcularTotal() {
+
+            const valorDescuento = Math.max(
+                0,
+                Number(descuento.value) || 0
+            );
+
+            const total = Math.max(0, subtotal - valorDescuento);
+
+            totalElemento.textContent = '$' + total.toLocaleString('es-CO', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+        }
+
+        descuento.addEventListener('input', calcularTotal);
+
+        form.addEventListener('submit', function(event) {
+
+            const valorDescuento = Number(descuento.value) || 0;
+
+            if (valorDescuento < 0 || valorDescuento > subtotal) {
+                event.preventDefault();
+                alert('El descuento debe estar entre cero y el subtotal.');
+                return;
+            }
+
+            if (!metodo.value) {
+                event.preventDefault();
+                alert('Selecciona un metodo de pago.');
+                return;
+            }
+
+            if (
+                ['TRANSFERENCIA', 'NEQUI', 'DAVIPLATA'].includes(metodo.value)
+                && !referencia.value.trim()
+            ) {
+                event.preventDefault();
+                alert('Ingresa la referencia del pago digital.');
+                return;
+            }
+
+            if (!confirm('Confirmas el registro de este pago?')) {
+                event.preventDefault();
+            }
+
+        });
+
+        calcularTotal();
+
+    });
+
+});
+</script>
+
+{% endblock %}
+
+
+

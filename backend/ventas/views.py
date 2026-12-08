@@ -1,4 +1,4 @@
-from usuarios.decorators import roles_permitidos
+﻿from usuarios.decorators import roles_permitidos
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
@@ -56,9 +56,10 @@ def crear_venta(request):
     pedidos_data = [
         {
             'id': pedido.id,
-            'total': float(pedido.total)
+            'total': float(pedido.total),
+            'cliente': str(pedido.cliente) if pedido.cliente else 'Cliente no registrado'
         }
-        for pedido in form.fields['pedido'].queryset
+        for pedido in form.fields['pedido'].queryset.select_related('cliente')
     ]
 
     return render(

@@ -167,3 +167,17 @@ img {
     }
 }
 
+
+/* ENCABEZADOS DE TABLAS - RESTAURANTE EL NORTEÑO */
+.encabezado-tabla-norteno th {
+    background-color: #F0E8DF !important;
+    color: #563A32 !important;
+    font-weight: 700;
+    border-bottom: 2px solid #E5DCD2 !important;
+    padding: 13px 12px;
+    vertical-align: middle;
+}
+
+.encabezado-tabla-norteno {
+    border-color: #E5DCD2;
+}

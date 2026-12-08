@@ -1,6 +1,171 @@
-﻿{% extends 'base.html' %} {% block content %}
+﻿ {% extends 'base.html' %} {% block content %}
+<style>
+/* DISEÑO CLARO - RESTAURANTE EL NORTEÑO */
 
-<div class="container-fluid mt-4">
+.reportes-panel {
+    background-color: #F8F7F4;
+    padding: 24px;
+    border-radius: 14px;
+    color: #343434;
+}
+
+.reportes-panel h2 {
+    color: #563A32;
+    font-weight: 700;
+}
+
+.reportes-panel .card {
+    border: 1px solid #EAE5DF;
+    border-radius: 13px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05) !important;
+}
+
+.reportes-panel .card-header {
+    background-color: #F0E8DF !important;
+    color: #563A32 !important;
+    border-bottom: 1px solid #E5DCD2;
+    padding: 15px;
+}
+
+.reportes-panel .card-header h5 {
+    font-weight: 600;
+}
+
+.reportes-panel .card-body {
+    background-color: #FFFFFF;
+}
+
+/* INDICADORES */
+.reportes-panel .row.g-3.mb-4 > div:nth-child(1) .card {
+    background-color: #E8F0FC !important;
+    color: #284C78 !important;
+}
+
+.reportes-panel .row.g-3.mb-4 > div:nth-child(2) .card {
+    background-color: #E5F3E9 !important;
+    color: #28613B !important;
+}
+
+.reportes-panel .row.g-3.mb-4 > div:nth-child(3) .card {
+    background-color: #E4F3F6 !important;
+    color: #28616D !important;
+}
+
+.reportes-panel .row.g-3.mb-4 > div:nth-child(4) .card {
+    background-color: #F0EAE6 !important;
+    color: #62483C !important;
+}
+
+.reportes-panel .row.g-3.mb-4 > div:nth-child(5) .card {
+    background-color: #FFF2D8 !important;
+    color: #805D1D !important;
+}
+
+.reportes-panel .row.g-3.mb-4 > div:nth-child(6) .card {
+    background-color: #FBE8E8 !important;
+    color: #873D3D !important;
+}
+
+.reportes-panel .row.g-3.mb-4 .card-body {
+    background-color: transparent;
+}
+
+.reportes-panel .row.g-3.mb-4 h6 {
+    font-weight: 600;
+}
+
+.reportes-panel .row.g-3.mb-4 h4 {
+    font-size: 1.55rem;
+    font-weight: 700;
+}
+
+/* TABLAS */
+.reportes-panel .table {
+    color: #454545;
+    margin-bottom: 0;
+}
+
+.reportes-panel .table thead th {
+    background-color: #F5F1EC;
+    color: #563A32;
+    font-weight: 600;
+    border-bottom: 2px solid #E5DCD2;
+}
+
+.reportes-panel .table td,
+.reportes-panel .table th {
+    padding: 12px;
+    vertical-align: middle;
+}
+
+.reportes-panel .table-hover tbody tr:hover {
+    background-color: #FAF5EF;
+}
+
+/* BOTONES */
+.reportes-panel .btn-principal {
+    background-color: #873C43;
+    border-color: #873C43;
+    color: #FFFFFF;
+}
+
+.reportes-panel .btn-principal:hover {
+    background-color: #6D2D34;
+    color: #FFFFFF;
+}
+
+.reportes-panel .btn-danger {
+    background-color: #A84A4A;
+    border-color: #A84A4A;
+}
+
+.reportes-panel .btn-outline-secondary {
+    color: #66564D;
+    border-color: #CFC4BA;
+}
+
+.reportes-panel .btn-outline-secondary:hover {
+    background-color: #EDE5DC;
+    color: #493A32;
+}
+
+/* FORMULARIOS */
+.reportes-panel .form-control {
+    border: 1px solid #DCD4CC;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.reportes-panel .form-control:focus {
+    border-color: #A77B70;
+    box-shadow: 0 0 0 0.2rem rgba(135,60,67,0.12);
+}
+
+/* ALERTAS */
+.reportes-panel .alert-warning {
+    background-color: #FFF3DC;
+    color: #785A25;
+    border-color: #F0DDAF;
+}
+
+/* ETIQUETAS */
+.reportes-panel .badge.bg-danger {
+    background-color: #D98A8A !important;
+}
+
+.reportes-panel .badge.bg-success {
+    background-color: #83B99A !important;
+}
+
+@media (max-width: 768px) {
+    .reportes-panel {
+        padding: 12px;
+    }
+}
+</style>
+
+<div class="container-fluid mt-4 reportes-panel">
 
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
@@ -11,13 +176,11 @@
         <a href="{% url 'reportes:lista' %}" class="btn btn-outline-secondary">
             Historial de reportes
         </a>
-        <a href="{% url 'reportes:exportar_excel' %}?fecha_desde={{ fecha_desde }}&fecha_hasta={{ fecha_hasta }}"
-           class="btn btn-principal">
+        <a href="{% url 'reportes:exportar_excel' %}?fecha_desde={{ fecha_desde }}&fecha_hasta={{ fecha_hasta }}" class="btn btn-principal">
             Descargar Excel
         </a>
 
-        <a href="{% url 'reportes:exportar_pdf' %}?fecha_desde={{ fecha_desde }}&fecha_hasta={{ fecha_hasta }}"
-           class="btn btn-danger">
+        <a href="{% url 'reportes:exportar_pdf' %}?fecha_desde={{ fecha_desde }}&fecha_hasta={{ fecha_hasta }}" class="btn btn-danger">
             Descargar PDF
         </a>
     </div>
@@ -31,24 +194,19 @@
             <form method="GET" class="row g-3 align-items-end">
                 <div class="col-md-4">
                     <label class="form-label">Fecha desde</label>
-                    <input type="date" name="fecha_desde"
-                           class="form-control"
-                           value="{{ fecha_desde }}" required>
+                    <input type="date" name="fecha_desde" class="form-control" value="{{ fecha_desde }}" required>
                 </div>
 
                 <div class="col-md-4">
                     <label class="form-label">Fecha hasta</label>
-                    <input type="date" name="fecha_hasta"
-                           class="form-control"
-                           value="{{ fecha_hasta }}" required>
+                    <input type="date" name="fecha_hasta" class="form-control" value="{{ fecha_hasta }}" required>
                 </div>
 
                 <div class="col-md-4 d-flex gap-2">
                     <button type="submit" class="btn btn-principal">
                         Consultar
                     </button>
-                    <a href="{% url 'reportes:panel' %}"
-                       class="btn btn-outline-secondary">
+                    <a href="{% url 'reportes:panel' %}" class="btn btn-outline-secondary">
                         Limpiar
                     </a>
                 </div>
@@ -389,5 +547,3 @@
 </div>
 
 {% endblock %}
-
-

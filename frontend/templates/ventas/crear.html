@@ -15,7 +15,38 @@
         <form method="POST">
             {% csrf_token %}
 
-            {{ form.as_p }}
+            {{ form.pedido.label_tag }}
+{{ form.pedido }}
+
+<div class="mb-3">
+    <label for="id_cliente_pedido" class="form-label">Cliente</label>
+    <input type="text" id="id_cliente_pedido" class="form-control" readonly placeholder="Selecciona un pedido">
+</div>
+
+<div class="mb-3">
+    {{ form.subtotal.label_tag }}
+    {{ form.subtotal }}
+</div>
+
+<div class="mb-3">
+    {{ form.descuento.label_tag }}
+    {{ form.descuento }}
+</div>
+
+<div class="mb-3">
+    {{ form.total.label_tag }}
+    {{ form.total }}
+</div>
+
+<div class="mb-3">
+    {{ form.estado.label_tag }}
+    {{ form.estado }}
+</div>
+
+<div class="mb-3">
+    {{ form.observaciones.label_tag }}
+    {{ form.observaciones }}
+</div>
 
             <div class="d-flex gap-2 flex-wrap mt-4">
                 <button type="submit" class="btn btn-principal">
@@ -36,34 +67,5 @@
 {% endblock %}
 
 {% block extra_js %}
-<script>
-    const pedidos = JSON.parse(
-        document.getElementById('pedidos-data').textContent
-    );
-
-    const pedidoSelect = document.getElementById('id_pedido');
-    const subtotalInput = document.getElementById('id_subtotal');
-    const descuentoInput = document.getElementById('id_descuento');
-    const totalInput = document.getElementById('id_total');
-
-    function calcularVenta() {
-        const pedido = pedidos.find(
-            p => p.id == pedidoSelect.value
-        );
-
-        const subtotal = pedido ? pedido.total : 0;
-        const descuento = parseFloat(descuentoInput.value) || 0;
-
-        subtotalInput.value = subtotal.toFixed(2);
-
-        const total = Math.max(0, subtotal - descuento);
-
-        totalInput.value = total.toFixed(2);
-    }
-
-    pedidoSelect.addEventListener('change', calcularVenta);
-    descuentoInput.addEventListener('input', calcularVenta);
-
-    calcularVenta();
-</script>
+<script src="/static/js/ventas.js"></script>
 {% endblock %}
